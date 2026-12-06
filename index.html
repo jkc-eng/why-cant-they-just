@@ -1589,7 +1589,7 @@ details.dk>p{padding:0 14px 12px}
 .gv-out{margin:0;font-size:1rem;line-height:1.5}
 .gv-out b.ok{color:#2E8B57}.gv-out b.no{color:var(--rep)}
 .pgc-g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.pgc-l{display:grid;grid-template-rows:26px 26px 26px 16px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.pgc-l{display:grid;grid-template-rows:34px 34px 34px 22px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
 .pgc-l span{display:flex;align-items:center;white-space:nowrap}.pgc-l .u{font-size:.72rem;color:var(--ink-3)}
 .pgc-c{min-width:0}
 .pgc svg{width:100%;display:block;touch-action:pan-y;cursor:pointer}
@@ -2074,6 +2074,20 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 @keyframes gThDrop{0%,20%{transform:scaleY(2)}55%,100%{transform:scaleY(1)}}
 .g-wall{stroke:var(--rep);stroke-width:2.5;stroke-dasharray:5 4}
 .g-cl-dk{fill:var(--ink-3)}
+
+/* patch84 */
+.pgc-era{display:flex;margin:0 0 6px;font-size:.78rem;line-height:1.25;color:var(--ink-3)}
+.pgc-era span{display:block;padding:0 6px 5px;border-bottom:2px solid var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgc-era span:first-child{padding-left:0;border-right:1.5px dashed transparent}
+.pgc-era span:last-child{flex:1;border-bottom-color:var(--ink);color:var(--ink-2)}
+.pgc-era b{display:block;font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:1.25rem;color:var(--ink);line-height:1.1}
+.pgc-g{row-gap:0}
+.pgc-era-h{margin:0 0 6px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.pgc-l .u{line-height:1.1}
+@media (max-width:520px){.pgc-era b{font-size:1.05rem}.pgc-era{font-size:.72rem}}
+.fp-row[data-id=constitution] .fp-th img{filter:grayscale(1) contrast(1.05);object-position:30% 30%}
+.avgt{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.news .live::before{animation:none}
 </style>
 
 <header class="top">
@@ -2101,9 +2115,9 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
   <section class="news" id="news">
     <div class="wrap">
       <div>
-        <p class="eyebrow mono"><span class="live">Just happened · November 3, 2026</span></p>
+        <p class="eyebrow mono"><span class="live">Midterm results · November 3, 2026</span></p>
         <h2 class="display">Democrats won both chambers of Congress.</h2>
-        <p>Halfway through Trump’s second term, voters handed the House and the Senate to the other party. A special chapter explains what midterms are, what just happened, why it happened, and what changes in January.</p>
+        <p>Halfway through Trump’s second term, voters handed the House and the Senate to the other party. A special chapter explains what midterms are, what happened, why it happened, and what changes in January.</p>
         <div class="cta-row"><button class="btn" id="news-btn">Open the special chapter <span class="arr">→</span></button><span class="mono" id="news-badge"></span></div>
       </div>
       <div id="news-stats"></div>
@@ -2146,7 +2160,7 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
       <div>
         <h2 class="display">About the facts</h2>
         <p>Election figures come from official sources: the Federal Election Commission, the U.S. Census Bureau and the U.S. House of Representatives. Each step lists its own sources.</p>
-        <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” The 2026 midterm figures are as reported by November 18, 2026, while a few House races were still undecided.</p>
+        <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” The 2026 midterm figures are as of December 6, 2026, when only two Louisiana House runoffs were still to come.</p>
         <p>Made for History, Society and Culture 2: American History and Society, Aarhus University.</p>
       </div>
       <div>
@@ -2726,7 +2740,7 @@ function doneStep(ch) {
 /* ---------------- special chapter: the 2026 midterms ---------------- */
 const MT_CLOCK = {
   kicker: "The basics",
-  title: "Americans just voted again. There was no presidential race.",
+  title: "Americans voted again. There was no presidential race.",
   body: `<p>American elections run on a fixed clock. The president serves four years, members of the ${T("house", "House")} two, and ${T("senate", "senators")} six, with a third of the Senate up every two years.</p><p>So halfway through every presidential term comes a ${T("midterm", "midterm election")}. On November 3, 2026, that meant all 435 House seats, 35 Senate seats and 36 governors. Trump himself was not on the ballot, but many voters treated it as a verdict on his first two years back in office.</p>`,
   dk: `The prime minister can call a Folketing election at any time, within four years of the last one. American election dates are fixed in advance, and nobody can call an early election.`,
   sources: ["const", "cbsSen"],
@@ -2776,7 +2790,7 @@ const MT_CLOCK = {
 const MT_HOUSE = {
   kicker: "The House",
   title: "Democrats took the House, and by a lot.",
-  body: `<p>In 2024 Republicans won the House by a razor-thin 220 to 215. In 2026 Democrats ${T("flip", "flipped")} more than 40 Republican seats.</p><p>A majority is 218. With some races still being counted, Democrats are already far past it.</p>`,
+  body: `<p>In 2024 Republicans won the House by a razor-thin 220 to 215. In 2026 Democrats won 260 seats, a net gain of 45 and their most since 1990.</p><p>A majority is 218. Two Louisiana seats go to runoffs on December 12. Whatever happens there, Democrats are far past it.</p>`,
   dk: `179 Folketing seats, 435 House seats. But Denmark has about 6 million people and the U.S. about 340 million, so one House member represents more than 20 times as many people as one member of the Folketing. (Rounded figures.)`,
   sources: ["apHouse", "newsweek", "cbsOpen"],
   render(v) {
@@ -2790,14 +2804,14 @@ const MT_HOUSE = {
         <text x="0" y="-.13" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="72%" font-weight="900" font-size=".22" fill="var(--ink)">218</text>
         <text x="0" y=".03" text-anchor="middle" font-family="Public Sans, sans-serif" font-size=".05" fill="var(--ink-2)">for a majority</text>
       </svg>
-      <div class="chips"><button class="chip" data-y="2024" aria-pressed="true">Elected in 2024</button><button class="chip" data-y="2026" aria-pressed="false">2026: called so far</button></div>
-      <p class="hint">Gray seats: not yet called as of ${MID26.asOf}. Democratic seats fill from the left, Republican from the right.</p></div>`;
+      <div class="chips"><button class="chip" data-y="2024" aria-pressed="true">Elected in 2024</button><button class="chip" data-y="2026" aria-pressed="false">Elected in 2026</button></div>
+      <p class="hint">Gray seats: the two Louisiana districts in the December 12 runoffs, both strongly Republican. Democratic seats fill from the left, Republican from the right.</p></div>`;
     const dots = $$("circle[data-i]", v);
     const show = y => {
       const t = S[y];
       dots.forEach((c, i) => c.setAttribute("fill", i < t.d ? "var(--dem)" : i < t.d + t.u ? "var(--toss)" : "var(--rep)"));
       $("#hd", v).textContent = t.d; $("#hr", v).textContent = t.r;
-      $("#hc", v).innerHTML = y === 2024 ? "House elected<br>in 2024" : `${t.u} not yet called<br>${MID26.asOf}`;
+      $("#hc", v).innerHTML = y === 2024 ? "House elected<br>in 2024" : `${t.u} seats in runoffs<br>on December 12`;
       $$(".chip", v).forEach(c => c.setAttribute("aria-pressed", c.dataset.y == y));
     };
     $$(".chip", v).forEach(c => c.onclick = () => show(+c.dataset.y));
@@ -2858,7 +2872,7 @@ const MT_HISTORY = {
       <div class="chips" role="group" aria-label="Choose chamber"><button class="chip" data-c="h" aria-pressed="true">House seats</button><button class="chip" data-c="s" aria-pressed="false">Senate seats</button></div>
       <div id="ch"></div>
       <p class="cap-line" id="cc">Tap a bar.</p>
-      <p class="hint">Seats gained or lost by the president’s party compared with the previous election. 2026 is a range because some races were still uncalled on ${MID26.asOf}.</p></div>`;
+      <p class="hint">Seats gained or lost by the president’s party compared with the previous election. 2026 is a range until the two Louisiana runoffs on December 12.</p></div>`;
     const draw = c => {
       const H = c === "h" ? { lo: -66, hi: 12, step: 10, k: 3, now: [(MID26.house.r + MID26.house.u) - MID26.house24.r, MID26.house.r - MID26.house24.r] }
                           : { lo: -15, hi: 5, step: 5, k: 4, now: [(MID26.senate.r + MID26.senate.u) - MID26.senate25.r, MID26.senate.r - MID26.senate25.r] };
@@ -2883,7 +2897,7 @@ const MT_HISTORY = {
       $("#ch", v).innerHTML = s;
       $$(".bar", v).forEach(b => b.onclick = () => {
         const i = +b.dataset.i; $$(".bar", v).forEach(x => x.classList.toggle("dim", x.dataset.i !== b.dataset.i));
-        if (i === 26) $("#cc", v).innerHTML = `2026 · Trump (R) · ${mn(H.now[0])} to ${mn(H.now[1])} ${c === "h" ? "House" : "Senate"} seats, depending on the races still being counted`;
+        if (i === 26) $("#cc", v).innerHTML = `2026 · Trump (R) · ${mn(H.now[0])} to ${mn(H.now[1])} ${c === "h" ? "House" : "Senate"} seats, depending on the two Louisiana runoffs on December 12`;
         else { const r = MIDHIST[i]; const val = r[H.k]; $("#cc", v).innerHTML = `${r[0]} · ${r[1]} (${r[2]}) · ${val > 0 ? "+" + val : val === 0 ? "no change in" : mn(val)} ${c === "h" ? "House" : "Senate"} seats`; }
       });
     };
@@ -2896,7 +2910,7 @@ const MT_HISTORY = {
 const MT_NEXT = {
   kicker: "What changes in January",
   title: "From January: a divided government.",
-  body: `<p>The new Congress takes office on January 3, 2027, and Hakeem Jeffries, the Democrats’ leader in the House, is expected to become Speaker, the leader of the House. Trump wrote that the country “took a giant step back in History with the results of the last Election.” He stays president until January 2029, but from January he faces a Congress run by the other party. This is called ${T("divided", "divided government")}, and since 1969 it has been the norm.</p><p>What can a Democratic Congress do against a Republican president? <strong>Tap the cards.</strong></p>`,
+  body: `<p>The new Congress takes office on January 3, 2027, and on November 18 House Democrats chose their leader, Hakeem Jeffries, as their candidate for Speaker, the leader of the House. If the House elects him, he will be the first Black Speaker. Trump wrote that the country “took a giant step back in History with the results of the last Election.” He stays president until January 2029, but from January he faces a Congress run by the other party. This is called ${T("divided", "divided government")}, and since 1969 it has been the norm.</p><p>What can a Democratic Congress do against a Republican president? <strong>Tap the cards.</strong></p>`,
   dk: `A Danish government that loses a vote of no confidence in the Folketing must resign or call an election. An American president cannot be voted out for losing a midterm.`,
   sources: ["cbsLive", "const", "house"],
   render(v) {
@@ -2966,10 +2980,10 @@ const MT_SCORE = {
   sources: ["newsweek", "cbsSen", "nbcGov", "brookings"],
   render(v) {
     const tiles = [
-      ["40+", "House seats flipped to Democrats", "Democrats took more than 40 seats from Republicans. Republicans took only a handful the other way. Seven races were still undecided on November 18, two of them headed for a runoff in Louisiana on December 12."],
+      ["+45", "House seats: Democrats’ net gain", "Democrats took 48 seats from Republicans and lost 3 of their own, for 260 seats in all, their most since 1990. Two Louisiana seats, both strongly Republican, go to runoffs on December 12."],
       ["9", "Senate seats flipped", "Alaska, Iowa, Kansas, Maine, Mississippi, North Carolina, Ohio, South Carolina and Texas all went from Republican to Democratic. Democrats lost none of their own seats."],
       ["6", "governorships flipped", "Alaska, Georgia, Iowa, Nevada, Ohio and Texas got Democratic governors, and Democrats held Kansas."],
-      ["+13", "points: Democrats’ lead in the national House vote", "Add up every House vote in the country and Democrats led by about 13 percentage points, according to an early count. Two years earlier, Republicans had won the national House vote."]
+      ["+14", "points: Democrats’ lead in the national House vote", "Add up every House vote in the country and Democrats led by about 14 percentage points, the largest margin in any midterm since 1974. Two years earlier, Republicans had won the national House vote."]
     ];
     v.innerHTML = `<div class="tiles">${tiles.map((t, i) => `<button class="tile" data-i="${i}" aria-pressed="false"><b class="cnt" data-to="${t[0]}">${t[0]}</b><span>${t[1]}</span></button>`).join("")}</div><p class="cap-line" id="tc">&nbsp;</p>`;
     $$(".tile", v).forEach(b => b.onclick = () => { $$(".tile", v).forEach(x => x.setAttribute("aria-pressed", x === b)); $("#tc", v).textContent = tiles[+b.dataset.i][2]; });
@@ -2987,7 +3001,7 @@ const RACES = [
   { st: "OH", where: "Ohio · Senate", head: "Brown wins Ohio’s other seat.", img: "brown", text: "Sherrod Brown lost his Senate seat in 2024. Two years later he won Ohio’s other seat, beating Jon Husted, who had been appointed when JD Vance became vice president.", why: "Trump won Ohio by 11 points in 2024." },
   { st: "NC", where: "North Carolina · Senate", head: "Cooper wins.", img: "cooper", text: "Roy Cooper, governor from 2017 to 2025, beat Michael Whatley, a former chair of the Republican National Committee backed by Trump.", why: "Trump backed the Republican Senate candidates in Texas, Georgia, North Carolina and South Carolina. All four lost in November." },
   { st: "SC", where: "South Carolina · Senate", head: "Andrews wins South Carolina.", img: null, text: "Annie Andrews, a pediatrician, became the first Democrat South Carolina has elected to the Senate since 1998. She beat Darline Graham, who was appointed to the seat after her brother, Senator Lindsey Graham, died in July, and whom Trump backed.", why: "Trump won South Carolina by 18 points in 2024." },
-  { st: "NY", where: "New York’s 17th district · House", head: "Conley beats Lawler.", img: "conley", text: "In the suburbs north of New York City, Democrat Cait Conley beat Republican Mike Lawler. It was the kind of close district that decides who controls the House.", why: "Democrats flipped more than 40 districts like it." }
+  { st: "NY", where: "New York’s 17th district · House", head: "Conley beats Lawler.", img: "conley", text: "In the suburbs north of New York City, Democrat Cait Conley beat Republican Mike Lawler. It was the kind of close district that decides who controls the House.", why: "Democrats took 48 districts from Republicans in all." }
 ];
 const MT_RACES = {
   kicker: "Races to know",
@@ -5057,9 +5071,9 @@ const CH = [
     learned: ["An amendment needs two-thirds of both chambers of Congress and then three-quarters of the states.", "About 11,985 amendments have been proposed in Congress. 27 were ratified, the last in 1992.", "Thirteen small states with about 4% of Americans can block any amendment.", "So old words decide new fights, as with the Second Amendment and guns."] },
   { id: "states", topic: "Fifty states, one country", q: "Why is it legal in one state and a crime in the next?", teaser: "What the states decide, fifty sets of laws, states going first, and the fight over states’ rights.", img: "nevada", mins: 6, piece: "states",
     learned: ["The Constitution gives the federal government a list of powers. The rest belong to the states: federalism.", "So the states make most everyday rules: crimes, schools, marriage, driving and elections.", "Cross a state line and the law on marijuana, abortion, the death penalty or wages can change.", "States can try ideas first, as with same-sex marriage. But when a state defies the Constitution, as in Little Rock in 1957, federal law wins."] },
-  { id: "midterms", bonus: true, topic: "The 2026 midterms", q: "What just happened in the 2026 midterms?", img: "capitol", mins: 10,
+  { id: "midterms", bonus: true, topic: "The 2026 midterms", q: "What happened in the 2026 midterms?", img: "capitol", mins: 10,
     learned: ["Midterms come halfway through a presidential term, and the president’s party almost always loses seats: in 19 of the 21 midterms since 1946, 2026 included.",
-      "2026 was a wave. Democrats flipped more than 40 House seats, seven Senate seats and five governorships, most of them in states Trump won in 2024.",
+      "2026 was a wave. Democrats gained 45 House seats, seven Senate seats and five governorships, most of them in states Trump won in 2024.",
       "Voters were worried about prices and corruption, Trump’s approval was below 40%, and groups that moved toward him in 2024 moved back.",
       "Republicans redrew House maps in the middle of the decade to gain seats. In the wave, the plan largely backfired.",
       "From January 2027 the government is divided: Democrats can block, investigate and hold up spending, but they cannot override a veto on their own."] }
@@ -6469,7 +6483,7 @@ document.addEventListener("click", e => { const c = e.target.closest(".cite"); i
 { const ab = document.querySelector(".about > div:first-child");
   if (ab) ab.innerHTML = `<h2 class="display">About the facts</h2>
     <p>Election figures come from official records: the Federal Election Commission, the Census Bureau, the House and the Senate. Founding texts are quoted from the National Archives and Avalon Project transcriptions. Each step lists its sources in short form; tap one to see the full reference.</p>
-    <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” Figures for the 2026 midterms are dated, because some races were still being counted.</p>
+    <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” Figures for the 2026 midterms are as of December 6, 2026, when only two Louisiana House runoffs were still to come.</p>
     <p><button class="btn small ghost refs-btn" type="button" id="refs-btn">All references</button></p>
     <p>Made for History, Society and Culture 2: American History and Society, Aarhus University.</p>`;
   const rb = $("#refs-btn"); if (rb) rb.onclick = e => openRefs(null, e.currentTarget); }
@@ -6852,14 +6866,16 @@ const CONTROL = {
   body: `<p>Each column is one two-year Congress. The rows show which party held the presidency, the Senate and the House. A black mark below a column means one party held all three, and could in principle govern alone.</p><p><strong>Move the slider</strong>, or tap a column, to see who held what.</p>`,
   sources: ["house-partygov", "t270"],
   render(v) {
-    const N = PARTYGOV.length, CW = 10, RH = 26, UH = 16, H = 3 * RH + UH, rows = [["President", "p"], ["Senate", "s"], ["House", "h"]];
+    const N = PARTYGOV.length, CW = 10, RH = 34, UH = 22, H = 3 * RH + UH, rows = [["President", "p"], ["Senate", "s"], ["House", "h"]];
     const ix69 = PARTYGOV.findIndex(x => x.y0 >= 1969);
     const cell = (x, y, val) => { const v2 = val.split("/"); if (v2.length === 2) return `<rect class="r ${v2[0]}" x="${x}" y="${y}" width="${CW}" height="${RH / 2}" vector-effect="non-scaling-stroke"/><rect class="r ${v2[1]}" x="${x}" y="${y + RH / 2}" width="${CW}" height="${RH / 2}" vector-effect="non-scaling-stroke"/>`; return `<rect class="r ${["D", "R"].includes(val) ? val : "X"}" x="${x}" y="${y}" width="${CW}" height="${RH}" vector-effect="non-scaling-stroke"/>`; };
     let g = "";
-    PARTYGOV.forEach((c, j) => { const x = j * CW; g += `<g class="${c.new ? "new" : ""}">${rows.map(([, k], r) => cell(x, r * RH, c[k])).join("")}${c.st === "U" ? `<rect class="u" x="${x + 2}" y="${3 * RH + 5}" width="${CW - 4}" height="8" rx="1"/>` : ""}</g>`; });
+    PARTYGOV.forEach((c, j) => { const x = j * CW; g += `<g class="${c.new ? "new" : ""}">${rows.map(([, k], r) => cell(x, r * RH, c[k])).join("")}${c.st === "U" ? `<rect class="u" x="${x + 1.5}" y="${3 * RH + 6}" width="${CW - 3}" height="12" rx="1"/>` : ""}</g>`; });
     g += `<line class="div69" x1="${ix69 * CW}" x2="${ix69 * CW}" y1="0" y2="${H}" vector-effect="non-scaling-stroke"/>`;
     const yr = [[0, "1857"], [ix69, "1969"], [N, "2029"]].map(([j, lab]) => `<span style="left:${(100 * j / N).toFixed(2)}%" class="${j === 0 ? "s" : j === N ? "e" : ""}">${lab}</span>`).join("");
-    v.innerHTML = `<div class="panel pgc no-swipe"><div class="pgc-g"><div class="pgc-l">${rows.map(([n]) => `<span>${n}</span>`).join("")}<span class="u">All three</span></div>
+    const preA = PARTYGOV.slice(0, ix69), postA = PARTYGOV.slice(ix69), uA = a => a.filter(x => x.st === "U").length;
+    const era = `<div class="pgc-eraw"><p class="pgc-era-h">Congresses in which one party held all three</p><div class="pgc-era"><span style="width:${(100 * ix69 / N).toFixed(2)}%"><b>${uA(preA)} of ${preA.length}</b> 1857–1968</span><span><b>${uA(postA)} of ${postA.length}</b> since 1969</span></div></div>`;
+    v.innerHTML = `<div class="panel pgc no-swipe"><div class="pgc-g"><span></span>${era}<div class="pgc-l">${rows.map(([n]) => `<span>${n}</span>`).join("")}<span class="u">All three</span></div>
       <div class="pgc-c"><svg viewBox="0 0 ${N * CW} ${H}" preserveAspectRatio="none" style="height:${H}px" role="img" aria-label="Party control of the presidency, Senate and House for each Congress from 1857 to 2029">${g}<rect class="cur" id="pgCur" x="0" y="0" width="${CW}" height="${3 * RH}" vector-effect="non-scaling-stroke"/></svg><div class="pgc-y">${yr}</div></div></div>
       <div class="pgc-k"><span><i style="background:var(--dem)"></i>Democrats</span><span><i style="background:var(--rep)"></i>Republicans</span><span><i style="background:var(--ink)"></i>one party held all three</span></div>
       <input type="range" id="pgR" min="0" max="${N - 1}" step="1" value="${N - 1}" aria-label="Congress">
@@ -6987,6 +7003,18 @@ GLOSS.flip.def = "When a seat or a state changes from one party to the other. In
 MT_STATES.sources = ["cbsSen", "apMS", "yahoo13", "multistate", "nbcGov"];
 MT_SCORE.sources = ["fox26", "yahoo13", "apMS", "nbcGov", "brookings"];
 MT_HOUSE.sources = ["yahoo13", "fox26", "t270"];
+/* ---- v68: midterm results as of December 6, 2026 ---- */
+Object.assign(REF, {"nbc26": {"sa": "NBC News", "a": "NBC News", "y": "2026", "t": "“U.S. House Elections 2026 Live Results.” Accessed December 6, 2026.", "u": "https://www.nbcnews.com/politics/2026-elections/house-results"}, "yahoo25": {"sa": "Romano and Bebernes", "a": "Romano, Andrew, and Mike Bebernes", "y": "2026", "t": "“Final 2026 Midterm Election Results: Democrats Flip Another Seat to Expand Their Historic House Majority. What They Can and Can’t Do Next.” Yahoo News, updated November 25. Accessed December 6, 2026.", "u": "https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html"}, "aljaz26": {"sa": "Al Jazeera", "a": "Al Jazeera", "y": "2026", "t": "“Democrats Secure 260 Seats in US House, the Most in More Than 30 Years.” December 4. Accessed December 6, 2026.", "u": "https://aljazeera.com/news/2026/12/4/democrats-secure-260-seats-in-us-house-the-most-in-more-than-30-years"}, "rollcall26": {"sa": "Roll Call", "a": "Roll Call", "y": "2026", "t": "“At the Races: Unfinished Business.” December 3. Accessed December 6, 2026.", "u": "https://rollcall.com/2026/12/03/at-the-races-unfinished-business"}});
+Object.assign(MID26, { asOf: "December 6, 2026", house: { d: 260, r: 173, u: 2, src: "NBC News, December 6" }, senate: { d: 56, r: 44, u: 0, src: "Romano and Bebernes, November 25" } });
+newsStats = function () {
+  const bar = (o, tot, maj) => `<div class="ns-bar"><i class="d" style="width:${100 * o.d / tot}%"></i><i style="width:${100 * o.u / tot}%"></i><i class="r" style="width:${100 * o.r / tot}%"></i><em style="left:${(100 * maj / tot).toFixed(2)}%"></em></div>`;
+  return `<div class="ns"><span class="mono">House · 218 for a majority</span>${bar(MID26.house, 435, 218)}<p><b class="d">${MID26.house.d}</b> Democrats · <b class="r">${MID26.house.r}</b> Republicans${MID26.house.u ? ` · ${MID26.house.u} in runoffs` : ""}</p></div>
+    <div class="ns"><span class="mono">Senate · 51 for a majority</span>${bar(MID26.senate, 100, 51)}<p><b class="d">${MID26.senate.d}</b> Democrats · <b class="r">${MID26.senate.r}</b> Republicans</p></div>
+    <p class="hint">As of ${MID26.asOf} (NBC News). Senate Democrats include two independents. Two Louisiana House seats, both strongly Republican, go to runoffs on December 12.</p>`;
+};
+MT_HOUSE.sources = ["nbc26", "aljaz26", "rollcall26", "t270"];
+MT_SCORE.sources = ["nbc26", "yahoo25", "apMS", "nbcGov", "brookings"];
+{ const mt = CH.find(c => c.id === "midterms"); mt.steps.forEach(st => { if (st && st.title && st.title.startsWith("The president’s party almost always loses") && st.sources && !st.sources.includes("nbc26")) st.sources = st.sources.concat(["nbc26", "rollcall26"]); if (st && st.title === "From January: a divided government." && st.sources && !st.sources.includes("yahoo25")) st.sources = st.sources.concat(["yahoo25"]); }); }
 { const mt = CH.find(c => c.id === "midterms"); mt.learned = mt.learned.map(x => x.replace("seven Senate seats", "nine Senate seats").replace("five governorships", "six governorships")); }
 { const q = QUIZ_MT.find(x => x.q === "Which statement fits the exit polls best?"); if (q) q.why = "About 9 in 10 voters called government corruption a major factor, and the cost of living weighed on voters across parties, according to the CBS News exit poll. Trump’s approval was 38%."; }
 
@@ -7061,7 +7089,7 @@ function fpToc(box, cards) {
   const nxt = CH.find(c => !c.bonus && !PROG.done[c.id]);
   const row = c => { const a = cards[c.id], meta = a ? $(".meta", a).textContent.replace(/ · .*/, "") : "";
     const st = PROG.done[c.id] ? `<span class="fp-st">Finished ✓</span>` : c === nxt ? `<span class="fp-st">Start here</span>` : "";
-    return `<li><a class="fp-row" data-id="${c.id}" href="#${c.id}-1"><span class="fp-n">${c.closing ? CH.filter(x => !x.bonus).length + 1 : c.bonus ? "" : CH.indexOf(c) + 1}</span><span class="fp-t"><b>${FP_NAME[c.id] || "Putting it together"}${st}</b><span class="fp-q">${c.q}</span><span class="fp-d">${c.teaser || ""}</span></span><span class="fp-m mono">${meta}</span><span class="fp-th"><img src="${IMG[c.img].file}" alt="" loading="lazy"></span></a></li>`; };
+    return `<li><a class="fp-row" data-id="${c.id}" href="#${c.id}-1"><span class="fp-n">${c.closing ? CH.filter(x => !x.bonus).length + 1 : c.bonus ? "" : CH.indexOf(c) + 1}</span><span class="fp-t"><b>${FP_NAME[c.id] || "Putting it together"}${st}</b><span class="fp-q">${c.q}</span><span class="fp-d">${c.teaser || ""}</span></span><span class="fp-m mono">${meta}</span><span class="fp-th"><img src="${c.id === "constitution" ? "img/th_const.jpg" : IMG[c.img].file}" alt="" loading="lazy"></span></a></li>`; };
   FP_PARTS.forEach(([h, ids, d]) => { const sec = document.createElement("div"); sec.className = "fp-part";
     sec.innerHTML = `<div class="fp-ph"><h3>${h}</h3><p>${d}</p></div><ol class="fp-toc">${ids.map(id => row(CH.find(c => c.id === id))).join("")}</ol>`; box.append(sec); });
   const tg = CH.find(c => c.id === "together"); if (tg) { const sec = document.createElement("div"); sec.className = "fp-part";
@@ -7529,7 +7557,7 @@ const END = {
       "The Affordable Care Act needed almost every part of the system, and in 2017 it survived a repeal attempt by one vote."] },
   midterms: { a: "Democrats won control of both the House and the Senate, halfway through Trump’s second term. From January 2027 the government is divided: Congress can block, investigate and hold up spending, but Democrats cannot override a veto on their own.",
     b: ["Midterms come halfway through a presidential term, and the president’s party almost always loses seats: in 19 of the 21 midterms since 1946, 2026 included.",
-      "2026 was a wave. Democrats flipped more than 40 House seats, nine Senate seats and six governorships, most of them in states Trump won in 2024.",
+      "2026 was a wave. Democrats gained 45 House seats, nine Senate seats and six governorships, most of them in states Trump won in 2024.",
       "Republicans redrew House maps in the middle of the decade to gain seats. In the wave, the plan largely backfired."] }
 };
 END.divided = { a: "Because most laws need votes from both parties, and both sides now pay a price for dealing. Partisans rate the other party more coldly than at any time since measuring began in 1978, they often follow different news, and attacks on the other side win attention and donations.",
