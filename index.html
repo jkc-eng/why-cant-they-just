@@ -1947,7 +1947,11 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 /* v60: tap a map part to see what it can do */
 #mc-count{display:none!important}
 .mc-piece.sel rect,.mc-piece.sel path.shape{stroke:var(--mark)!important;stroke-width:4.5!important;stroke-dasharray:none!important}
-.mc-tile.sel{border:2px solid var(--mark)!important;box-shadow:0 0 0 2px var(--mark)}
+.mc-tile.sel{border:2px solid var(--mark)!important;box-shadow:0 0 0 2px var(--mark);background:color-mix(in srgb,var(--mark) 22%,var(--paper))}
+.mc-tile.done.sel{background:var(--ink)}
+#machine.has-sel .mc-tile.next:not(.sel){border:2px dashed var(--ink-3)}
+#machine.has-sel .mc-piece.next:not(.sel) rect,#machine.has-sel .mc-piece.next:not(.sel) path.shape{stroke:var(--ink);stroke-width:2}
+.mc-piece.sel:not(.done) rect{fill:color-mix(in srgb,var(--mark) 18%,var(--card))!important}
 .mc-info{margin:0 0 22px}
 .mc-info .mi-hint{margin:0;color:var(--ink-3);font-size:.95rem}
 .mc-info .mi-card{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--mark);border-radius:8px;padding:16px 18px;box-shadow:var(--shadow);position:relative}
@@ -7967,6 +7971,7 @@ let mcSel = null;
 function mcInfo() {
   const box = $("#mc-info"); if (!box) return;
   $$("#machine .mc-piece, #machine .mc-tile").forEach(g => g.classList.toggle("sel", !!mcSel && g.dataset.p === mcSel));
+  { const m = $("#machine"); if (m) m.classList.toggle("has-sel", !!mcSel); }
   const c = mcSel && CH.find(x => x.piece === mcSel);
   if (!c || !MC_SAYS[mcSel]) { box.innerHTML = `<p class="mi-hint">Tap a part of the map to see what it can do to the others.</p>`; return; }
   const n = CH.indexOf(c) + 1, done = !!PROG.done[c.id];
