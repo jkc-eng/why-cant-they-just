@@ -1257,6 +1257,7 @@ body{margin:0}
 .s60-bar em.met{border-left-color:#2E8B57}
 .s60-need{margin:0 0 6px}
 .s60-v{min-height:4.6em}
+.s60-v .s60-pass{display:block;margin:8px 0 0}
 .s60-v p{margin:0;font-size:.95rem;line-height:1.5}
 .s60-v b.ok{color:#2E8B57}.s60-v b.no{color:var(--rep)}
 .s60-steps{display:grid;gap:6px;margin:8px 0 0}
@@ -1571,6 +1572,12 @@ details.dk>p{padding:0 14px 12px}
 .jr-ch{display:flex;gap:6px;flex-wrap:wrap}
 .jr-ch span{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
 .jr-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:2px}
+.jr-moves{display:grid;gap:8px;margin:2px 0}
+.jr-mv{font:inherit;font-size:.95rem;text-align:left;padding:10px 14px;border:2px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35}
+@media (hover:hover){.jr-mv:hover{border-color:var(--ink-3)}}
+.jr-mv.on{border-color:var(--ink);background:var(--paper-2)}
+.jr-mv:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.jr-res{padding:12px 14px;border-left:4px solid var(--mark);background:var(--paper-2)}
 .jr-end{margin:0;padding:12px 14px;border-radius:8px;background:var(--warn-soft);line-height:1.5}
 .gv{display:grid;gap:12px}
 .gv-sl{display:grid;gap:6px}
@@ -2690,24 +2697,29 @@ function quizStep(qs) {
     quizN: qs.length, solo: true,
     render(v) {
       let score = 0, answered = 0;
+      const saved = QSAVE.get(qs) || new Map(); QSAVE.set(qs, saved);
       v.innerHTML = `<div class="quiz">${qs.map((q, i) => `<div class="q" data-i="${i}"><h3>${q.q}</h3><div class="opts">${qOrder(q).map(j => `<button class="opt" data-j="${j}">${q.o[j]}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("")}<p class="q-score" id="qs" aria-live="polite"></p></div>`;
       $$(".q", v).forEach(box => {
-        const q = qs[+box.dataset.i];
-        $$(".opt", box).forEach(b => b.onclick = () => {
-          const j = +b.dataset.j;
+        const qi = +box.dataset.i, q = qs[qi];
+        const answer = (j, replay) => {
+          const b = $(`.opt[data-j="${j}"]`, box); if (!b) return;
           $$(".opt", box).forEach(x => { x.disabled = true; if (+x.dataset.j === q.a) x.classList.add("right"); });
           if (j !== q.a) b.classList.add("wrong"); else score++;
-          SND.play(j === q.a ? "right" : "wrong");
+          if (!replay) { SND.play(j === q.a ? "right" : "wrong"); saved.set(qi, j); }
           const w = $(".why", box); w.hidden = false; w.textContent = (j === q.a ? "Correct. " : "Incorrect. ") + q.why;
           answered++;
-          if (answered === qs.length && score === qs.length) setTimeout(() => SND.play("perfect"), 480);
-          if (answered === qs.length) quizDone(v, score, qs.length, () => this.render(v));
-        });
+          if (!replay && answered === qs.length && score === qs.length) setTimeout(() => SND.play("perfect"), 480);
+          if (answered === qs.length) quizDone(v, score, qs.length, () => { saved.clear(); this.render(v); });
+        };
+        $$(".opt", box).forEach(b => b.onclick = () => answer(+b.dataset.j));
+        if (saved.has(qi)) answer(saved.get(qi), true);
       });
+      if (saved.size && answered < qs.length) setTimeout(() => { const open = $$(".q", v).find(b => !$(".opt:disabled", b)); if (open) open.scrollIntoView({ block: "center", behavior: "auto" }); }, 80);
     }
   };
 }
 
+const QSAVE = new WeakMap();
 function quizPassed(ch) { const q = ch.steps.find(s => s.quizN); return !q || ((PROG.quiz || {})[ch.id] || 0) >= Math.ceil(q.quizN * .6); }
 function quizDone(v, score, n, again) {
   const pass = Math.ceil(n * .6), id = cur && cur.ch.id;
@@ -3357,7 +3369,7 @@ const CLOT = [[65, 2], [66, 2], [67, 1], [68, 0], [69, 7], [70, 1], [71, 1], [72
 const FILI = {
   kicker: "The filibuster",
   title: "In the Senate, most bills need 60 votes just to get a vote.",
-  body: `<p>A Senate debate ends only when 60 senators vote to end it. This vote is called ${T("cloture", "cloture")}. Without it, a minority can talk a bill to death: a ${T("filibuster", "filibuster")}.</p><p>In 1957 Strom Thurmond spoke for 24 hours and 18 minutes against a civil rights bill. Today nobody has to talk: the threat is enough, so almost every major bill needs 60 votes. The chart counts motions to end debate. <strong>Tap a bar.</strong></p>`,
+  body: `<p>Senate debate usually ends by agreement. When senators refuse to stop, the only way to force an end is a vote called ${T("cloture", "cloture")}, and on a bill it takes 60 senators. Without it, a minority can talk a bill to death: a ${T("filibuster", "filibuster")}.</p><p>In 1957 Strom Thurmond spoke for 24 hours and 18 minutes against a civil rights bill. Today nobody has to talk: the threat is enough, so almost every major bill needs 60 votes. The chart counts motions to end debate. <strong>Tap a bar.</strong></p>`,
   sources: ["senCloture", "senFil"],
   render(v) {
     const PH = phone(), W = PH ? 400 : 720, H = PH ? 270 : 300, L = 40, B = 30, max = 340, n = CLOT.length, bw = (W - L - 10) / n;
@@ -5300,7 +5312,8 @@ const SEN60 = {
       const tl = `${y}–${n}`, presSide = m.by === "r";
       let h, ok, txt;
       if (m.kind === "cloture") {
-        if (y >= 60) { ok = 1; h = `Passed, ${tl}.`; txt = `With ${y} votes, cloture ends the debate and the bill clears the Senate${r ? `, thanks to ${r} Republican${r === 1 ? "" : "s"}` : ""}. Then the House, and Trump can still veto it.`; }
+        if (y >= 60 && !s6pass) { ok = 1; h = "You have the votes to end debate."; txt = `Cloture passes, ${tl}, and the debate is over. The bill itself has not passed yet: that takes a second vote, and there a simple majority is enough. <button type="button" class="btn small s60-pass" id="s6pass">Vote on the bill</button>`; }
+        else if (y >= 60) { ok = 1; h = `The bill passes, ${tl}.`; txt = `Cloture ended the debate, and the bill cleared the Senate in a second vote${r ? `, thanks to ${r} Republican${r === 1 ? "" : "s"}` : ""}. Next comes the House, and Trump can still veto it.`; }
         else if (y >= 51) { h = "Stuck in a filibuster."; txt = `A majority of ${y} supports the bill, but the other ${n} can keep the debate going. Ending it takes 60. You need ${60 - y} more.`; }
         else if (y === 50) { h = "Stuck at 50–50."; txt = "The vice president can break a tie on passing a bill, but not on ending debate. Cloture takes 60."; }
         else { h = `Defeated, ${tl}.`; txt = "Filibuster or not, the bill lacks a majority."; }
@@ -5320,8 +5333,9 @@ const SEN60 = {
       }
       return `<p><b class="${ok ? "ok" : "no"}">${h}</b> ${txt}</p>`;
     };
-    let last = null;
-    const draw = (quiet) => {
+    let last = null, s6pass = false;
+    const draw = (quiet, keep) => {
+      if (!keep) s6pass = false;
       const m = S60_M[M];
       let d = 0, r = 0, u = 0;
       pts.forEach(s => { if (s.yes) { const k = side(s); if (k === "d") d++; else if (k === "r") r++; else u++; } s.el.classList.toggle("no", !s.yes); });
@@ -5332,9 +5346,10 @@ const SEN60 = {
       $("#s6need", v).textContent = m.needT;
       $(".s60-vp", svg).classList.toggle("on", m.kind === "majority" && y === 50);
       $("#s6v", v).innerHTML = verdict(m, y, n, d, r);
+      { const pb = $("#s6pass", v); if (pb) pb.onclick = () => { s6pass = true; draw(false, true); }; }
       $$(".s60-m .chip", v).forEach(b => b.setAttribute("aria-pressed", b.dataset.m === M));
       const was = Object.keys(S60_DONE).length;
-      if (M === "bill" && y >= 60) S60_DONE.bill = 1;
+      if (M === "bill" && y >= 60 && s6pass) S60_DONE.bill = 1;
       if (m.kind === "majority" && y === 50) S60_DONE.tie = 1;
       if (m.kind === "two" && y >= 60 && y < 67) S60_DONE.two = 1;
       $$(".s60-tasks li", v.closest("article") || v).forEach(li => li.classList.toggle("met", !!S60_DONE[li.dataset.t]));
@@ -5855,6 +5870,9 @@ $("#p-next").onclick = () => go(cur.i + 1);
 $("#p-prev").onclick = () => go(cur.i - 1);
 $("#p-close").onclick = () => closePlayer(false);
 $("#start-btn").onclick = () => openChapter(CH[0].id, 0);
+document.addEventListener("keydown", e => {
+  if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && ["gpop", "wsheet", "rsheet", "csheet"].some(x => { const el = document.getElementById(x); return el && !el.hidden; })) { e.stopImmediatePropagation(); return; }
+}, true);
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && (!gp.hidden || !ws.hidden)) { if (!gp.hidden) closeGloss(); else closeWords(); return; }
   if (!cur) return;
@@ -6771,11 +6789,11 @@ INTRO.together = { h: "Putting it together", img: "hx3_joint", pos: "50% 36%", p
   alt: "President Barack Obama at the rostrum of the House chamber, members of Congress applauding behind him and Speaker Nancy Pelosi clapping at right",
   cap: "<b>President Barack Obama asks a joint session of Congress to pass health care reform, September 9, 2009.</b> Members of the House and the Senate applaud as he steps to the podium; Speaker Nancy Pelosi is at right. Photo: Pete Souza, White House. Public domain.",
   url: "https://commons.wikimedia.org/wiki/File:Obama_Health_Care_Speech_to_Joint_Session_of_Congress.jpg",
-  lead: "Each chapter showed one part of the system. Put together, the parts share one design: power is split among bodies that are elected separately, at different times, by different voters, and most decisions need several of them to agree. That makes it hard for any one side to govern alone. It is meant to be: the framers feared power gathered in one place.",
+  lead: "Each chapter showed one part of the system. Put together, the parts share one design: power is split among bodies that are elected separately, at different times, by different voters, and most decisions need several of them to agree. That makes it hard for any one side to govern alone. Most of that is by design: the framers feared power gathered in one place.",
   facts: [["3", "separate elections: House, Senate, president"], ["60", "senators to end debate on most bills"], ["⅔", "of both chambers to override a veto"]] };
 DOCS.together = { head: "James Madison, The Federalist No. 51 (1788)", cite: [["fed51", ""]],
   text: ["Ambition must be made to counteract ambition. The interest of the man must be connected with the constitutional rights of {the place|the office he holds}. It may be {a reflection on|an unflattering comment on} human nature, that such {devices|arrangements} should be necessary to control the abuses of government. But what is government itself, but the greatest of all reflections on human nature? If men were angels, no government would be necessary."],
-  read: "Madison wrote this to defend the new Constitution. His argument: since people in power will always want more, give each branch the means and the motive to resist the others. Every gate in this chapter is an example." };
+  read: "Madison wrote this to defend the new Constitution. His argument: since people in power will always want more, give each branch the means and the motive to resist the others. Most gates in this chapter follow from that design: separate elections, two chambers that must pass the same text, the veto. The 60-vote rule does not. The Senate set that number for itself in 1975, and a Senate majority could change it." };
 
 /* one law's journey */
 const ACA_STOPS = [
@@ -6788,10 +6806,16 @@ const ACA_STOPS = [
   { d: "June 28, 2012", w: "Supreme Court", h: "The Court upholds the law, 5 to 4, with one big change.", t: "Each state may now refuse the law’s expansion of Medicaid, the health program for people with low incomes. As of November 2026, ten states still have not expanded it.", ch: [4, 8] },
   { d: "July 28, 2017", w: "Senate", h: "Repeal fails by one vote, 49 to 51.", t: "Republicans now hold the House, the Senate and the presidency. But three Republican senators, Susan Collins, John McCain and Lisa Murkowski, vote no with every Democrat and both independents, and the law survives.", ch: [3, 6] }
 ];
+const ACA_MOVES = [
+  ["Change the bill and send it back to the Senate", "The Senate would have to vote again on the new text, and with 41 Republicans it can no longer end a filibuster. Scott Brown’s win closed this road."],
+  ["Drop it and start over with a smaller bill", "Some Democrats argued for this. But no Republican had voted for any version so far, so a smaller bill would face the same filibuster, and a year’s work would be lost."],
+  ["Pass the Senate bill unchanged, fix it later", "This is the road they took, after two months of persuading their own members. Stops 4 and 5 show how it worked."],
+  ["Wait until Democrats win back a 60th Senate seat", "The next chance was the November 2010 election, and Democrats lost six Senate seats in it. Until then nothing could pass."]];
+let ACA_PICK = null;
 const ACA_PATH = {
   kicker: "The health care law, step by step",
   title: "Follow one law through the whole system.",
-  body: `<p>The Affordable Care Act, often called Obamacare, extended health insurance to millions of Americans. Follow it from the first vote in 2009 to the night in 2017 when a Republican attempt to repeal parts of it failed by one vote.</p><p>Almost every chapter of this app plays a part. <strong>Step through the eight stops.</strong></p>`,
+  body: `<p>The Affordable Care Act, often called Obamacare, extended health insurance to millions of Americans. Follow it from the first vote in 2009 to the night in 2017 when a Republican attempt to repeal parts of it failed by one vote.</p><p>Almost every chapter of this app plays a part. <strong>Step through the eight stops.</strong> After the third, you decide what the House should do.</p>`,
   sources: ["hc2009", "rc2009", "rc2009b", "senParty", "hc2010", "obamaLib", "rc2010", "crsByrd", "housePartyDiv", "nfib", "kffMed", "rc2017"],
   render(v) {
     let i = 0, seen = 0;
@@ -6808,9 +6832,25 @@ const ACA_PATH = {
         ${i === ACA_STOPS.length - 1 ? `<p class="jr-end"><b>Eight stops, eight years.</b> Both chambers, the filibuster, a special election, the president, the midterms, the Supreme Court, the states and, at the end, a single vote in the Senate. That is the whole system at work on one law.</p>` : ""}
         <div class="jr-nav"><button type="button" class="btn ghost small" id="jrB"${i ? "" : " disabled"}>← Back</button>${i < ACA_STOPS.length - 1 ? `<button type="button" class="btn small" id="jrN">Next stop →</button>` : `<button type="button" class="btn ghost small" id="jrS">Start again</button>`}</div></div>`;
       const n = $("#jrN", v), bk = $("#jrB", v), st = $("#jrS", v);
-      if (n) n.onclick = () => { i++; SND.play(i === ACA_STOPS.length - 1 ? "win" : "tap"); show(); const f = $("#jrN", v) || $("#jrS", v); if (f) f.focus({ preventScroll: true }); };
+      if (n) n.onclick = () => { if (i === 2 && ACA_PICK === null) { SND.play("tap"); ask(); return; } i++; SND.play(i === ACA_STOPS.length - 1 ? "win" : "tap"); show(); const f = $("#jrN", v) || $("#jrS", v); if (f) f.focus({ preventScroll: true }); };
       if (bk) bk.onclick = () => { i--; SND.play("tap"); show(); };
       if (st) st.onclick = () => { i = 0; SND.play("tap"); show(); };
+    };
+    const ask = () => {
+      card.innerHTML = `<div class="jr jr-ask">
+        <p class="jr-when">January 2010<b>Your move</b></p><h3 class="jr-h">You advise the House Democrats. What should they do?</h3>
+        <p class="jr-t">The Senate passed its bill in December with exactly 60 votes. House Democrats want changes to it: their own bill was different. Since Scott Brown’s win, Democrats have 59 senators.</p>
+        <div class="jr-moves" role="group" aria-label="Choose a move">${ACA_MOVES.map(([m], j) => `<button type="button" class="jr-mv" data-j="${j}">${m}</button>`).join("")}</div>
+        <p class="jr-t jr-res" id="jrR" aria-live="polite" hidden></p>
+        <div class="jr-nav"><button type="button" class="btn ghost small" id="jrB">← Back</button><button type="button" class="btn small" id="jrN" hidden>See what they did →</button></div></div>`;
+      $$(".jr-mv", card).forEach(b => b.onclick = () => {
+        const j = +b.dataset.j; ACA_PICK = j; SND.play("pick1");
+        $$(".jr-mv", card).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+        const r = $("#jrR", card); r.hidden = false; r.innerHTML = `<b>${ACA_MOVES[j][0]}.</b> ${ACA_MOVES[j][1]}`;
+        const nx = $("#jrN", card); nx.hidden = false; nx.focus({ preventScroll: true });
+      });
+      $("#jrB", card).onclick = () => { SND.play("tap"); show(); };
+      $("#jrN", card).onclick = () => { i = 3; SND.play("tap"); show(); const f = $("#jrN", v); if (f) f.focus({ preventScroll: true }); };
     };
     $$(".jr-dot", v).forEach(b => b.onclick = () => { i = +b.dataset.j; SND.play("tap"); show(); });
     show();
