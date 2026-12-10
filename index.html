@@ -1572,6 +1572,12 @@ details.dk>p{padding:0 14px 12px}
 .jr-ch{display:flex;gap:6px;flex-wrap:wrap}
 .jr-ch span{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
 .jr-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:2px}
+.jr-moves{display:grid;gap:8px;margin:2px 0}
+.jr-mv{font:inherit;font-size:.95rem;text-align:left;padding:10px 14px;border:2px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;line-height:1.35}
+@media (hover:hover){.jr-mv:hover{border-color:var(--ink-3)}}
+.jr-mv.on{border-color:var(--ink);background:var(--paper-2)}
+.jr-mv:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.jr-res{padding:12px 14px;border-left:4px solid var(--mark);background:var(--paper-2)}
 .jr-end{margin:0;padding:12px 14px;border-radius:8px;background:var(--warn-soft);line-height:1.5}
 .gv{display:grid;gap:12px}
 .gv-sl{display:grid;gap:6px}
@@ -6800,10 +6806,16 @@ const ACA_STOPS = [
   { d: "June 28, 2012", w: "Supreme Court", h: "The Court upholds the law, 5 to 4, with one big change.", t: "Each state may now refuse the law’s expansion of Medicaid, the health program for people with low incomes. As of November 2026, ten states still have not expanded it.", ch: [4, 8] },
   { d: "July 28, 2017", w: "Senate", h: "Repeal fails by one vote, 49 to 51.", t: "Republicans now hold the House, the Senate and the presidency. But three Republican senators, Susan Collins, John McCain and Lisa Murkowski, vote no with every Democrat and both independents, and the law survives.", ch: [3, 6] }
 ];
+const ACA_MOVES = [
+  ["Change the bill and send it back to the Senate", "The Senate would have to vote again on the new text, and with 41 Republicans it can no longer end a filibuster. Scott Brown’s win closed this road."],
+  ["Drop it and start over with a smaller bill", "Some Democrats argued for this. But no Republican had voted for any version so far, so a smaller bill would face the same filibuster, and a year’s work would be lost."],
+  ["Pass the Senate bill unchanged, fix it later", "This is the road they took, after two months of persuading their own members. Stops 4 and 5 show how it worked."],
+  ["Wait until Democrats win back a 60th Senate seat", "The next chance was the November 2010 election, and Democrats lost six Senate seats in it. Until then nothing could pass."]];
+let ACA_PICK = null;
 const ACA_PATH = {
   kicker: "The health care law, step by step",
   title: "Follow one law through the whole system.",
-  body: `<p>The Affordable Care Act, often called Obamacare, extended health insurance to millions of Americans. Follow it from the first vote in 2009 to the night in 2017 when a Republican attempt to repeal parts of it failed by one vote.</p><p>Almost every chapter of this app plays a part. <strong>Step through the eight stops.</strong></p>`,
+  body: `<p>The Affordable Care Act, often called Obamacare, extended health insurance to millions of Americans. Follow it from the first vote in 2009 to the night in 2017 when a Republican attempt to repeal parts of it failed by one vote.</p><p>Almost every chapter of this app plays a part. <strong>Step through the eight stops.</strong> After the third, you decide what the House should do.</p>`,
   sources: ["hc2009", "rc2009", "rc2009b", "senParty", "hc2010", "obamaLib", "rc2010", "crsByrd", "housePartyDiv", "nfib", "kffMed", "rc2017"],
   render(v) {
     let i = 0, seen = 0;
@@ -6820,9 +6832,25 @@ const ACA_PATH = {
         ${i === ACA_STOPS.length - 1 ? `<p class="jr-end"><b>Eight stops, eight years.</b> Both chambers, the filibuster, a special election, the president, the midterms, the Supreme Court, the states and, at the end, a single vote in the Senate. That is the whole system at work on one law.</p>` : ""}
         <div class="jr-nav"><button type="button" class="btn ghost small" id="jrB"${i ? "" : " disabled"}>← Back</button>${i < ACA_STOPS.length - 1 ? `<button type="button" class="btn small" id="jrN">Next stop →</button>` : `<button type="button" class="btn ghost small" id="jrS">Start again</button>`}</div></div>`;
       const n = $("#jrN", v), bk = $("#jrB", v), st = $("#jrS", v);
-      if (n) n.onclick = () => { i++; SND.play(i === ACA_STOPS.length - 1 ? "win" : "tap"); show(); const f = $("#jrN", v) || $("#jrS", v); if (f) f.focus({ preventScroll: true }); };
+      if (n) n.onclick = () => { if (i === 2 && ACA_PICK === null) { SND.play("tap"); ask(); return; } i++; SND.play(i === ACA_STOPS.length - 1 ? "win" : "tap"); show(); const f = $("#jrN", v) || $("#jrS", v); if (f) f.focus({ preventScroll: true }); };
       if (bk) bk.onclick = () => { i--; SND.play("tap"); show(); };
       if (st) st.onclick = () => { i = 0; SND.play("tap"); show(); };
+    };
+    const ask = () => {
+      card.innerHTML = `<div class="jr jr-ask">
+        <p class="jr-when">January 2010<b>Your move</b></p><h3 class="jr-h">You advise the House Democrats. What should they do?</h3>
+        <p class="jr-t">The Senate passed its bill in December with exactly 60 votes. House Democrats want changes to it: their own bill was different. Since Scott Brown’s win, Democrats have 59 senators.</p>
+        <div class="jr-moves" role="group" aria-label="Choose a move">${ACA_MOVES.map(([m], j) => `<button type="button" class="jr-mv" data-j="${j}">${m}</button>`).join("")}</div>
+        <p class="jr-t jr-res" id="jrR" aria-live="polite" hidden></p>
+        <div class="jr-nav"><button type="button" class="btn ghost small" id="jrB">← Back</button><button type="button" class="btn small" id="jrN" hidden>See what they did →</button></div></div>`;
+      $$(".jr-mv", card).forEach(b => b.onclick = () => {
+        const j = +b.dataset.j; ACA_PICK = j; SND.play("pick1");
+        $$(".jr-mv", card).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+        const r = $("#jrR", card); r.hidden = false; r.innerHTML = `<b>${ACA_MOVES[j][0]}.</b> ${ACA_MOVES[j][1]}`;
+        const nx = $("#jrN", card); nx.hidden = false; nx.focus({ preventScroll: true });
+      });
+      $("#jrB", card).onclick = () => { SND.play("tap"); show(); };
+      $("#jrN", card).onclick = () => { i = 3; SND.play("tap"); show(); const f = $("#jrN", v); if (f) f.focus({ preventScroll: true }); };
     };
     $$(".jr-dot", v).forEach(b => b.onclick = () => { i = +b.dataset.j; SND.play("tap"); show(); });
     show();
