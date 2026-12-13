@@ -2171,7 +2171,7 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
       <div>
         <h2 class="display">About the facts</h2>
         <p>Election figures come from official sources: the Federal Election Commission, the U.S. Census Bureau and the U.S. House of Representatives. Each step lists its own sources.</p>
-        <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” The 2026 midterm figures are as of December 6, 2026, when only two Louisiana House runoffs were still to come.</p>
+        <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” The 2026 midterm figures are final, including the last two House races, Louisiana runoffs on December 12, 2026.</p>
         <p>Made for History, Society and Culture 2: American History and Society, Aarhus University.</p>
       </div>
       <div>
@@ -2806,7 +2806,7 @@ const MT_CLOCK = {
 const MT_HOUSE = {
   kicker: "The House",
   title: "Democrats took the House, and by a lot.",
-  body: `<p>In 2024 Republicans won the House by a razor-thin 220 to 215. In 2026 Democrats won 260 seats, a net gain of 45 and their most since 1990.</p><p>A majority is 218. Two Louisiana seats go to runoffs on December 12. Whatever happens there, Democrats are far past it.</p>`,
+  body: `<p>In 2024 Republicans won the House by a razor-thin 220 to 215. In 2026 Democrats won 260 seats, a net gain of 45 and their most since 1990.</p><p>A majority is 218. The final count is 260 to 175.</p>`,
   dk: `179 Folketing seats, 435 House seats. But Denmark has about 6 million people and the U.S. about 340 million, so one House member represents more than 20 times as many people as one member of the Folketing. (Rounded figures.)`,
   sources: ["apHouse", "newsweek", "cbsOpen"],
   render(v) {
@@ -2821,13 +2821,13 @@ const MT_HOUSE = {
         <text x="0" y=".03" text-anchor="middle" font-family="Public Sans, sans-serif" font-size=".05" fill="var(--ink-2)">for a majority</text>
       </svg>
       <div class="chips"><button class="chip" data-y="2024" aria-pressed="true">Elected in 2024</button><button class="chip" data-y="2026" aria-pressed="false">Elected in 2026</button></div>
-      <p class="hint">Gray seats: the two Louisiana districts in the December 12 runoffs, both strongly Republican. Democratic seats fill from the left, Republican from the right.</p></div>`;
+      <p class="hint">Democratic seats fill from the left, Republican from the right.</p></div>`;
     const dots = $$("circle[data-i]", v);
     const show = y => {
       const t = S[y];
       dots.forEach((c, i) => c.setAttribute("fill", i < t.d ? "var(--dem)" : i < t.d + t.u ? "var(--toss)" : "var(--rep)"));
       $("#hd", v).textContent = t.d; $("#hr", v).textContent = t.r;
-      $("#hc", v).innerHTML = y === 2024 ? "House elected<br>in 2024" : `${t.u} seats in runoffs<br>on December 12`;
+      $("#hc", v).innerHTML = y === 2024 ? "House elected<br>in 2024" : "House elected<br>in 2026";
       $$(".chip", v).forEach(c => c.setAttribute("aria-pressed", c.dataset.y == y));
     };
     $$(".chip", v).forEach(c => c.onclick = () => show(+c.dataset.y));
@@ -2888,7 +2888,7 @@ const MT_HISTORY = {
       <div class="chips" role="group" aria-label="Choose chamber"><button class="chip" data-c="h" aria-pressed="true">House seats</button><button class="chip" data-c="s" aria-pressed="false">Senate seats</button></div>
       <div id="ch"></div>
       <p class="cap-line" id="cc">Tap a bar.</p>
-      <p class="hint">Seats gained or lost by the president’s party compared with the previous election. 2026 is a range until the two Louisiana runoffs on December 12.</p></div>`;
+      <p class="hint">Seats gained or lost by the president’s party compared with the previous election.</p></div>`;
     const draw = c => {
       const H = c === "h" ? { lo: -66, hi: 12, step: 10, k: 3, now: [(MID26.house.r + MID26.house.u) - MID26.house24.r, MID26.house.r - MID26.house24.r] }
                           : { lo: -15, hi: 5, step: 5, k: 4, now: [(MID26.senate.r + MID26.senate.u) - MID26.senate25.r, MID26.senate.r - MID26.senate25.r] };
@@ -2913,7 +2913,7 @@ const MT_HISTORY = {
       $("#ch", v).innerHTML = s;
       $$(".bar", v).forEach(b => b.onclick = () => {
         const i = +b.dataset.i; $$(".bar", v).forEach(x => x.classList.toggle("dim", x.dataset.i !== b.dataset.i));
-        if (i === 26) $("#cc", v).innerHTML = `2026 · Trump (R) · ${mn(H.now[0])} to ${mn(H.now[1])} ${c === "h" ? "House" : "Senate"} seats, depending on the two Louisiana runoffs on December 12`;
+        if (i === 26) $("#cc", v).innerHTML = `2026 · Trump (R) · ${H.now[0] === H.now[1] ? mn(H.now[0]) : mn(H.now[0]) + " to " + mn(H.now[1])} ${c === "h" ? "House" : "Senate"} seats`;
         else { const r = MIDHIST[i]; const val = r[H.k]; $("#cc", v).innerHTML = `${r[0]} · ${r[1]} (${r[2]}) · ${val > 0 ? "+" + val : val === 0 ? "no change in" : mn(val)} ${c === "h" ? "House" : "Senate"} seats`; }
       });
     };
@@ -2996,7 +2996,7 @@ const MT_SCORE = {
   sources: ["newsweek", "cbsSen", "nbcGov", "brookings"],
   render(v) {
     const tiles = [
-      ["+45", "House seats: Democrats’ net gain", "Democrats took 48 seats from Republicans and lost 3 of their own, for 260 seats in all, their most since 1990. Two Louisiana seats, both strongly Republican, go to runoffs on December 12."],
+      ["+45", "House seats: Democrats’ net gain", "Democrats went from 215 seats to 260, their most since 1990. Republicans fell from 220 to 175. The last two races, runoffs in Louisiana on December 12, both went to Republicans."],
       ["9", "Senate seats flipped", "Alaska, Iowa, Kansas, Maine, Mississippi, North Carolina, Ohio, South Carolina and Texas all went from Republican to Democratic. Democrats lost none of their own seats."],
       ["6", "governorships flipped", "Alaska, Georgia, Iowa, Nevada, Ohio and Texas got Democratic governors, and Democrats held Kansas."],
       ["+14", "points: Democrats’ lead in the national House vote", "Add up every House vote in the country and Democrats led by about 14 percentage points, the largest margin in any midterm since 1974. Two years earlier, Republicans had won the national House vote."]
@@ -3017,7 +3017,7 @@ const RACES = [
   { st: "OH", where: "Ohio · Senate", head: "Brown wins Ohio’s other seat.", img: "brown", text: "Sherrod Brown lost his Senate seat in 2024. Two years later he won Ohio’s other seat, beating Jon Husted, who had been appointed when JD Vance became vice president.", why: "Trump won Ohio by 11 points in 2024." },
   { st: "NC", where: "North Carolina · Senate", head: "Cooper wins.", img: "cooper", text: "Roy Cooper, governor from 2017 to 2025, beat Michael Whatley, a former chair of the Republican National Committee backed by Trump.", why: "Trump backed the Republican Senate candidates in Texas, Georgia, North Carolina and South Carolina. All four lost in November." },
   { st: "SC", where: "South Carolina · Senate", head: "Andrews wins South Carolina.", img: null, text: "Annie Andrews, a pediatrician, became the first Democrat South Carolina has elected to the Senate since 1998. She beat Darline Graham, who was appointed to the seat after her brother, Senator Lindsey Graham, died in July, and whom Trump backed.", why: "Trump won South Carolina by 18 points in 2024." },
-  { st: "NY", where: "New York’s 17th district · House", head: "Conley beats Lawler.", img: "conley", text: "In the suburbs north of New York City, Democrat Cait Conley beat Republican Mike Lawler. It was the kind of close district that decides who controls the House.", why: "Democrats took 48 districts from Republicans in all." }
+  { st: "NY", where: "New York’s 17th district · House", head: "Conley beats Lawler.", img: "conley", text: "In the suburbs north of New York City, Democrat Cait Conley beat Republican Mike Lawler. It was the kind of close district that decides who controls the House.", why: "Democrats took nearly 50 districts from Republicans in all." }
 ];
 const MT_RACES = {
   kicker: "Races to know",
@@ -6505,7 +6505,7 @@ document.addEventListener("click", e => { const c = e.target.closest(".cite"); i
 { const ab = document.querySelector(".about > div:first-child");
   if (ab) ab.innerHTML = `<h2 class="display">About the facts</h2>
     <p>Election figures come from official records: the Federal Election Commission, the Census Bureau, the House and the Senate. Founding texts are quoted from the National Archives and Avalon Project transcriptions. Each step lists its sources in short form; tap one to see the full reference.</p>
-    <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” Figures for the 2026 midterms are as of December 6, 2026, when only two Louisiana House runoffs were still to come.</p>
+    <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” Figures for the 2026 midterms are final, including the last two House races, Louisiana runoffs on December 12, 2026.</p>
     <p><button class="btn small ghost refs-btn" type="button" id="refs-btn">All references</button></p>
     <p>Made for History, Society and Culture 2: American History and Society, Aarhus University.</p>`;
   const rb = $("#refs-btn"); if (rb) rb.onclick = e => openRefs(null, e.currentTarget); }
@@ -7054,10 +7054,16 @@ newsStats = function () {
   const bar = (o, tot, maj) => `<div class="ns-bar"><i class="d" style="width:${100 * o.d / tot}%"></i><i style="width:${100 * o.u / tot}%"></i><i class="r" style="width:${100 * o.r / tot}%"></i><em style="left:${(100 * maj / tot).toFixed(2)}%"></em></div>`;
   return `<div class="ns"><span class="mono">House · 218 for a majority</span>${bar(MID26.house, 435, 218)}<p><b class="d">${MID26.house.d}</b> Democrats · <b class="r">${MID26.house.r}</b> Republicans${MID26.house.u ? ` · ${MID26.house.u} in runoffs` : ""}</p></div>
     <div class="ns"><span class="mono">Senate · 51 for a majority</span>${bar(MID26.senate, 100, 51)}<p><b class="d">${MID26.senate.d}</b> Democrats · <b class="r">${MID26.senate.r}</b> Republicans</p></div>
-    <p class="hint">As of ${MID26.asOf} (NBC News). Senate Democrats include two independents. Two Louisiana House seats, both strongly Republican, go to runoffs on December 12.</p>`;
+    <p class="hint">Final results. Senate Democrats include two independents.</p>`;
 };
 MT_HOUSE.sources = ["nbc26", "aljaz26", "rollcall26", "t270"];
 MT_SCORE.sources = ["nbc26", "yahoo25", "apMS", "nbcGov", "brookings"];
+/* ---- v72: final House result after the Louisiana runoffs, December 12, 2026 ---- */
+Object.assign(REF, {"fox8la26": {"sa": "FOX 8 Staff", "a": "FOX 8 Staff", "y": "2026", "t": "“Louisiana Runoff Results: Firment, Miguez Win; Mayors, Parish President Decided.” FOX 8 New Orleans, December 12. Accessed December 13, 2026.", "u": "https://www.fox8live.com/2026/12/12/louisiana-runoff-results-firment-miguez-win-mayors-parish-president-decided/"}, "mckendry26": {"sa": "Mckendry", "a": "Mckendry, Nolan", "y": "2026", "t": "“Republicans Flip Louisiana Congressional Seat as Miguez, Firment Win Runoffs.” The Center Square, December 12. Republished by Fox 21. Accessed December 13, 2026.", "u": "https://www.fox21online.com/news/national/republicans-flip-louisiana-congressional-seat-as-miguez-firment-win-runoffs/article_871e88dd-f86a-521f-88fd-1d9da8b92604.html"}});
+Object.assign(MID26, { asOf: "December 13, 2026", house: { d: 260, r: 175, u: 0, src: "Mckendry, December 12" } });
+MT_HOUSE.sources = ["nbc26", "mckendry26", "fox8la26", "aljaz26", "t270"];
+MT_SCORE.sources = ["nbc26", "mckendry26", "yahoo25", "apMS", "nbcGov", "brookings"];
+{ const mt = CH.find(c => c.id === "midterms"); mt.steps.forEach(st => { if (st && st.title && st.title.startsWith("The president’s party almost always loses") && st.sources) st.sources = st.sources.filter(k => k !== "rollcall26").concat(st.sources.includes("mckendry26") ? [] : ["mckendry26"]); }); }
 { const mt = CH.find(c => c.id === "midterms"); mt.steps.forEach(st => { if (st && st.title && st.title.startsWith("The president’s party almost always loses") && st.sources && !st.sources.includes("nbc26")) st.sources = st.sources.concat(["nbc26", "rollcall26"]); if (st && st.title === "From January: a divided government." && st.sources && !st.sources.includes("yahoo25")) st.sources = st.sources.concat(["yahoo25"]); }); }
 { const mt = CH.find(c => c.id === "midterms"); mt.learned = mt.learned.map(x => x.replace("seven Senate seats", "nine Senate seats").replace("five governorships", "six governorships")); }
 { const q = QUIZ_MT.find(x => x.q === "Which statement fits the exit polls best?"); if (q) q.why = "About 9 in 10 voters called government corruption a major factor, and the cost of living weighed on voters across parties, according to the CBS News exit poll. Trump’s approval was 38%."; }
