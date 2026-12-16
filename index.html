@@ -2099,6 +2099,23 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 .fp-row[data-id=constitution] .fp-th img{filter:grayscale(1) contrast(1.05);object-position:30% 30%}
 .avgt{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .news .live::before{animation:none}
+
+/* v73: Contents list, design A (wide color pictures) */
+.fp-row{grid-template-columns:3.2rem minmax(0,1fr) minmax(0,.95fr);align-items:stretch;padding:16px 4px;gap:6px 24px}
+.fp-row .fp-n,.fp-row .fp-t{align-self:center}
+.fp-row .fp-m{grid-column:2;grid-row:2;align-self:start;margin-top:-2px}
+.fp-row .fp-th{grid-column:3;grid-row:1/3;position:relative;display:block;min-height:200px;border-radius:8px;overflow:hidden;background:var(--rule)}
+.fp-row .fp-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;border-radius:0;transition:transform .5s ease}
+.fp-row:hover .fp-th img{transform:scale(1.03)}
+.fp-row .fp-thc{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 9px;background:linear-gradient(transparent,rgba(8,10,16,.8));color:#fff;font-size:.78rem;line-height:1.35}
+@media (max-width:900px){
+  .fp-row{grid-template-columns:2.6rem minmax(0,1fr);gap:8px 14px;padding:14px 0}
+  .fp-row .fp-th{grid-column:1/-1;grid-row:1;min-height:0;aspect-ratio:16/9}
+  .fp-row .fp-th img{width:100%;height:100%}
+  .fp-row .fp-n,.fp-row .fp-t{grid-row:2}
+  .fp-row .fp-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){.fp-row:hover .fp-th img{transform:none}}
 </style>
 
 <header class="top">
@@ -2320,6 +2337,7 @@ const SRC = {
 };
 
 const IMG = {
+  court2022: { file: "img/tc_court.jpg", credit: "The Supreme Court, 2022. Photo: Fred Schilling, Collection of the Supreme Court of the United States. Public domain.", url: "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_the_United_States_-_Roberts_Court_2022.jpg" },
   sotu1981: { file: "img/sotu1981.jpg", credit: "Ronald Reagan addresses a joint session of Congress on his economic recovery program, 1981, with Vice President George Bush and Speaker Tip O’Neill behind him. Ronald Reagan Presidential Library. Public domain.", url: "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_George_Bush_Thomas_%22Tip%22_O%27Neill_Addressing_Joint_Session_of_Congress_on_Program_for_Economic_Recovery_in_House_Chamber_United_States_Capitol_-_DPLA_-_a739c56a9dea2f73af9a9783b464e2e4.jpg" },
   verdict1855: { file: "img/verdict1855.jpg", credit: "George Caleb Bingham, “The Verdict of the People,” 1854–55. Saint Louis Art Museum, gift of Bank of America. Public domain.", url: "https://www.slam.org/collection/objects/29776/" },
   thirdparty1906: { file: "img/thirdparty1906.jpg", credit: "“Awaiting the ‘third party’”: the Democratic donkey and the Republican elephant wait for the stork. Puck, August 8, 1906. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2011645928/" },
@@ -7135,11 +7153,27 @@ function fpCards(box, cards) {
     sec.innerHTML = `<div class="fp-ph"><span class="rng">${a === z ? `Chapter ${a}` : `Chapters ${a}–${z}`}</span><h3>${h}</h3><p>${d}</p></div><div class="fp-grid"></div>`;
     ids.forEach(id => cards[id] && $(".fp-grid", sec).append(cards[id])); box.append(sec); });
 }
+function fpPic(c) {
+  const P = {
+    congress: ["62% 40%", "Senator Allen Ellender during a 1938 filibuster. He spoke for 28 hours, and the bill died."],
+    president: ["50% 38%", "Reagan speaks to Congress, 1981. Behind him sits Speaker Tip O’Neill, a Democrat, who ran the House."],
+    court: ["50% 32%", "The Supreme Court in 2022. Five of these justices voted that June to overturn Roe v. Wade."],
+    electoral: ["50% 45%", "The Electoral Commission hears Florida’s disputed votes from 1876. Painting by Cornelia Adele Fassett, 1879."],
+    represented: ["50% 40%", "Election day in a small town. George Caleb Bingham, “The Verdict of the People,” 1854–55."],
+    parties: ["50% 45%", "The Democratic donkey and the Republican elephant wait for a “third party.” Puck, 1906."],
+    states: ["50% 40%", "Crossing from Utah into Nevada, 2022. Photo: Carol M. Highsmith."],
+    constitution: ["30% 30%", "“We the People”: the first words of the Constitution, 1787."],
+    divided: ["50% 35%", "Supporters of Biden and of Trump in Little Rock, Arkansas, November 7, 2020."],
+    together: ["50% 30%", "Obama asks Congress for a health care law, September 2009."]
+  }[c.id];
+  if (!P) return `<span class="fp-th"><img src="${IMG[c.img].file}" alt="" loading="lazy"></span>`;
+  return `<span class="fp-th"><img src="img/tc_${c.id}.jpg" alt="" loading="lazy" style="object-position:${P[0]}"><span class="fp-thc">${P[1]}</span></span>`;
+}
 function fpToc(box, cards) {
   const nxt = CH.find(c => !c.bonus && !PROG.done[c.id]);
   const row = c => { const a = cards[c.id], meta = a ? $(".meta", a).textContent.replace(/ · .*/, "") : "";
     const st = PROG.done[c.id] ? `<span class="fp-st">Finished ✓</span>` : c === nxt ? `<span class="fp-st">Start here</span>` : "";
-    return `<li><a class="fp-row" data-id="${c.id}" href="#${c.id}-1"><span class="fp-n">${c.closing ? CH.filter(x => !x.bonus).length + 1 : c.bonus ? "" : CH.indexOf(c) + 1}</span><span class="fp-t"><b>${FP_NAME[c.id] || "Putting it together"}${st}</b><span class="fp-q">${c.q}</span><span class="fp-d">${c.teaser || ""}</span></span><span class="fp-m mono">${meta}</span><span class="fp-th"><img src="${c.id === "constitution" ? "img/th_const.jpg" : IMG[c.img].file}" alt="" loading="lazy"></span></a></li>`; };
+    return `<li><a class="fp-row" data-id="${c.id}" href="#${c.id}-1"><span class="fp-n">${c.closing ? CH.filter(x => !x.bonus).length + 1 : c.bonus ? "" : CH.indexOf(c) + 1}</span><span class="fp-t"><b>${FP_NAME[c.id] || "Putting it together"}${st}</b><span class="fp-q">${c.q}</span><span class="fp-d">${c.teaser || ""}</span></span><span class="fp-m mono">${meta}</span>${fpPic(c)}</a></li>`; };
   FP_PARTS.forEach(([h, ids, d]) => { const sec = document.createElement("div"); sec.className = "fp-part";
     sec.innerHTML = `<div class="fp-ph"><h3>${h}</h3><p>${d}</p></div><ol class="fp-toc">${ids.map(id => row(CH.find(c => c.id === id))).join("")}</ol>`; box.append(sec); });
   const tg = CH.find(c => c.id === "together"); if (tg) { const sec = document.createElement("div"); sec.className = "fp-part";
