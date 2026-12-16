@@ -2116,12 +2116,20 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
   .fp-row .fp-m{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fp-row:hover .fp-th img{transform:none}}
+
+/* v74: full-screen button */
+.fsb .fs-off{display:none}
+.fsb[aria-pressed="true"] .fs-on{display:none}
+.fsb[aria-pressed="true"] .fs-off{display:inline}
+.fsb[hidden]{display:none!important}
+@media (min-width:521px){#player .p-top .wrap{grid-template-columns:auto minmax(0,1fr) auto auto auto auto}}
+@media (max-width:520px){.fsb{display:none!important}}
 </style>
 
 <header class="top">
   <div class="wrap">
     <a class="wordmark" href="#map" id="wm"><i aria-hidden="true"></i>Why can’t they just…?</a>
-    <div class="prog" aria-live="polite"><button class="words" type="button" aria-label="Glossary"><span class="mono">Glossary</span></button><button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Tap to mute." title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><span class="mono" id="prog-txt">0 of 10 finished</span><span class="prog-segs" id="prog-segs"></span></div>
+    <div class="prog" aria-live="polite"><button class="words" type="button" aria-label="Glossary"><span class="mono">Glossary</span></button><button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Tap to mute." title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="snd fsb" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-on" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-off" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><span class="mono" id="prog-txt">0 of 10 finished</span><span class="prog-segs" id="prog-segs"></span></div>
   </div>
 </header>
 
@@ -2205,7 +2213,7 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
     <div class="p-title" id="p-title"></div>
     <div class="p-segs" id="p-segs"></div>
     <button class="words" type="button" aria-label="Glossary"><span class="mono">Glossary</span></button>
-    <button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Tap to mute." title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Tap to mute." title="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button class="snd fsb" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-on" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-off" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
   </div></div>
   <div class="p-stage" id="p-stage"><div class="wrap" id="p-inner"></div></div>
   <div class="p-bottom"><div class="wrap">
@@ -5970,8 +5978,16 @@ const uiSnd = (e, early) => {
 document.addEventListener("pointerdown", e => { if (e.button === 0 && e.pointerType !== "touch") uiSnd(e, true); }, true);
 document.addEventListener("click", e => uiSnd(e, false), true);
 document.addEventListener("input", e => { const r = e.target; if (r.type === "range") { const lo = +r.min || 0, hi = +r.max || 100; SND.play("tick", (r.value - lo) / (hi - lo || 1)); } });
-function paintSnd() { $$(".snd").forEach(b => { b.setAttribute("aria-pressed", SND.on); b.setAttribute("aria-label", SND.on ? "Sound on. Tap to mute." : "Sound off. Tap to turn sound on."); b.title = SND.on ? "Sound on" : "Sound off"; }); }
-$$(".snd").forEach(b => b.onclick = () => { SND.set(!SND.on); paintSnd(); SND.play("toggle"); });
+function paintSnd() { $$(".snd:not(.fsb)").forEach(b => { b.setAttribute("aria-pressed", SND.on); b.setAttribute("aria-label", SND.on ? "Sound on. Tap to mute." : "Sound off. Tap to turn sound on."); b.title = SND.on ? "Sound on" : "Sound off"; }); }
+$$(".snd:not(.fsb)").forEach(b => b.onclick = () => { SND.set(!SND.on); paintSnd(); SND.play("toggle"); });
+{ const D = document, E = D.documentElement;
+  const can = !!(D.fullscreenEnabled || D.webkitFullscreenEnabled);
+  const cur = () => D.fullscreenElement || D.webkitFullscreenElement;
+  const paintFs = () => $$(".fsb").forEach(b => { const on = !!cur(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen"); b.title = on ? "Exit full screen (Esc)" : "Full screen"; });
+  $$(".fsb").forEach(b => { b.hidden = !can; b.onclick = () => {
+    try { if (cur()) (D.exitFullscreen || D.webkitExitFullscreen).call(D);
+          else { const r = (E.requestFullscreen || E.webkitRequestFullscreen).call(E); if (r && r.catch) r.catch(() => {}); } } catch (e) {} }; });
+  D.addEventListener("fullscreenchange", paintFs); D.addEventListener("webkitfullscreenchange", paintFs); paintFs(); }
 paintSnd();
 
 $("#p-stage").addEventListener("scroll", () => { if (!gp.hidden && !gp.classList.contains("sheet")) closeGloss(); }, { passive: true });
