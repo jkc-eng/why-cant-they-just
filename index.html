@@ -4957,7 +4957,7 @@ const INTRO = {
     cap: "<b>Delegates at the 1964 Democratic National Convention in Atlantic City,</b> which nominated Lyndon B. Johnson for president. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2014645524/",
     lead: "Almost every American politician is a Democrat or a Republican, and every president since 1853 has been one or the other. Each party picks its candidate in contests state by state, then crowns the winner at a national convention.",
     facts: [["2", "parties that win"], ["1853", "since then, every president a Democrat or a Republican"], ["Blue · Red", "Democrats · Republicans"]] },
-  constitution: { h: "The Constitution", img: "hx_const", pos: "4% 30%", alt: "The opening words We the People in large script on the original parchment of the U.S. Constitution",
+  constitution: { h: "Changing the Constitution", img: "hx_const", pos: "4% 30%", alt: "The opening words We the People in large script on the original parchment of the U.S. Constitution",
     cap: "<b>The opening of the Constitution, 1787:</b> “We the People of the United States…” National Archives. Public domain.", url: "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg",
     lead: "The Constitution is America’s founding law, written in Philadelphia in 1787. On four pages it sets up Congress, the president and the courts, and says what each may do. It still applies today, and it has been changed only 27 times.",
     facts: [["1787", "written"], ["4", "pages of parchment"], ["27", "amendments since"]] },
@@ -7173,11 +7173,11 @@ CH.sort((a, b) => (a.bonus ? 99 : CH_ORDER.indexOf(a.id)) - (b.bonus ? 99 : CH_O
 
 /* ---- v28b: front page ---- */
 const FP_V = "C";
-const FP_NAME = { congress: "Congress", president: "The president", court: "The Supreme Court", electoral: "Electing the president", represented: "Who gets represented", parties: "Two parties", states: "Fifty states", constitution: "The Constitution", divided: "A divided public" };
+const FP_NAME = { congress: "Congress", president: "The president", court: "The Supreme Court", electoral: "Electing the president", represented: "Who gets represented", parties: "Two parties", states: "Fifty states", constitution: "Changing the Constitution", divided: "A divided public" };
 const FP_PARTS = [
   ["The three branches", ["congress", "president", "court"], "Congress makes the laws, the president carries them out, and the Supreme Court can strike them down."],
   ["Elections", ["electoral", "represented", "parties"], "How Americans choose a president and a Congress, and why two parties win nearly every seat."],
-  ["The framework", ["states", "constitution"], "What the fifty states decide for themselves, and the rulebook over the whole system."],
+  ["The rules", ["states", "constitution"], "What the fifty states decide for themselves, and why the rulebook over the whole system is so hard to change."],
   ["The public", ["divided"], "Why the deals this system needs have become harder to strike."]];
 function fpCards(box, cards) {
   Object.keys(FP_NAME).forEach(id => { const a = cards[id]; if (!a) return; const ph = $(".ph", a), num = $(".num", ph), ov = document.createElement("div");
@@ -7344,7 +7344,7 @@ renderStep = (fn => function () {
 PM_POL.dp.same = s => PM_POL.dp.cls(s);
 PM_POL.ab.same = s => PM_POL.ab.txt(s).replace(/ \(.*\)$/, "");
 const ACA_OLD = { 1: "electoral", 2: "president", 3: "congress", 4: "court", 5: "represented", 6: "parties", 7: "constitution", 8: "states" };
-const ACA_NAME = { congress: "Congress", president: "The president", court: "The Supreme Court", electoral: "Electing the president", represented: "Who gets represented", parties: "Two parties", states: "Fifty states", constitution: "The Constitution" };
+const ACA_NAME = { congress: "Congress", president: "The president", court: "The Supreme Court", electoral: "Electing the president", represented: "Who gets represented", parties: "Two parties", states: "Fifty states", constitution: "Changing the Constitution" };
 ARG_POLL.get(ARG_FILI).mid = "Keep it, but reform it";
 SRC.senRes1 = ["Congressional Record, Résumé of Congressional Activity, 118th Congress, first session", "https://www.senate.gov/reference/resources/pdf/Resumes/118_1.pdf"];
 REF.senRes1 = { sa: "<em>Congressional Record</em>", a: "<em>Congressional Record</em>", y: "2024", t: "“Final Résumé of Congressional Activity, First Session of the One Hundred Eighteenth Congress.” Daily Digest. Accessed November 15, 2026.", u: "https://www.senate.gov/reference/resources/pdf/Resumes/118_1.pdf" };
