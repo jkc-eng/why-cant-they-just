@@ -2135,7 +2135,7 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
   .fpC .fp-body .cta-row{grid-column:2;grid-row:1/3;align-self:end;margin:0}
   .fpC .fp-body .fp-credit{grid-column:1/-1;grid-row:3;margin-top:14px}
 }
-.fp-row .fp-thc{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}@media (hover:hover){.fp-row:hover .fp-thc,.fp-row:focus-within .fp-thc{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fp-row .fp-thc{transition:none;transform:none}}</style>
+.fp-row .fp-thc{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}@media (hover:hover){.fp-row:hover .fp-thc,.fp-row:focus-within .fp-thc{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fp-row .fp-thc{transition:none;transform:none}}.pzoom #player .p-top>.wrap,.pzoom #player .p-bottom>.wrap,.pzoom #p-inner{zoom:var(--pz,1)}@media (min-width:1000px) and (min-height:640px){#p-stage{display:flex;flex-direction:column}#p-inner{flex:none;width:100%;margin-block:auto}}</style>
 
 <header class="top">
   <div class="wrap">
@@ -4086,7 +4086,7 @@ const S7_FUNNEL = {
     const pick = []; while (pick.length < 33) { const i = Math.floor(rnd() * N); if (!pick.includes(i)) pick.push(i); }
     let k = 0;
     const draw = () => {
-      const w = cv.clientWidth || 600, cols = 150, cz = w / cols, rows = Math.ceil(N / cols), h = Math.ceil(rows * cz), dpr = window.devicePixelRatio || 1;
+      const w = cv.clientWidth || 600, cols = 150, cz = w / cols, rows = Math.ceil(N / cols), h = Math.ceil(rows * cz), dpr = (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1);
       cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
       const c = cv.getContext("2d"); c.scale(dpr, dpr);
       c.fillStyle = cs.getPropertyValue("--ink-3").trim(); c.globalAlpha = k ? .22 : .55;
@@ -4705,7 +4705,7 @@ S7_FUNNEL.render = function (v) {
   }
   let k = 0, sel = -1;
   const draw = () => {
-    const w = cv.clientWidth || 600, cz = w / cols, h = Math.ceil(rows * cz), dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || 600, cz = w / cols, h = Math.ceil(rows * cz), dpr = (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1);
     cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
     const c = cv.getContext("2d"); c.scale(dpr, dpr);
     c.fillStyle = col("--ink-3"); c.globalAlpha = k ? .22 : .55;
@@ -4779,7 +4779,7 @@ S7_FUNNEL.render = function (v) {
   let k = 0, sel = -1, showC = false;
   const xy = i => [OX + (i % cols) * cz + cz / 2, OY + Math.floor(i / cols) * cz + cz / 2];
   const draw = () => {
-    const w = cv.clientWidth || 600, dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || 600, dpr = (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1);
     const nc = w < 420 ? 116 : 148; if (nc !== cols) { cols = nc; rows = Math.ceil(N / cols); }
     cz = (w - 2 * OX) / cols; const h = Math.ceil(rows * cz) + OY + 2;
     cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + "px";
@@ -8162,5 +8162,23 @@ renderStep = (f => function () {
 addEventListener("resize", () => { const t = $("#p-title"); if (!t || !cur) return; t.classList.remove("tight"); if (t.scrollWidth > t.clientWidth + 1) t.classList.add("tight"); });
 </script>
 
-</body>
+<script>
+/* v79: on big screens (full screen included), the chapter player is scaled up
+   as a whole, one factor for every step, so pages look less empty. Only where
+   the browser handles CSS zoom the standard way (checked below). */
+(function () {
+  if (!("zoom" in document.body.style)) return;
+  const t = document.createElement("div");
+  t.style.cssText = "position:absolute;visibility:hidden;width:10px;height:1px;zoom:2";
+  document.body.appendChild(t);
+  const ok = Math.round(t.getBoundingClientRect().width) === 20;
+  t.remove(); if (!ok) return;
+  const fit = () => {
+    const z = Math.min(1.3, (innerWidth - 80) / 1220, innerHeight / 900);
+    document.documentElement.style.setProperty("--pz", z > 1.04 ? z.toFixed(3) : "1");
+  };
+  fit(); addEventListener("resize", fit); document.addEventListener("fullscreenchange", fit);
+  document.documentElement.classList.add("pzoom");
+})();
+</script></body>
 </html>
