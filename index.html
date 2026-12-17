@@ -3360,9 +3360,9 @@ const CHAMBERS = {
   render(v) {
     const K = [
       ["House of Representatives", 435, "2 years", "Districts of about 761,000 people each", "218", "dem"],
-      ["Senate", 100, "6 years, a third at a time", "Two per state, whatever its size", "51, but often 60", "rep"]
+      ["Senate", 100, "6 years, a third at a time", "Two per state, whatever its size", "51 to pass a bill. But most bills first need 60 votes to end debate. That is the filibuster, coming up later in this chapter.", "rep"]
     ];
-    v.innerHTML = `<div class="ch3">${K.map(k => `<div class="panel ch3c ${k[5]}"><p class="vlabel">${k[0]}</p><div class="dots">${Array.from({ length: k[1] }, (_, i) => { const pd = k[5] === "dem" ? [MID26.house.d, MID26.house.r] : k[5] === "rep" ? [MID26.senate.d, MID26.senate.r] : null; return `<i class="${pd ? (i < pd[0] ? "d" : i < pd[0] + pd[1] ? "r" : "u") : "k"}" style="animation-delay:${(i * 2).toFixed(0)}ms"></i>`; }).join("")}</div><dl><dt>Members</dt><dd>${k[1]}</dd><dt>Term</dt><dd>${k[2]}</dd><dt>Elected by</dt><dd>${k[3]}</dd><dt>Majority</dt><dd>${k[4]}</dd></dl></div>`).join("")}</div><div class="legend"><span><i style="background:var(--dem)"></i>Democrats</span><span><i style="background:var(--rep)"></i>Republicans</span><span><i style="background:var(--toss)"></i>Not yet called</span><span>From January 2027, after the midterms</span></div>`;
+    v.innerHTML = `<div class="ch3">${K.map(k => `<div class="panel ch3c ${k[5]}"><p class="vlabel">${k[0]}</p><div class="dots">${Array.from({ length: k[1] }, (_, i) => { const pd = k[5] === "dem" ? [MID26.house.d, MID26.house.r] : k[5] === "rep" ? [MID26.senate.d, MID26.senate.r] : null; return `<i class="${pd ? (i < pd[0] ? "d" : i < pd[0] + pd[1] ? "r" : "u") : "k"}" style="animation-delay:${(i * 2).toFixed(0)}ms"></i>`; }).join("")}</div><dl><dt>Members</dt><dd>${k[1]}</dd><dt>Term</dt><dd>${k[2]}</dd><dt>Elected by</dt><dd>${k[3]}</dd><dt>Majority</dt><dd>${k[4]}</dd></dl></div>`).join("")}</div><div class="legend"><span><i style="background:var(--dem)"></i>Democrats</span><span><i style="background:var(--rep)"></i>Republicans</span><span>From January 2027, after the midterms</span></div>`;
   }
 };
 
