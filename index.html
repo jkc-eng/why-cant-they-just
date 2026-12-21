@@ -2135,7 +2135,16 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
   .fpC .fp-body .cta-row{grid-column:2;grid-row:1/3;align-self:end;margin:0}
   .fpC .fp-body .fp-credit{grid-column:1/-1;grid-row:3;margin-top:14px}
 }
-.fp-row .fp-thc{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}@media (hover:hover){.fp-row:hover .fp-thc,.fp-row:focus-within .fp-thc{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fp-row .fp-thc{transition:none;transform:none}}.pzoom #player .p-top>.wrap,.pzoom #player .p-bottom>.wrap,.pzoom #p-inner{zoom:var(--pz,1)}@media (min-width:1000px) and (min-height:640px){#p-stage{display:flex;flex-direction:column}#p-inner{flex:none;width:100%;margin-block:auto}}</style>
+.fp-row .fp-thc{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}@media (hover:hover){.fp-row:hover .fp-thc,.fp-row:focus-within .fp-thc{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fp-row .fp-thc{transition:none;transform:none}}.pzoom #player .p-top>.wrap,.pzoom #player .p-bottom>.wrap,.pzoom #p-inner{zoom:var(--pz,1)}@media (min-width:1000px) and (min-height:640px){#p-stage{display:flex;flex-direction:column}#p-inner{flex:none;width:100%;margin-block:auto}}.dl-bar{position:relative;display:flex;gap:2px;height:30px;margin:26px 0 6px}
+.dl-bar i{display:block;height:100%}.dl-bar .d{background:var(--dem)}.dl-bar .r{background:var(--rep)}.dl-bar .n{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--rule)}
+.dl-60{position:absolute;left:60%;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.dl-60 b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.8rem;white-space:nowrap}
+.dl-k{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:.85rem;color:var(--ink-2)}
+.dl-k i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.dl-c{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dl-c h4{margin:0 0 6px;font-size:.98rem}.dl-c ul{margin:0;padding-left:1.1em;font-size:.95rem;line-height:1.45}.dl-c li+li{margin-top:6px}
+@media (max-width:520px){.dl-c{grid-template-columns:1fr}}
+</style>
 
 <header class="top">
   <div class="wrap">
@@ -3049,7 +3058,7 @@ const MT_SCORE = {
 };
 
 const RACES = [
-  { st: "TX", where: "Texas · Senate", head: "A Democrat wins Texas.", img: "talarico", text: "James Talarico, a state legislator and former schoolteacher, beat Republican attorney general Ken Paxton by about 12 points. Texas had not elected a Democrat to the Senate since 1988.", why: "If Texas can flip, no state is safe for either party." },
+  { st: "TX", where: "Texas · Senate", head: "A Democrat wins Texas.", img: "talarico", text: "James Talarico, a state legislator and former schoolteacher, beat Republican attorney general Ken Paxton by about 12 points. Texas had not elected a Democrat to the Senate since 1988.", why: "Trump won Texas by 14 points in 2024." },
   { st: "ME", where: "Maine · Senate", head: "Collins loses.", img: "jackson", text: "Susan Collins, a senator since 1997 and one of the last moderate Republicans, lost to Troy Jackson, a former logger and leader of the Maine Senate.", why: "Maine was the only Senate flip in a state Harris won in 2024." },
   { st: "OH", where: "Ohio · Senate", head: "Brown wins Ohio’s other seat.", img: "brown", text: "Sherrod Brown lost his Senate seat in 2024. Two years later he won Ohio’s other seat, beating Jon Husted, who had been appointed when JD Vance became vice president.", why: "Trump won Ohio by 11 points in 2024." },
   { st: "NC", where: "North Carolina · Senate", head: "Cooper wins.", img: "cooper", text: "Roy Cooper, governor from 2017 to 2025, beat Michael Whatley, a former chair of the Republican National Committee backed by Trump.", why: "Trump backed the Republican Senate candidates in Texas, Georgia, North Carolina and South Carolina. All four lost in November." },
@@ -3300,7 +3309,7 @@ const VETO = {
 const ALONE = {
   kicker: "Powers and limits",
   title: "What can the president do alone?",
-  body: `<p>The president commands the armed forces, runs the federal government and represents the country abroad. But the Constitution gives the big decisions on laws, taxes and war to Congress.</p><p>Presidents often act through an ${T("execorder", "executive order")}. It can be signed in seconds, but it can also be blocked by a court or canceled by the next president. <strong>Guess, then tap the cards.</strong></p>`,
+  body: `<p>The president commands the armed forces, runs the federal government and represents the country abroad. But the Constitution gives the big decisions on laws, taxes and war to Congress.</p><p><strong>Guess, then tap the cards.</strong></p>`,
   sources: ["const"],
   render(v) {
     const C = [
@@ -3513,15 +3522,15 @@ const NINE = {
 const CONF = [["O’Connor", 1981, 99, 0], ["Scalia", 1986, 98, 0], ["Kennedy", 1988, 97, 0], ["Souter", 1990, 90, 9], ["Thomas", 1991, 52, 48], ["Ginsburg", 1993, 96, 3], ["Breyer", 1994, 87, 9], ["Roberts", 2005, 78, 22], ["Alito", 2006, 58, 42], ["Sotomayor", 2009, 68, 31], ["Kagan", 2010, 63, 37], ["Gorsuch", 2017, 54, 45], ["Kavanaugh", 2018, 50, 48], ["Barrett", 2020, 52, 48], ["Jackson", 2022, 53, 47]];
 const WARS = {
   kicker: "Confirmation wars",
-  title: "Confirmations used to be easy. Not anymore.",
-  body: `<p>Because a seat on the Court can last decades, the fight over each one has become a political war. In 1986 Antonin Scalia, a firm conservative, was confirmed 98 to 0. The first big fight came in 1987, when the Senate rejected Robert Bork, 58 to 42. Since 2017 no justice has received more than 54 votes.</p><p>Two seats opened in election years, both times with Republicans in charge of the Senate. In March 2016, almost eight months before the election, President Obama, a Democrat, named Merrick Garland. In September 2020, about six weeks before the election, Ruth Bader Ginsburg died, and President Trump, a Republican, named Amy Coney Barrett. <strong>Guess what the Senate did, then tap a bar.</strong></p>`,
+  title: "Most confirmations used to be easy. Not anymore.",
+  body: `<p>Because a seat on the Court can last decades, the fight over each one has become a political war. In 1986 Antonin Scalia, a firm conservative, was confirmed 98 to 0. The Senate had turned nominees down before, two of them in 1969 and 1970. But the fights grew fiercer after 1987, when it rejected Robert Bork, 58 to 42. Since 2017 no justice has received more than 54 votes.</p><p>Two seats opened in election years, both times with Republicans in charge of the Senate. In March 2016, almost eight months before the election, President Obama, a Democrat, named Merrick Garland. In September 2020, about six weeks before the election, Ruth Bader Ginsburg died, and President Trump, a Republican, named Amy Coney Barrett. <strong>Guess what the Senate did, then tap a bar.</strong></p>`,
   sources: ["senScotus"],
   render(v) {
     v.innerHTML = `<div class="panel">
       <p class="vlabel">Senate votes to confirm each new justice since 1981 · <span class="vk2"><i class="y"></i>yes <i class="n"></i>no</span></p>
       <div class="cf">${CONF.map((c, i) => `<button class="cf-row" data-i="${i}"><span>${c[0]} <em>${c[1]}</em></span><span class="cf-tr"><i class="y" style="--w:${c[2]}%;animation-delay:${(i * .05).toFixed(2)}s"></i><i class="n" style="--w:${c[3]}%;animation-delay:${(i * .05 + .3).toFixed(2)}s"></i></span><b>${c[2]}–${c[3]}</b></button>`).join("")}</div>
       <p class="info" id="cfI">The bars do not reach 100 when senators were absent.</p></div>`;
-    $$(".cf-row", v).forEach(b => b.onclick = () => { const c = CONF[+b.dataset.i]; SND.play("tap"); $$(".cf-row", v).forEach(x => x.classList.toggle("on", x === b)); $("#cfI", v).innerHTML = `<strong>${c[0]}, ${c[1]}:</strong> confirmed ${c[2]} to ${c[3]}.${c[3] >= 40 ? " Almost a party-line vote." : c[3] <= 3 ? " Near unanimity." : ""}`; });
+    $$(".cf-row", v).forEach(b => b.onclick = () => { const c = CONF[+b.dataset.i]; SND.play("tap"); $$(".cf-row", v).forEach(x => x.classList.toggle("on", x === b)); $("#cfI", v).innerHTML = `<strong>${c[0]}, ${c[1]}:</strong> confirmed ${c[2]} to ${c[3]}.${c[1] === 1991 ? " Eleven Democrats voted yes and two Republicans voted no." : c[3] >= 40 ? " Almost a party-line vote." : c[3] <= 3 ? " Near unanimity." : ""}`; });
   }
 };
 
@@ -3591,7 +3600,7 @@ Object.assign(GLOSS, {
     dk: "Danish: tillægsmandater. 135 seats are won in the constituencies, then 40 compensatory seats even out the result nationwide.",
     ill: () => `<svg viewBox="0 0 260 110" class="g-svg" aria-hidden="true">${[[30, 52, 70], [100, 34, 52], [170, 18, 34]].map(([x, a, b]) => `<rect x="${x}" y="${90 - b}" width="52" height="${b - a}" class="g-cs-add" /><rect x="${x}" y="${90 - a}" width="52" height="${a}" class="g-ink"/>`).join("")}<line x1="20" x2="240" y1="90" y2="90" class="g-axis"/><text x="130" y="106" class="g-cap" text-anchor="middle">DISTRICT SEATS + TOP-UP = FAIR SHARE</text></svg>` },
   vra: { term: "Voting Rights Act", where: "represented",
-    def: "The 1965 federal law that banned literacy tests and let the federal government oversee voting in states with a history of discrimination. Black registration in the South rose sharply. In 2013 the Supreme Court struck down the formula that decided which states needed oversight.",
+    def: "The 1965 federal law that banned literacy tests and let the federal government oversee voting in states with a history of discrimination. Black registration in the South rose sharply. In 2013 the Supreme Court struck down the formula that decided which states needed oversight, and in 2026, in Louisiana v. Callais, it made it harder to use the law against district maps.",
     ill: () => `<svg viewBox="0 0 260 110" class="g-svg" aria-hidden="true"><rect x="70" y="16" width="120" height="70" rx="6" class="g-paper"/><path d="M100 50 l18 18 l40 -40" class="g-vra"/><text x="130" y="104" class="g-cap" text-anchor="middle">1965 · THE BALLOT, ENFORCED</text></svg>` }
 });
 
@@ -3844,7 +3853,7 @@ const S5_VOTE = {
       [1870, "15th Amendment", "States may not deny the vote because of race. From the 1890s, poll taxes, literacy tests and violence kept most Black Southerners from voting until the 1960s."],
       [1920, "19th Amendment", "Women win the vote in every state. Some western states had let women vote decades earlier.", "suffrage1913", "<b>Inez Milholland leads the woman suffrage procession</b> in Washington, D.C., March 3, 1913, the day before Woodrow Wilson’s inauguration. Bain Collection, Library of Congress. No known restrictions."],
       [1924, "Indian Citizenship Act", "Native Americans born in the U.S. become citizens. Some states still kept them from voting into the 1950s."],
-      [1965, T("vra", "Voting Rights Act"), "Congress bans literacy tests and sends federal examiners to register voters where Black citizens had been shut out.", "selma1965", "<b>Marchers on the road from Selma to Montgomery</b>, Alabama, March 1965. The marches pushed Congress to pass the Voting Rights Act. Photo: Peter Pettus, Library of Congress. No known restrictions."],
+      [1965, T("vra", "Voting Rights Act"), "Congress bans literacy tests and sends federal examiners to register voters where Black citizens had been shut out. The Supreme Court has since weakened the law: in 2013 it ended federal oversight of states with a history of discrimination, and in 2026 it made it harder to challenge district maps that weaken minority voters.", "selma1965", "<b>Marchers on the road from Selma to Montgomery</b>, Alabama, March 1965. The marches pushed Congress to pass the Voting Rights Act. Photo: Peter Pettus, Library of Congress. No known restrictions."],
       [1971, "26th Amendment", "The voting age drops from 21 to 18, during the Vietnam War: old enough to be drafted, old enough to vote."]
     ];
     const DK = [[1849, "First free constitution", "Men aged 30 and over can vote for the Folketing, but not servants without their own household. Women cannot vote."], [1915, "Women and servants", "Women and servants win the vote. The voting age is to fall step by step from 29 to 25."], [1953, "Voting age 23", ""], [1961, "Voting age 21", ""], [1971, "Voting age 20", ""], [1978, "Voting age 18", "The same as in the U.S., seven years later."]];
@@ -6221,7 +6230,7 @@ const DV_FAIR = {
     dvSort(v, "", [
       ["A local TV station that sends its signal over the air", 0, "It uses public airwaves under a license from the FCC."],
       ["An AM talk-radio station", 0, "Radio stations broadcast under a license too."],
-      ["A cable news channel, such as Fox News, CNN or MSNBC", 1, "Cable channels don’t use the public airwaves. The Congressional Research Service doubts the rule could be applied to them without breaking the First Amendment."],
+      ["A cable news channel, such as Fox News, CNN or MS NOW (until 2025, MSNBC)", 1, "Cable channels don’t use the public airwaves. The Congressional Research Service doubts the rule could be applied to them without breaking the First Amendment."],
       ["A daily newspaper", 1, "In 1974 the Supreme Court struck down a Florida law that made newspapers print replies from candidates they had attacked."],
       ["A podcast or a YouTube channel", 1, "Shows on the internet use no licensed airwaves, so the reason for the rule does not apply."]
     ], ["Covered", "Not covered"], "So a revived rule could reach broadcast TV and radio, but not cable news, newspapers or anything online. Bills to bring it back have been introduced in Congress since 1987. None has become law.");
@@ -6244,7 +6253,7 @@ const DV_NEWS = {
       <div class="chips" role="group" aria-label="Sort the list"><button class="chip" aria-pressed="true" data-k="1">Sort by Republicans</button><button class="chip" aria-pressed="false" data-k="2">Sort by Democrats</button></div>
       <div class="legend"><span><i class="lg r"></i>Republicans</span><span><i class="lg d"></i>Democrats</span></div>
       <div class="nd-rows" id="ndR"></div>
-      <p class="hint">Share of Republicans and Democrats, counting independents who lean to each party, who say they regularly get news from each source. Twelve of the 30 sources in the survey, March 10–16, 2025.</p></div>`;
+      <p class="hint">Share of Republicans and Democrats, counting independents who lean to each party, who say they regularly get news from each source. Twelve of the 30 sources in the survey, March 10–16, 2025. MSNBC has since been renamed MS NOW.</p></div>`;
     const draw = k => { $("#ndR", v).innerHTML = DV_NEWS_D.slice().sort((x, y) => y[k] - x[k]).map(row).join(""); };
     $$(".chip[data-k]", v).forEach(b => b.onclick = () => { $$(".chip[data-k]", v).forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.k); SND.play("tap"); });
     draw(1);
@@ -8146,6 +8155,111 @@ refDone = false;
 /* ---- v66: picture for the public-media step ---- */
 IMG.g_lbj1967 = { file: "img/g_lbj1967.jpg", credit: "President Lyndon B. Johnson signs the Public Broadcasting Act, November 7, 1967. Photo: Frank Wolfe, LBJ Library.", url: "https://en.wikipedia.org/wiki/File:L.B._Johnson_signing_Public_Broadcasting_Act_of_1967.jpg" };
 addPic(DV_PUBLIC, "g_lbj1967", "<b>President Lyndon B. Johnson signs the Public Broadcasting Act, November 7, 1967.</b> The law created the Corporation for Public Broadcasting. Photo: Frank Wolfe, LBJ Library.", "President Johnson, head bowed, signs a document at a desk, with men in suits standing behind him", true);
+
+/* ---- v81: fixes from the Opus 5.6 review ---- */
+Object.assign(REF, {
+  bomboy26: { sa: "Bomboy", a: "Bomboy, Scott", y: "2026", t: "“The Supreme Court’s Callais Decision Sets New Framework for Racial Gerrymandering.” <em>Constitution Daily</em> (blog), National Constitution Center, April 30.", u: "https://constitutioncenter.org/blog/the-supreme-courts-callais-decision-sets-new-framework-for-racial-gerrymandering" },
+  nprThomas: { sa: "NPR", a: "NPR", y: "2009", t: "“On This Day in 1991: Senate Confirms Clarence Thomas for Supreme Court.” <em>It’s All Politics</em> (blog), October.", u: "https://www.npr.org/sections/politicaljunkie/2009/10/on_this_day_in_1991_senate_con.html" }
+});
+refDone = false;
+S5_VOTE.sources = [...S5_VOTE.sources, "bomboy26"];
+WARS.sources = [...WARS.sources, "nprThomas"];
+GOVERN.dk = "In Denmark a bill has one main gate: a majority in the Folketing. There is no second chamber, no filibuster and no president with a veto. With twelve parties in the Folketing no party has a majority alone, so Danish parties must bargain too. But once a majority agrees, the bill passes.";
+GOVERN.sources = [...GOVERN.sources, ...["grundlov", "dk2026"].flatMap(k => REF_ALIAS[k] || [k])].filter(k => REF[k]);
+
+/* ---- two new steps: what happens to an order (ch. 2), and a deal that worked (ch. 10) ---- */
+Object.assign(REF, {
+  eo9981: { sa: "National Archives", a: "National Archives", y: "n.d.", t: "“Executive Order 9981: Desegregation of the Armed Forces (1948).” Milestone Documents. Accessed December 21, 2026.", u: "https://www.archives.gov/milestone-documents/executive-Order-9981" },
+  youngstown: { s: "Youngstown Sheet & Tube Co. v. Sawyer 1952", r: "<em>Youngstown Sheet & Tube Co. v. Sawyer</em>, 343 U.S. 579 (1952). Supreme Court Case Library. National Constitution Center. Accessed December 21, 2026.", u: "https://constitutioncenter.org/the-constitution/supreme-court-case-library/youngstown-sheet-tube-co-v-sawyer-steel-seizure-case" },
+  eelpParis: { sa: "Environmental and Energy Law Program", a: "Environmental and Energy Law Program, Harvard Law School", y: "n.d.", t: "“Paris Climate Agreement.” Regulatory Tracker. Accessed December 21, 2026.", u: "https://eelp.law.harvard.edu/tracker/paris-climate-agreement" },
+  denniston18: { sa: "Denniston", a: "Denniston, Lyle", y: "2018", t: "“Trump Wins on Foreigners’ Entry Ban.” <em>Constitution Daily</em> (blog), National Constitution Center, June 26.", u: "https://constitutioncenter.org/blog/trump-wins-on-foreigners-entry-ban" },
+  csm25: { sa: "Christian Science Monitor", a: "Christian Science Monitor", y: "2025", t: "“Trump Revives a Travel Ban. Could It Be Legal This Time?” June 5.", u: "https://www.csmonitor.com/USA/Justice/2025/0605/trump-travel-ban-12-countries" },
+  biden21: { sa: "Biden", a: "Biden, Joseph R., Jr.", y: "2021", t: "“Proclamation 10141: Ending Discriminatory Bans on Entry to the United States.” January 20. The American Presidency Project.", u: "https://www.presidency.ucsb.edu/documents/proclamation-10141-ending-discriminatory-bans-entry-the-united-states" },
+  howe23: { sa: "Howe", a: "Howe, Amy", y: "2023", t: "“Supreme Court Strikes Down Biden Student-Loan Forgiveness Program.” <em>SCOTUSblog</em>, June 30.", u: "https://www.scotusblog.com/2023/06/supreme-court-strikes-down-biden-student-loan-forgiveness-program" },
+  howe26: { sa: "Howe", a: "Howe, Amy", y: "2026", t: "“Supreme Court Strikes Down Trump’s Order Ending Birthright Citizenship.” <em>SCOTUSblog</em>, June 30.", u: "https://scotusblog.com/2026/06/supreme-court-strikes-down-trumps-order-ending-birthright-citizenship" },
+  hennen25: { sa: "Hennen", a: "Hennen, Mia", y: "2025", t: "“Trump Has Already Issued More Executive Orders in His Second Term Than in His First.” Pew Research Center, December 16.", u: "https://www.pewresearch.org/short-reads/2025/12/16/trump-has-already-issued-more-executive-orders-in-his-second-term-than-in-his-first/" },
+  rfmaRec: { sa: "Congressional Record", a: "Congressional Record", y: "2022", t: "“Respect for Marriage Act.” Vol. 168, no. 191, December 8, H8827.", u: "https://www.govinfo.gov/content/pkg/CREC-2022-12-08/html/CREC-2022-12-08-pt1-PgH8827-3.htm" },
+  rfmaBp: { sa: "Ballotpedia", a: "Ballotpedia", y: "n.d.-a", t: "“Respect for Marriage Act of 2022.” Accessed December 21, 2026.", u: "https://ballotpedia.org/Respect_for_Marriage_Act_of_2022" },
+  bscaBp: { sa: "Ballotpedia", a: "Ballotpedia", y: "n.d.-b", t: "“Bipartisan Safer Communities Act of 2022.” Accessed December 21, 2026.", u: "https://ballotpedia.org/Bipartisan_Safer_Communities_Act_of_2022" },
+  jalonick22: { sa: "Jalonick", a: "Jalonick, Mary Clare", y: "2022", t: "“How Senators ‘Defied Political Gravity’ on Same-Sex Marriage.” Associated Press, December 11.", u: "https://wlos.com/news/local/how-senators-defied-political-gravity-on-same-sex-marriage" },
+  wilkins22: { sa: "Wilkins", a: "Wilkins, Brett", y: "2022", t: "“Progressive Lawmakers Slam Pushing Senate Same-Sex Marriage Vote to After Election.” <em>Common Dreams</em>, September 16.", u: "https://www.commondreams.org/news/2022/09/16/progressive-lawmakers-slam-pushing-senate-same-sex-marriage-vote-after-election" },
+  nprBaldwin: { sa: "NPR", a: "NPR", y: "2022", t: "“Democrats’ Push to Protect Same-Sex Marriage Is Personal for Sen. Tammy Baldwin.” July 27.", u: "https://www.npr.org/2022/07/27/1113890039/same-sex-marriage-bill-senate-tammy-baldwin" },
+  nprInfra: { sa: "NPR", a: "NPR", y: "2021", t: "“Here Are the Republicans Who Voted for the Infrastructure Bill in the Senate.” August 10.", u: "https://www.npr.org/2021/08/10/1026486578/senate-republican-votes-infrastructure-bill" }
+});
+refDone = false;
+const AFTER_SIGN = {
+  kicker: "After the signature",
+  title: "An order is quick to sign. Does it last?",
+  body: `<p>An ${T("execorder", "executive order")} needs no vote in Congress. By mid-December 2025 Trump had signed 221 in less than a year, one more than in the four years of his first term.</p><p>But an order has to rest on the Constitution or on a law Congress has passed. Courts can check that it does, and the next president can cancel it. <strong>Flip the cards: six decisions by presidents, and what became of them.</strong></p>`,
+  sources: ["hennen25", "eo9981", "youngstown", "eelpParis", "denniston18", "biden21", "csm25", "howe23", "howe26"],
+  render(v) {
+    const C = [
+      ["1948 · Harry Truman, Democrat", "End segregation in the armed forces", "It lasted", "Truman asked Congress for civil rights laws, and Southern senators threatened a filibuster. So he used an order. By the end of the Korean War almost all of the military was integrated."],
+      ["1952 · Harry Truman, Democrat", "Take over the country’s steel mills in wartime", "Struck down, 6–3", "The Supreme Court ruled that neither Congress nor the Constitution had given him the power: “This is a job for the Nation’s lawmakers, not for its military authorities.”"],
+      ["2016 · Barack Obama, Democrat", "Join the Paris climate agreement", "In, out, in, out", "Trump took the United States out in 2020, Biden brought it back in 2021, and Trump took it out again in January 2026."],
+      ["2017 · Donald Trump, Republican", "Bar most travelers from several countries, most of them Muslim", "Upheld, then canceled", "The Supreme Court upheld the third version in 2018, 5 to 4. Biden canceled it in 2021. Trump signed a new ban in 2025."],
+      ["2022 · Joe Biden, Democrat", "Cancel up to $400 billion in student loans", "Struck down, 6–3", "Biden relied on a law passed after the attacks of September 11, 2001. In 2023 the Supreme Court ruled that it did not give him this power."],
+      ["2025 · Donald Trump, Republican", "End automatic citizenship for children born to immigrants without permanent status", "Never took effect", "Judges blocked the order before it could start. In June 2026 the Supreme Court struck it down: under the 14th Amendment, these children “are citizens at birth.”"]
+    ];
+    v.innerHTML = `<div class="flipgrid mf">${C.map((c, i) => `<div class="fcard" role="button" tabindex="0" aria-pressed="false" data-i="${i}"><div class="in"><div class="fa"><span class="mono" style="margin:0;color:var(--ink-3)">${c[0]}</span><b>${c[1]}</b><span class="mono">Tap for the result</span></div><div class="fb"><strong>${c[2]}</strong><p>${c[3]}</p></div></div></div>`).join("")}</div>
+      <p class="hint">These six are well known because people fought over them, so they are not a fair sample. Many orders are routine and never reach a court.</p>`;
+    $$(".fcard", v).forEach(f => {
+      const flip = () => { f.classList.toggle("open"); f.setAttribute("aria-pressed", f.classList.contains("open")); SND.play("tap"); };
+      f.addEventListener("click", flip);
+      f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    });
+  }
+};
+const DEAL_MOVES = [
+  ["Force a vote now, before the election", "Some Democrats wanted this. “We need to vote on equal marriage today,” said Senator Elizabeth Warren. It would have put every senator on the record. But the sponsors did not have ten Republicans yet, and without them a filibuster would have stopped the bill."],
+  ["Make the bill stronger: every state must perform same-sex marriages", "The bill never went that far. Even the milder version, which tells states to recognize marriages from other states, was short of ten Republicans."],
+  ["Add protections for religious groups, and wait until after the election", "This is what Baldwin and her partners from both parties did. The delay angered some activists, who wanted a vote at once."],
+  ["Drop the bill and rely on the Supreme Court’s 2015 ruling", "That ruling still stood, so nothing would have changed at first. But these marriages would have depended on the Court alone, and in June it had overturned a precedent almost fifty years old."]];
+let DEAL_PICK = null, DEAL_SEEN = false;
+const DEAL = {
+  kicker: "When the parties deal",
+  title: "Sometimes they can: a deal from 2022.",
+  body: `<p>The health care law passed without a single Republican vote. Few laws can, because one party rarely has 60 senators. So what does it take to win over the other side?</p><p>In June 2022, when the Supreme Court overturned <em>Roe v. Wade</em>, Justice Clarence Thomas wrote that it should also reconsider its 2015 ruling on same-sex marriage. Democrats wanted a federal law to protect those marriages. They had 50 senators and needed ten Republicans. <strong>Choose a move.</strong></p>`,
+  sources: ["nprBaldwin", "wilkins22", "jalonick22", "rfmaRec", "rfmaBp", "nprInfra", "bscaBp"],
+  render(v) {
+    v.innerHTML = `<div class="panel no-swipe"><div class="jr-card" aria-live="polite"></div></div>`;
+    const card = $(".jr-card", v);
+    const ask = () => {
+      card.innerHTML = `<div class="jr jr-ask">
+        <p class="jr-when">September 2022<b>Your move</b></p><h3 class="jr-h">You advise Tammy Baldwin, the Democrat leading the bill in the Senate. What should she do?</h3>
+        <p class="jr-t">The House has passed the bill, with 47 Republicans voting yes. In the Senate, some Republicans worry that churches and religious groups could be punished for refusing to take part in same-sex weddings. The midterm elections are weeks away.</p>
+        <div class="jr-moves" role="group" aria-label="Choose a move">${DEAL_MOVES.map(([m], j) => `<button type="button" class="jr-mv${DEAL_PICK === j ? " on" : ""}" data-j="${j}" aria-pressed="${DEAL_PICK === j}">${m}</button>`).join("")}</div>
+        <p class="jr-t jr-res" id="dlR" aria-live="polite" hidden></p>
+        <div class="jr-nav"><span></span><button type="button" class="btn small" id="dlN" hidden>See the vote →</button></div></div>`;
+      const say = j => { const r = $("#dlR", card); r.hidden = false; r.innerHTML = DEAL_MOVES[j][1]; $("#dlN", card).hidden = false; };
+      if (DEAL_PICK !== null) say(DEAL_PICK);
+      $$(".jr-mv", card).forEach(b => b.onclick = () => {
+        DEAL_PICK = +b.dataset.j; SND.play("pick1");
+        $$(".jr-mv", card).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+        say(DEAL_PICK); $("#dlN", card).focus({ preventScroll: true });
+      });
+      $("#dlN", card).onclick = () => { SND.play("win"); DEAL_SEEN = true; vote(); $("#dlB", card).focus({ preventScroll: true }); };
+    };
+    const vote = () => {
+      card.innerHTML = `<div class="jr">
+        <p class="jr-when">November 16, 2022<b>Senate</b></p><h3 class="jr-h">Twelve Republicans help end the debate, 62 to 37.</h3>
+        <div><div class="dl-bar" role="img" aria-label="62 senators vote to end debate: 50 Democrats and independents and 12 Republicans. 60 are needed. 37 vote no and one does not vote."><i class="d" style="flex:50"></i><i class="r" style="flex:12"></i><i class="n" style="flex:38"></i><span class="dl-60"><b>60 needed</b></span></div>
+        <p class="dl-k"><span><i style="background:var(--dem)"></i>50 Democrats and independents</span><span><i style="background:var(--rep)"></i>12 Republicans</span></p></div>
+        <div class="dl-c"><section><h4>What Democrats got</h4><ul><li>The federal government must recognize same-sex marriages.</li><li>Every state must recognize a marriage performed in another state.</li></ul></section>
+        <section><h4>What Republicans got</h4><ul><li>Religious nonprofits do not have to provide services for a wedding.</li><li>The law says that people hold different beliefs about marriage for “decent and honorable” reasons.</li></ul></section></div>
+        <p class="jr-t"><b>What was left out:</b> if the Court overturns its 2015 ruling, no state has to perform same-sex marriages itself.</p>
+        <p class="jr-t">Republican Mitt Romney said afterward: “I would not have been able to support the bill were it not for the religious liberty provisions that were added.” President Biden signed the law on December 13.</p>
+        <p class="jr-end"><b>It was not the only deal of those years.</b> In the same evenly split Senate, an infrastructure bill passed 69 to 30 in 2021, with 19 Republicans, and a gun bill passed 65 to 33 in 2022, with 15.</p>
+        <div class="jr-nav"><button type="button" class="btn ghost small" id="dlB">← Back to the choice</button></div></div>`;
+      $("#dlB", card).onclick = () => { SND.play("tap"); ask(); };
+    };
+    DEAL_SEEN ? vote() : ask();
+  }
+};
+{ const p = CH.find(c => c.id === "president"), k = p.steps.indexOf(ALONE); p.steps.splice(k + 1, 0, AFTER_SIGN); p.mins = estMins(p);
+  TOG.steps.splice(TOG.steps.indexOf(ACA_PATH) + 1, 0, DEAL); TOG.mins = 9;
+  TOG.teaser = "The 2010 health care law, step by step, a deal between the parties in 2022, and how rarely one party has held the House, the Senate and the presidency at once.";
+  END.together.b.push("Deals across party lines still happen when each side gets something. In 2022 twelve Republican senators backed a law on same-sex marriage after it gained protections for religious groups."); }
 
 renderHome();
 route();
