@@ -8,7 +8,7 @@ By Jens Kjeldgaard-Christiansen, Department of English and American Studies Cent
 
 ## What it is
 
-Ten short chapters on how the United States is governed, each about 10 minutes, with things to tap, drag or guess and a short founding text. Some chapters add a brief comparison with Denmark where it helps. Every chapter ends with a short answer and a quiz. The tenth, a closing chapter, puts the pieces together. A special chapter covers the 2026 midterms.
+Ten short chapters on how the United States is governed, each about 10 minutes, with things to tap, drag, or guess and a short founding text. Some chapters add a brief comparison with Denmark where it helps. Every chapter ends with a short answer and a quiz. The tenth, a closing chapter, puts the pieces together. A special chapter covers the 2026 midterms.
 
 **The three branches**
 
@@ -22,10 +22,10 @@ Ten short chapters on how the United States is governed, each about 10 minutes, 
 5. Who gets represented: Why does Wyoming have as many senators as California?
 6. Two parties: Why are there only two parties?
 
-**The framework**
+**The rules**
 
 7. Fifty states: Why is it legal in one state and a crime in the next?
-8. The Constitution: Why can’t they just change the Constitution?
+8. Changing the Constitution: Why can’t they just change the Constitution?
 
 **The public**
 
@@ -39,7 +39,7 @@ It works on phones and laptops, in light and dark mode. There is no sign-in, and
 
 ## Sources and credits
 
-Each step lists its sources in Chicago author-date style, and a References page lists them in full. Official records are used wherever they exist. Every photo, cartoon, painting and clip is credited where it appears in the app. The pictures and clips keep their own licenses; several photos from Wikimedia Commons are under Creative Commons licenses.
+Each step lists its sources in Chicago author-date style, and a References page lists them in full. Official records are used wherever they exist. Every photo, cartoon, painting, and clip is credited where it appears in the app. The pictures and clips keep their own licenses; several photos from Wikimedia Commons are under Creative Commons licenses.
 
 ## Files
 
