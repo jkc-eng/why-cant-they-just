@@ -2186,9 +2186,11 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 .swmap.by-ev text.ev{opacity:1}
 .swmap.by-ev text.ev.pale{fill:var(--ink)}
 
+#p-stage{scrollbar-gutter:stable}#p-stage:has(.step.ix){scrollbar-gutter:auto}
+
 /* v82 motion: pages move in the direction you go, and a chapter's picture opens into the chapter */
 @media (prefers-reduced-motion:no-preference){
-  html.vt .step,html.vt .ix-fig img{animation:none!important}
+  html.vt .step,html.vt .ix-fig img,.step.vt-in,.step.vt-in .ix-fig img{animation:none!important}
   html.vt-step #p-stage{view-transition-name:pg}
   html.vt-step::view-transition-group(root){animation:none}
   html.vt-step::view-transition-old(root){display:none}
@@ -8510,6 +8512,8 @@ STEP_MAP.render = (f => function (v) {
   };
   const mark = x => { if (x) { x.classList.add("vt-pic"); x.style.viewTransitionName = "chpic"; } };
   const shown = async () => { const all = $$("#p-inner img").slice(0, 3); all.forEach(i => { i.loading = "eager"; }); if (all.length) await Promise.race([Promise.all(all.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 350))]); return $("#p-inner .ix-fig img"); };
+  /* a page drawn during a page turn keeps its own entrance animation off for good; otherwise it replays when the turn ends */
+  renderStep = (f => function () { f.apply(this, arguments); if (el.classList.contains("vt")) { const s = $("#p-inner .step"); if (s) s.classList.add("vt-in"); } })(renderStep);
   let wait = null; /* a page turn that has not been drawn yet */
   go = (f => function (j) {
     if (!cur) return f(j);
