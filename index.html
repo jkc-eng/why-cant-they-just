@@ -1211,6 +1211,17 @@ p.g-cap{font-size:.68rem;margin:8px 0 0;text-align:center}
 .fn-yrs span::after{content:"";display:inline-block;width:4px;height:1px;margin-left:3px;vertical-align:middle;background:currentColor}
 .fn-cv{position:relative;min-width:0}
 .fn-hit.fn-cl{border-radius:15px}
+/* v85: the key under the amendment chart; the three versions share one cell, so the buttons below never move */
+.fn-key{display:grid;margin:10px 0 14px;font-size:.9rem;line-height:1.45;color:var(--ink-2)}
+.fn-key>div{grid-area:1/1;visibility:hidden}
+.fn-key>div.on{visibility:visible}
+.fn-key p{margin:0}
+.fn-key .fn-ks{display:flex;flex-wrap:wrap;gap:2px 18px;margin-bottom:4px;color:var(--ink)}
+.fn-ks span{display:inline-flex;align-items:center;gap:7px}
+.fn-ks i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card)}
+.fn-ks i.f{background:var(--ink)}
+.fn-ks i.m{background:var(--mark)}
+.fn-ks i.o{width:26px;border-radius:6px}
 .fn-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .fn-pk{width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 .74rem/1 var(--f-body);font-variant-numeric:tabular-nums;cursor:pointer}
 .fn-pk.fail{background:var(--ink)}
@@ -4842,9 +4853,17 @@ S7_FUNNEL.render = function (v) {
   const YRS = [[1789, 0], [1850, 695], [1900, 2102], [1925, 3076], [1950, 4226], [1975, 8633], [2000, 11044]];
   const C1789 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 26, 27];   /* sent to the states together on September 25, 1789 */
   const inC = j => C1789.includes(j);
+  /* how to read the chart; stays in view while a dot is open. Dots are placed by the date Congress passed each amendment */
+  const PLACED = `<p>Each dot is placed by the year Congress passed the amendment, not the year the states ratified it.</p>`;
+  const KEY = [
+    `<p>Each square is one proposed amendment, in the order they were proposed: 1789 at the top left, 2024 at the bottom right.</p>`,
+    `<p class="fn-ks"><span><i></i>Ratified</span><span><i class="f"></i>Never ratified</span><span><i class="o"></i>Passed together in 1789</span></p>${PLACED}`,
+    `<p class="fn-ks"><span><i class="m"></i>Ratified</span><span><i class="o"></i>Passed together in 1789</span></p>${PLACED}`
+  ];
   v.innerHTML = `<div class="panel fn">
     <div class="fn-box"><div class="fn-yrs" aria-hidden="true">${YRS.map(([y, i]) => `<span data-i="${i}">${y}</span>`).join("")}</div>
       <div class="fn-cv"><canvas id="fnC" aria-label="11,985 small squares, one for each proposed amendment, in the order they were proposed" role="img"></canvas><div class="fn-hits" id="fnH"></div></div></div>
+    <div class="fn-key">${KEY.map((t, i) => `<div data-key="${i}"${i ? "" : ' class="on"'}>${t}</div>`).join("")}</div>
     <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> proposed in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
     <div id="fnI" aria-live="polite"></div></div>`;
   const cv = $("#fnC", v), H = $("#fnH", v), I = $("#fnI", v), cs = getComputedStyle(document.documentElement);
@@ -4905,25 +4924,24 @@ S7_FUNNEL.render = function (v) {
     $(".fn-cl", v).onclick = () => openC();
   };
   const TXT = [
-    `<p class="info">Each square is one proposed amendment, in the order they were proposed: 1789 at the top left, 2024 at the bottom right.</p>`,
-    `<p class="info">Congress sent only 33 to the states, and none since 1978. Each dot sits where it falls in time. The solid dots never won enough states. <strong>Tap any dot.</strong></p>`,
-    `<p class="info">27 were ratified: 0.2% of all proposals. The 27th is in the 1789 group: Congress passed it with the Bill of Rights, and the states finished ratifying it in 1992. <strong>Tap any dot.</strong></p>`
+    `<p class="info">Tap <strong>33</strong> or <strong>27</strong> to see them on the chart.</p>`,
+    `<p class="info">Congress sent only 33 to the states, and none since 1978. <strong>Tap any dot.</strong></p>`,
+    `<p class="info">27 were ratified: 0.2% of all proposals. The most recent, the 27th, is in the 1789 oval: Congress passed it with the Bill of Rights, and the states finished ratifying it in 1992. <strong>Tap any dot.</strong></p>`
   ];
   const picks = () => `<div class="fn-pick" role="group" aria-label="The twelve amendments of 1789">${C1789.filter(j => !(k === 2 && j >= 27)).map(j => `<button type="button" class="fn-pk${j >= 27 ? " fail" : ""}" data-j="${j}" aria-pressed="${j === sel}" aria-label="${label(j)}">${j < 27 ? j + 1 : ""}</button>`).join("")}</div>`;
   const wirePicks = () => $$(".fn-pk", v).forEach(b => b.onclick = () => open(+b.dataset.j));
   const sync = () => { hits(); draw(); };
   const openC = quiet => {
     sel = -1; showC = true; if (!quiet) SND.play("tap"); sync();
-    I.innerHTML = `<div class="fn-card"><p class="fn-k mono">Passed by Congress 1789 · sent to the states together</p><h4>Twelve amendments in one go</h4><p>Ten were ratified in 1791: the Bill of Rights. One, on Congress’s pay, was ratified in 1992 as the 27th. One, on the size of the House, never was. <strong>Tap one.</strong></p>${picks()}</div>`;
+    I.innerHTML = `<div class="fn-card"><p class="fn-k mono">Passed by Congress 1789 · sent to the states together</p><h4>Twelve amendments in one go</h4><p>Ten were ratified in 1791: the Bill of Rights. One, on Congress’s pay, was not ratified until 1992. It is the 27th and most recent amendment. One, on the size of the House, was never ratified. <strong>Tap one.</strong></p>${picks()}</div>`;
     wirePicks();
   };
   const open = (j, quiet) => {
     sel = j; showC = false; if (!quiet) SND.play("tap"); sync();
     let html;
     if (j < 27) {
-      const a = AMS[j], p = AM_PASSED[j], gap = a[0] - p;
-      const wait = gap <= 0 ? "the same year" : gap === 1 ? "a year later" : `${gap} years later`;
-      html = `<div class="fn-card"><p class="fn-k mono">Passed by Congress ${p} · ratified ${a[0]}, ${wait}</p><h4>Amendment ${a[1]}</h4><p>${a[2].replace(" See the next step.", "").replace(/\.$/, "")}.</p>${inC(j) ? picks() : ""}</div>`;
+      const a = AMS[j], p = AM_PASSED[j], wait = j === 26 ? ", 202 years later" : ""; /* Sept. 25, 1789 to May 7, 1992 */
+      html = `<div class="fn-card"><p class="fn-k mono">Passed by Congress ${p} · ratified ${a[0]}${wait}</p><h4>Amendment ${a[1]}</h4><p>${a[2].replace(" See the next step.", "").replace(/\.$/, "")}.</p>${inC(j) ? picks() : ""}</div>`;
     } else {
       const f = AM_FAIL[j - 27];
       html = `<div class="fn-card fail"><p class="fn-k mono">Passed by Congress ${f.y} · never ratified</p><h4>${f.n}</h4><p>${f.t}</p>${inC(j) ? picks() : ""}</div>`;
@@ -4932,6 +4950,7 @@ S7_FUNNEL.render = function (v) {
   };
   $$(".chip[data-k]", v).forEach(b => b.onclick = () => {
     $$(".chip[data-k]", v).forEach(x => x.setAttribute("aria-pressed", x === b)); k = +b.dataset.k;
+    $$(".fn-key>div", v).forEach(x => x.classList.toggle("on", +x.dataset.key === k));
     if (k === 0 || (k === 2 && sel >= 27)) sel = -1;
     if (k === 0) showC = false;
     sync();
@@ -7804,7 +7823,7 @@ S5_LEFT.render = (f => function (v) { f.call(this, v); const p = $(".panel.lo", 
   if (/^The term is fixed at four years\. /.test(PREDICT[0].why)) PREDICT[0].why = PREDICT[0].why.replace(/^The term is fixed at four years\. /, "The president and Congress are elected separately, for fixed terms, and neither can dismiss the other. "); else miss.push("PREDICT[0].why");
   /* A2: ask what students cannot know yet */
   Object.assign(S7_FUNNEL.guess, { id: "funnel3", q: "Since 1789, members of Congress have proposed about 11,985 amendments. How many of them passed both chambers of Congress?",
-    o: ["7", "15", "33", "110"], a: 2, why: "33. Of those, the states ratified 27, the last in 1992." });
+    o: ["7", "15", "33", "110"], a: 2, why: "33. Of those, the states ratified 27. The most recent took 202 years: Congress passed it in 1789, and the states ratified it in 1992." });
   /* A3: Recount asks who had the last word */
   for (const c of CH) for (const s of c.steps) if (s.film && s.film.id === "recount") Object.assign(s.film, {
     scene: "<em>Recount</em> (HBO, 2008) dramatizes the 36-day fight over Florida’s votes in 2000, from the first recount to the final ruling.",
