@@ -2219,6 +2219,13 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 @keyframes chIn{from{opacity:0}}
 @keyframes pgOut{to{opacity:0;transform:translateX(calc(var(--vd,1)*-36px))}}
 @keyframes pgIn{from{opacity:0;transform:translateX(calc(var(--vd,1)*56px))}}
+
+/* v88: bigger pictures and maps where the screen has room (sizes set by the script at the end) */
+@media (min-width:1200px) and (min-height:640px){
+  #p-inner:has(.step.big){max-width:none}
+  .step.big{grid-template-columns:minmax(0,var(--bt)) minmax(0,var(--bv));column-gap:var(--bg);justify-content:center}
+  .step.big>.src{grid-column:1/-1}
+}
 </style>
 
 <header class="top">
@@ -5673,7 +5680,10 @@ function lcRender(v, o) {
     if (s.all) { zoom.style.transform = ""; rings.style.strokeWidth = ""; return; }
     const R = s.r, x0 = Math.min(...R.map(q => q[0])), y0 = Math.min(...R.map(q => q[1])), x1 = Math.max(...R.map(q => q[0] + q[2])), y1 = Math.max(...R.map(q => q[1] + q[3]));
     const bw = x1 - x0, bh = y1 - y0, zmax = s.z || (phone() ? 3 : 2.6);
-    let k = Math.min(.9 / bw, .9 / bh, zmax); if (k < 1.12) k = 1;
+    let k = Math.min(.9 / bw, .9 / bh, zmax);
+    const was = +root.dataset.was, now = frame.offsetWidth;
+    if (was && now > was) k = Math.min(k, Math.max(k * was / now, im.w / (now * (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1))));
+    if (k < 1.12) k = 1;
     const cl = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
     const tx = cl(.5 - (x0 + bw / 2) * k, 1 - k, 0), ty = cl(.5 - (y0 + bh / 2) * k, 1 - k, 0);
     zoom.style.transform = k === 1 ? "" : `translate(${(tx * 100).toFixed(2)}%,${(ty * 100).toFixed(2)}%) scale(${k.toFixed(3)})`;
@@ -8594,6 +8604,42 @@ addEventListener("resize", () => { const t = $("#p-title"); if (!t || !cur) retu
   fit(); addEventListener("resize", fitAll); document.addEventListener("fullscreenchange", fitAll);
   renderStep = (f => function () { f.apply(this, arguments); sizes(); })(renderStep);
   document.documentElement.classList.add("pzoom");
+})();
+</script><script>
+/* v88: bigger pictures and maps on screens with room to spare. All sizes in the
+   player's own px, that is, before its zoom (--pz). */
+(function () {
+  const PANELS = { "electoral": ["Each state"], "parties": ["The parties traded"],
+    "states": ["States can try"], "constitution": ["Thirteen states"],
+    "midterms": ["Democrats took", "The Senate flipped"] };
+  const stage = $("#p-stage"), inner = $("#p-inner"), mq = matchMedia("(min-width:1200px) and (min-height:640px)");
+  const pz = () => inner.currentCSSZoom || 1;
+  function fit() {
+    const st = inner.querySelector(".step"); if (!st || !cur) return;
+    st.classList.remove("big"); const lc = st.querySelector(".lc"); if (lc) delete lc.dataset.was;
+    if (!mq.matches) return;
+    const s = cur.ch.steps[cur.i], z = pz(), room = Math.min(1500, stage.clientWidth / z - 72);
+    const set = (t, g, v) => { st.style.setProperty("--bt", t + "px"); st.style.setProperty("--bg", g + "px"); st.style.setProperty("--bv", v + "px"); };
+    if (lc) {
+      if (parseFloat(lc.style.getPropertyValue("--ar")) < 1.2) return;
+      const was = lc.querySelector(".lc-frame").offsetWidth, txt = st.querySelector(".step-text").offsetWidth;
+      set(txt, 48, Math.floor(room - txt - 48)); st.classList.add("big"); lc.dataset.was = was;
+      const w = lc.querySelector(".lc-frame").offsetWidth;
+      if (w <= was) { st.classList.remove("big"); delete lc.dataset.was; } else set(txt, 48, w);
+      return;
+    }
+    if (!(PANELS[cur.ch.id] || []).some(t => (s.title || "").startsWith(t))) return;
+    const box = st.querySelector(".step-vis"); if (!box) return;
+    const was = box.offsetWidth, gap = 64, txt = st.querySelector(".step-text").offsetWidth;
+    const avail = stage.clientHeight / z - 64;
+    let lo = was, hi = Math.floor(Math.min(room - txt - gap, was * 1.5)); if (hi <= lo + 12) return;
+    st.classList.add("big");
+    const ok = v => { set(txt, gap, v); return box.offsetHeight <= avail; };
+    if (!ok(hi)) { for (let n = 0; n < 7; n++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; } hi = Math.floor(lo); }
+    if (hi <= was + 12) st.classList.remove("big"); else set(txt, gap, hi);
+  }
+  addEventListener("resize", fit); document.addEventListener("fullscreenchange", fit);
+  renderStep = (f => function () { f.apply(this, arguments); fit(); })(renderStep);
 })();
 </script></body>
 </html>
