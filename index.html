@@ -5079,7 +5079,9 @@ var introHTML = function (s) {
   </article>`;
 }
 /* warm the browser cache for an opener as soon as a chapter card is pointed at */
-function preIntro(id) { const d = INTRO[id]; if (!d || d.pre) return; d.pre = 1; const i = new Image(); i.decoding = "async"; if (!d.lo) { i.sizes = "(max-width: 900px) 100vw, 1200px"; i.srcset = `img/${d.img}_s.jpg 1000w, img/${d.img}.jpg 2000w${hxL(d.img)}`; } i.src = `img/${d.img}.jpg`; }
+function preIntro(id) { const d = INTRO[id]; if (!d || d.pre) return; d.pre = 1; const i = new Image(); i.decoding = "async";
+  if (d.img === "hx_divided" && matchMedia("(max-width:600px)").matches) { i.src = "img/hx_divided_p.jpg"; return; }
+  if (!d.lo) { i.sizes = Math.ceil(100 * Math.max(1, parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1)) + "vw"; i.srcset = `img/${d.img}_s.jpg 1000w, img/${d.img}.jpg 2000w${hxL(d.img)}`; } i.src = `img/${d.img}.jpg`; }
 
 ["pointerover", "focusin", "touchstart"].forEach(ev => document.addEventListener(ev, e => { const a = e.target.closest && e.target.closest("[data-id]"); if (a && INTRO[a.dataset.id]) preIntro(a.dataset.id); }, { passive: true }));
 (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => preIntro(CH[0].id));
