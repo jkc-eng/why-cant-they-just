@@ -2274,7 +2274,7 @@ a.xl:hover{text-decoration-thickness:3px}
       <div>
         <h2 class="display">About the facts</h2>
         <p>Election figures come from official sources: the Federal Election Commission, the U.S. Census Bureau, and the U.S. House of Representatives. Each step lists its own sources.</p>
-        <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” The 2026 midterm figures are final, including the last two House races, Louisiana runoffs on December 12, 2026.</p>
+        <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” The 2026 midterm figures are final and were last checked on December 28, 2026. They include the last two House races, Louisiana runoffs on December 12, 2026.</p>
         <p>Made for History, Society and Culture 2: American History and Society, Aarhus University.</p>
       </div>
       <div>
@@ -3067,7 +3067,7 @@ const EXPL_F = [
     why: "Many voters skip the midterms, but Trump’s did so more often. The figures come from one online poll of 1,000 registered voters." },
   { id: "check26", f: "In a poll from mid-October 2026, 58% said it was more important to elect a Congress that would check Trump than one that would help him pass his agenda (25%).", src: "fowler26", a: 2,
     why: "Voters who want Congress to hold the president back have a reason to vote for the other party. But many of the 58% would have voted against Trump’s party anyway." },
-  { id: "latino26", f: "In 2024 Trump won 48% of Latino voters. In 2026 Republican candidates for the House won 29%.", src: "brookings", a: 3,
+  { id: "latino26", f: "In 2024 about 4 in 10 Latino voters chose Trump. In 2026 only about a third voted for a Republican for the House.", src: "apVoter26", a: 3,
     why: "Some Latino voters may have turned against Trump’s party, while others who had voted for him stayed home. Comparing two groups of voters cannot show which." }
 ];
 const MT_EXPL = {
@@ -3192,9 +3192,9 @@ const MT_MAPS = {
         <div class="stat3">
           <div><b>1 of 5</b><span>new Republican-leaning seats in Texas actually won by Republicans</span></div>
           <div><b>4 of 4</b><span>Democratic seats targeted in Florida that Democrats held</span></div>
-          <div><b>+3</b><span>Democrats’ net gain in the 19 districts most changed by redistricting</span></div>
+          <div><b>4 to 7</b><span>more seats for Republicans than the old maps would have given them, by one estimate</span></div>
         </div>
-        <p class="hint">Republican mapmakers assumed Latino voters would vote as they had in 2024. They did not. Utah’s new map was chosen by a court, not by Democrats. A new Republican map in Missouri was challenged by a referendum and not used, and Virginia’s supreme court blocked a new Democratic map.</p>
+        <p class="hint">The new maps still helped Republicans, but less than planned, partly because fewer Latino voters backed them than in 2024. Utah’s new map was chosen by a court, not by Democrats. Missouri’s new Republican map was not used, and voters rejected it in a referendum in November. Virginia’s supreme court blocked a new Democratic map.</p>
       </div></div>`;
     $("#mwr", v).onclick = e => { e.currentTarget.remove(); $("#mwo", v).classList.remove("off"); };
   }
@@ -6569,7 +6569,7 @@ document.addEventListener("click", e => { const c = e.target.closest(".cite"); i
 { const ab = document.querySelector(".about > div:first-child");
   if (ab) ab.innerHTML = `<h2 class="display">About the facts</h2>
     <p>Election figures come from official records: the Federal Election Commission, the Census Bureau, the House, and the Senate. Founding texts are quoted from the National Archives and Avalon Project transcriptions. Each step lists its sources in short form; tap one to see the full reference.</p>
-    <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” Figures for the 2026 midterms are final, including the last two House races, Louisiana runoffs on December 12, 2026.</p>
+    <p>Where historians or political scientists disagree, the app says so in a box marked “Contested.” Figures for the 2026 midterms are final and were last checked on December 28, 2026. They include the last two House races, Louisiana runoffs on December 12, 2026.</p>
     <p><button class="btn small ghost refs-btn" type="button" id="refs-btn">All references</button></p>
     <p>Made for History, Society and Culture 2: American History and Society, Aarhus University.</p>`;
   const rb = $("#refs-btn"); if (rb) rb.onclick = e => openRefs(null, e.currentTarget); }
@@ -8458,6 +8458,9 @@ STEP_MAP.render = (f => function (v) {
 
 /* ---- v91: the midterms as a case study in the Elections group ---- */
 Object.assign(REF, {
+  rakich26: { sa: "Rakich", a: "Rakich, Nathaniel", y: "2026", t: "“Despite Democrats’ Big Win, Mid-Decade Redistricting Still Benefited Republicans in the 2026 Election.” Votebeat, November 20. Accessed December 28, 2026.", u: "https://www.votebeat.org/national/2026/11/20/redistricting-gerrymandering-dummymander-2026-house-election/" },
+  hancock26: { sa: "Hancock", a: "Hancock, Jason", y: "2026", t: "“Missouri Voters Reject Trump-Backed Congressional Map, Dealing GOP Redistricting Defeat.” <i>Missouri Independent</i>, November 3. Accessed December 28, 2026.", u: "https://missouriindependent.com/2026/11/03/missouri-voters-reject-trump-backed-congressional-map-dealing-gop-redistricting-defeat/" },
+  apVoter26: { sa: "Sanders, Lodhi, and Yoo", a: "Sanders, Linley, Humera Lodhi, and Hyojin Yoo", y: "2026", t: "“AP Voter Poll: How Key Demographic Groups Voted in the 2026 Midterms.” Associated Press, November 3. Republished by PBS NewsHour. Accessed December 28, 2026.", u: "https://www.pbs.org/newshour/politics/ap-voter-poll-how-key-demographic-groups-voted-in-the-2026-midterms" },
   cookNat26: { sa: "Cook", a: "Cook, Charlie", y: "2026", t: "“How Far Will Democratic Waters Recede in the Next Cycle?” Cook Political Report, December 15. Accessed December 28, 2026.", u: "https://www.cookpolitical.com/analysis/national/national-politics/how-far-will-democratic-waters-recede-next-cycle" },
   jones18: { sa: "Jones", a: "Jones, Jeffrey M.", y: "2018", t: "“Midterm Seat Loss Averages 37 for Unpopular Presidents.” Gallup, September 12. Accessed December 28, 2026.", u: "https://news.gallup.com/poll/242093/midterm-seat-loss-averages-unpopular-presidents.aspx" },
   tufte75: { sa: "Tufte", a: "Tufte, Edward R.", y: "1975", t: "“Determinants of the Outcomes of Midterm Congressional Elections.” <em>American Political Science Review</em> 69 (3): 812–26.", u: "https://doi.org/10.2307/1958391" },
@@ -8470,7 +8473,8 @@ Object.assign(REF, {
 MT_HISTORY.sources = ["appMid", "nbc26", "mckendry26", "cbsSen", "jones18"];
 MT_VOTES.sources = ["cookNat26", "nbc26", "mckendry26", "aljaz26"];
 MT_STATES.sources = ["cbsSen", "apMS", "yahoo25", "yahoo13", "multistate", "nbcGov", "scWin", "fec2024"];
-MT_EXPL.sources = ["tufte75", "campbell60", "alesina89", "cbsExit", "bradley26", "fowler26", "brookings", "teixeira26"];
+MT_EXPL.sources = ["tufte75", "campbell60", "alesina89", "cbsExit", "bradley26", "fowler26", "apVoter26", "teixeira26"];
+MT_MAPS.sources = ["ncslMaps", "brookings", "rakich26", "hancock26"];
 MT_NEXT.sources = ["const", "house"];
 refDone = false;
 
