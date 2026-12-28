@@ -2235,6 +2235,13 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 }
 #ch .legend{gap:4px 14px}
 .legend i.avg-key{width:22px;height:0;border-radius:0;border-top:2px dashed var(--ink)}
+
+/* v90: "Start over" under Contents */
+.sh-r .reset{margin-top:14px}
+.sh-r .reset:empty{margin-top:0}
+.sh-r .rs-q,.sh-r .rs-msg{margin:0 0 10px}
+.sh-r .rs-msg{margin-bottom:0}
+@media (pointer:coarse){.sh-r .reset .btn{min-height:44px}}
 </style>
 
 <header class="top">
@@ -2275,7 +2282,7 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
     <div class="wrap">
       <div class="sec-head">
         <h2 class="display">Contents</h2>
-        <p>Take them in any order; the numbers are only a suggestion. About 10 minutes each. A closing chapter puts the pieces together.</p>
+        <div class="sh-r"><p>Take them in any order; the numbers are only a suggestion. About 10 minutes each. A closing chapter puts the pieces together.</p><div class="reset" id="mc-reset" aria-live="polite"></div></div>
       </div>
       <div class="chapters" id="chapters"></div>
     </div>
@@ -2295,7 +2302,6 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
           <h3 id="mc-head">Nothing lit up yet.</h3>
           <p id="mc-text">Start with Congress.</p>
           <button class="btn small" id="mc-next">Open chapter 1 <span class="arr">→</span></button>
-          <div class="reset" id="mc-reset" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -5897,14 +5903,14 @@ function newsStats() {
     <div class="ns"><span class="mono">Senate · 51 for a majority</span>${bar(MID26.senate, 100, 51)}<p><b class="d">${MID26.senate.d}</b> Democrats · <b class="r">${MID26.senate.r}</b> Republicans · ${MID26.senate.u} not yet called</p></div>
     <p class="hint">As reported ${MID26.asOf} (AP, CBS News). Senate Democrats include two independents. Numbers will change as counting finishes.</p>`;
 }
-function hasProgress() { const k = o => o && Object.keys(o).length; return !!(k(PROG.done) || k(PROG.terms) || k(PROG.guess) || k(PROG.quiz)); }
+function hasProgress() { return Object.values(PROG).some(v => v && (typeof v !== "object" || Object.keys(v).length)); }
 function renderReset(msg) {
   const box = $("#mc-reset"); if (!box) return;
   if (msg) { box.innerHTML = `<p class="rs-msg">${msg}</p>`; return; }
   if (!hasProgress()) { box.innerHTML = ""; return; }
-  box.innerHTML = `<button type="button" class="rs-link" id="rs-go">Start over</button>`;
+  box.innerHTML = `<button type="button" class="btn ghost small" id="rs-go">Start over</button>`;
   $("#rs-go").onclick = () => {
-    box.innerHTML = `<p class="rs-q">Erase your finished chapters, collected words, and quiz scores on this device?</p><div class="rs-row"><button type="button" class="btn small" id="rs-yes">Yes, start over</button><button type="button" class="btn ghost small" id="rs-no">Cancel</button></div>`;
+    box.innerHTML = `<p class="rs-q">Erase your saved place, finished chapters, collected words, and answers on this device?</p><div class="rs-row"><button type="button" class="btn small" id="rs-yes">Yes, start over</button><button type="button" class="btn ghost small" id="rs-no">Cancel</button></div>`;
     $("#rs-no").onclick = () => { renderReset(); $("#rs-go").focus(); };
     $("#rs-yes").onclick = () => { PROG = { done: {} }; saveProg(); SND.play("soft"); renderHome(); renderReset("All clear. Start again with chapter 1."); };
     $("#rs-no").focus();
