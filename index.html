@@ -2215,6 +2215,11 @@ a.xl{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;
 a.xl:hover{text-decoration-thickness:3px}
 .xl-back{margin:0 0 18px}
 .d-mid{margin:4px 0 22px}
+/* v93: historical pictures in the empty stretch under the text */
+.step-text>.hist{margin:24px 0 0}
+.hist img{height:auto}
+.hist.sq img{width:min(100%,var(--hw,330px))}
+@media (max-width:900px){.step-text>.hist{order:2;margin-top:28px}}
 </style>
 
 <header class="top">
@@ -8607,6 +8612,40 @@ addEventListener("resize", () => { const t = $("#p-title"); if (!t || !cur) retu
     root.style.setProperty("--sbw", w + "px");
   };
   set(); addEventListener("resize", set);
+})();
+</script>
+<script>
+/* v93: historical pictures. HIST: chapter, start of the step's title, picture, size, caption, alt text */
+Object.assign(IMG, {
+  h_lbj1964: { file: "img/h_lbj1964.jpg", credit: "President Johnson signs the Civil Rights Act, July 2, 1964. Photo: Cecil Stoughton, White House Press Office. Public domain.", url: "https://commons.wikimedia.org/wiki/File:Lyndon_Johnson_signing_Civil_Rights_Act,_July_2,_1964.jpg" },
+  h_emanc1864: { file: "img/h_emanc1864.jpg", credit: "Francis Bicknell Carpenter, First Reading of the Emancipation Proclamation of President Lincoln, 1864. U.S. Senate Collection. Public domain.", url: "https://www.senate.gov/art-artifacts/fine-art/paintings/33_00005_000.htm" },
+  h_barnard1955: { file: "img/h_barnard1955.jpg", credit: "Barnard School, Washington, D.C., May 27, 1955. Photo: Thomas J. O’Halloran, U.S. News & World Report, Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2003654384/" },
+  h_boston1851: { file: "img/h_boston1851.jpg", credit: "“Caution!! Colored People of Boston,” poster, April 24, 1851 (detail). Library of Congress. Public domain.", url: "https://www.loc.gov/item/rbpe.06002200/" },
+  h_era1977: { file: "img/h_era1977.jpg", credit: "Opponents of the Equal Rights Amendment outside the White House, February 4, 1977. Photo: Warren K. Leffler, Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2011648744/" },
+  h_lexington1775: { file: "img/h_lexington1775.jpg", credit: "Amos Doolittle after Ralph Earl, The Battle of Lexington, April 19th 1775, plate 1, 1775 (detail). New York Public Library. Public domain.", url: "https://digitalcollections.nypl.org/items/510d47e0-f558-a3d9-e040-e00a18064a99" },
+  h_brains1871: { file: "img/h_brains1871.jpg", credit: "Thomas Nast, “The ‘Brains,’” Harper’s Weekly, October 21, 1871. Massachusetts Historical Society. Public domain.", url: "https://www.masshist.org/database/5895" },
+  h_judge1884: { file: "img/h_judge1884.jpg", credit: "Frank Beard, “Another Voice for Cleveland,” The Judge, September 27, 1884 (detail). Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/95522869/" }
+});
+(function () {
+  const HIST = [
+    ["president", "What can the president do alone", "h_lbj1964", [1400, 751], 0, "<b>President Lyndon B. Johnson signs the Civil Rights Act, July 2, 1964.</b> Martin Luther King Jr. stands behind him. Johnson had pushed hard for the law, but only Congress could pass it, and it took up 60 working days in the Senate. Photo: Cecil Stoughton, White House.", "President Johnson signs a document at a small desk, with Martin Luther King Jr. and a crowd of men in suits behind him"],
+    ["president", "An order is quick to sign", "h_emanc1864", [1400, 775], 0, "<b>Abraham Lincoln reads the Emancipation Proclamation to his cabinet in 1862.</b> From January 1, 1863, this order declared enslaved people free in the areas still in rebellion. Ending slavery in the whole country took a constitutional amendment, the 13th, in 1865. Painting by Francis Bicknell Carpenter, 1864. U.S. Senate Collection.", "Painting of Abraham Lincoln seated with a document in his hand, surrounded by the seven members of his cabinet"],
+    ["court", "Some of the biggest decisions", "h_barnard1955", [970, 590], 0, "<b>Barnard School, Washington, D.C., May 27, 1955,</b> a year after the Court ruled against segregated public schools. Much of the South held out for years. Photo: Thomas J. O’Halloran, Library of Congress.", "Black and white schoolgirls in summer dresses stand in line in a classroom, with boys seated behind them"],
+    ["states", "Drive across a state line", "h_boston1851", [1000, 981], 330, "<b>A poster in Boston, April 24, 1851 (detail).</b> Massachusetts had banned slavery, but people who had escaped from the South were not safe there. The federal Fugitive Slave Act of 1850 made officers in free states help send them back. Library of Congress.", "Printed poster: Caution!! Colored people of Boston, one and all, you are hereby respectfully cautioned and advised to avoid conversing with the watchmen and police officers of Boston, for since the recent order of the mayor and aldermen, they are empowered to act as kidnappers and slave catchers"],
+    ["constitution", "Thirteen states with 4%", "h_era1977", [1000, 650], 390, "<b>Phyllis Schlafly and other opponents of the Equal Rights Amendment outside the White House, February 4, 1977.</b> Congress had passed the amendment, against discrimination by sex, in 1972. By the 1982 deadline 35 states had ratified it, three too few. Three more did so decades later, but it has not been added to the Constitution. Photo: Warren K. Leffler, Library of Congress.", "A smiling woman in a white coat with a large Stop ERA badge, among women carrying protest signs"],
+    ["constitution", "Americans still argue", "h_lexington1775", [1180, 700], 0, "<b>The militia of Lexington, Massachusetts, scatters under British fire, April 19, 1775,</b> the first day of the Revolutionary War. A militia was made up of local men, not full-time soldiers, who turned out with their weapons when called. Engraving by Amos Doolittle after Ralph Earl, 1775 (detail). New York Public Library.", "Hand-colored engraving of a village green: lines of soldiers in red coats fire while men in ordinary clothes run or lie on the ground"],
+    ["divided", "Spending more does not", "h_brains1871", [800, 880], 300, "<b>“The ‘Brains,’” by Thomas Nast, 1871.</b> The suspicion that money wins elections is an old one. Nast gave William Tweed, the boss of New York City’s Democratic Party organization, a bag of money for a head. <em>Harper’s Weekly</em>, Massachusetts Historical Society.", "Cartoon of a large man in a suit, hands in his pockets, with a money bag marked with a dollar sign in place of his head"],
+    ["divided", "Attacks on the other side", "h_judge1884", [596, 574], 330, "<b>“Another Voice for Cleveland,” from the magazine <em>The Judge</em>, 1884.</b> Republicans attacked Grover Cleveland, the Democrat running for president, over a child born outside marriage. He admitted that he might be the father, and won. Drawing by Frank Beard, Library of Congress.", "Color cartoon: a baby in a weeping woman’s arms screams “I want my pa!” at Grover Cleveland, who covers his ears"]
+  ];
+  HIST.forEach(h => { const c = CH.find(c => c.id === h[0]), st = c && c.steps.find(x => (x.title || "").startsWith(h[1])); if (st) st._pic = h[2], st._hist = h; });
+  const add = () => {
+    const h = cur && cur.ch.steps[cur.i]._hist, body = h && $("#p-inner .step-text .body"); if (!body || $("#p-inner .hist")) return;
+    const [w, ht] = h[3];
+    body.insertAdjacentHTML("afterend", `<figure class="figure hist${h[4] ? " sq" : ""}"${h[4] ? ` style="--hw:${h[4]}px"` : ""}><img src="${IMG[h[2]].file}" width="${w}" height="${ht}" alt="${h[6]}" decoding="async"><figcaption>${h[5]} <a href="${IMG[h[2]].url}" target="_blank" rel="noopener">Source</a></figcaption></figure>`);
+  };
+  renderStep = (f => function () { f.apply(this, arguments); add(); })(renderStep);
+  add(); // a page opened straight from its address is drawn before this script runs
+  const cr = $("#credits"); if (cr) cr.innerHTML = Object.values(IMG).map(m => `<li>${m.credit} <a href="${m.url}" target="_blank" rel="noopener">Source</a></li>`).join("");
 })();
 </script>
 </body>
