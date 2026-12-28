@@ -2229,6 +2229,51 @@ a.xl:hover{text-decoration-thickness:3px}
 /* note under the speaker button */
 #snd-note{position:fixed;z-index:45;right:max(12px,calc((100vw - 1140px) / 2));width:min(320px,calc(100vw - 24px));margin:0;padding:12px 14px;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:4px;font-size:1rem;line-height:1.45}
 #snd-note[hidden]{display:none}
+
+/* v95 preview: how many justices each president appointed (ch. 3) */
+.pj{display:grid;gap:5px}
+.pj-r{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:5px;align-items:center;min-height:27px}
+.pj-r>b{font-weight:650;font-size:1rem;line-height:1.2}
+.pj-r>b small{margin-left:4px;font-weight:400;font-size:.8rem;color:var(--ink-3)}
+.pj-r button{display:flex;align-items:center;justify-content:center;height:27px;border-radius:4px;font-style:normal;font-weight:600;font-size:.86rem;color:#fff}
+.pj-r button.R{background:#B52D37}.pj-r button.D{background:#2A5AA6}
+.pj-r em{grid-column:2/-1;font-style:normal;color:var(--ink-2)}
+.pj-r button{border:0;padding:0;font-family:inherit;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.24);transition:filter .15s,scale .15s}
+.pj-r button:hover{filter:brightness(1.18)}.pj-r button:active{scale:.97}
+.pj-w{box-sizing:border-box}.pj-w.open>:not(.pj-d){display:none}.pj-w.open{display:grid}
+.pj-d{display:grid;grid-template:"i t" auto "i b" auto "i c" 1fr/minmax(0,32%) minmax(0,1fr);gap:0 22px}.pj-c{grid-area:c}
+.pj-d img{grid-area:i;display:block;width:100%;height:auto;max-height:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:6px}
+.pj-t{grid-area:t}.pj-b{grid-area:b;display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.pj-d h3{margin:0 0 4px;font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:1.5rem;line-height:1.1}
+.pj-d p{margin:0 0 8px;font-size:1rem;line-height:1.45}
+.pj-d .pj-y{font-size:.9rem;color:var(--ink-2)}.pj-d .pj-c{font-size:.75rem;line-height:1.35;color:var(--ink-3)}
+.pj-n{margin:10px 0 0;font-size:.84rem;line-height:1.4;color:var(--ink-3)}
+@media (max-width:430px){.pj-r button{font-size:.76rem}.pj-r>b{font-size:.92rem}.pj-r>b small{display:block;margin:0}}
+@media (max-width:480px){.pj-d{display:block}.pj-d img{float:left;width:36%;margin:0 14px 6px 0}.pj-b{clear:both;padding-top:2px}.pj-d h3{font-size:1.25rem}}
+@media (max-width:380px){.pj-r button{font-size:.68rem}}
+
+/* v95 preview: three campaign ads (ch. 9) */
+.ad-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ad-g{display:grid;grid-template:"m w" auto "m y" 1fr/minmax(0,7fr) minmax(0,6fr);column-gap:clamp(20px,3vw,44px);align-items:start}
+.ad-w{grid-area:w}.ad-y{grid-area:y}
+.ad-m{grid-area:m;background:#0b0f18;border-radius:6px;overflow:hidden;display:flex;justify-content:center}
+.ad-m .clip{display:block;width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.step.scene .ad-m .clip{max-width:none}
+.ad-m .clip-go,.ad-m .clip-v{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:calc(100vh/var(--pz,1) - 350px);min-height:240px;border-radius:0;background:#0b0f18}
+.ad-m .clip-go img{width:100%;height:100%;object-fit:contain}
+.ad-p{display:block;width:auto;max-width:100%;height:calc(100vh/var(--pz,1) - 350px);min-height:400px;aspect-ratio:902/1400;object-fit:contain}
+.ad-h{margin:0 0 8px;font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:1.5rem;line-height:1.12}
+.ad-h small{display:block;margin-bottom:3px;font-family:var(--f-body);font-stretch:100%;font-weight:600;font-size:.86rem;color:var(--ink-3)}
+.ad-q{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;width:100%;aspect-ratio:4/3;max-height:calc(100vh/var(--pz,1) - 350px);min-height:240px;padding:clamp(18px,3vw,40px);color:#fff}
+.ad-q p{margin:0;font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.12;text-wrap:balance}
+.ad-f{display:block;width:100%;aspect-ratio:16/9;border:0}
+.ad-q small{font-size:.9rem;color:#c3c9d6}
+.ad-q .btn{background:var(--mark);color:#1b1500;border-color:var(--mark)}
+.ad-w p,.ad-y p{margin:0 0 10px;font-size:1rem;line-height:1.48;color:var(--ink-2)}
+.ad-w b,.ad-y b{color:var(--ink)}
+.ad-y .ad-s{margin:0;font-size:.84rem;line-height:1.45;color:var(--ink-3)}
+@media (max-width:900px){.ad-q{max-height:none;aspect-ratio:auto}.ad-m .clip-go,.ad-m .clip-v{max-height:none;min-height:0}.ad-p{height:auto;min-height:0;width:100%}}
+@media (max-width:640px){.ad-g{grid-template:"w" auto "m" auto "y" auto/minmax(0,1fr)}.ad-m{margin:4px 0 14px}.ad-p{width:min(100%,300px)}}
 </style>
 
 <header class="top">
@@ -8689,6 +8734,122 @@ refDone = false;
   renderStep = (f => function () { f.apply(this, arguments); add(); })(renderStep);
   if (cur) renderStep(); // a page opened straight from its address is drawn before this script runs
 })();
+</script>
+<script>
+/* ---- v95 preview: two new pages ---- */
+Object.assign(REF, {
+  lrc2024: { sa: "Museum of the Moving Image", a: "Museum of the Moving Image", y: "n.d.", t: "“Sex Changes for Prisoners.” 2024. <em>The Living Room Candidate</em>. Accessed December 28, 2026.", u: "https://www.livingroomcandidate.org/commercials/2024/sex-changes-for-prisoners" },
+  trumpYt24: { sa: "Trump", a: "Trump, Donald J.", y: "2024", t: "“I Don’t Want.” Campaign ad. YouTube. Accessed December 28, 2026.", u: "https://www.youtube.com/watch?v=x8hAFHB54gE" },
+  factcheck24: { sa: "Yandell", a: "Yandell, Kate", y: "2024", t: "“Harris’ Position on Health Care for Transgender Prisoners and Detainees.” FactCheck.org, October 4. Updated October 18.", u: "https://www.factcheck.org/2024/10/harris-position-on-health-care-for-transgender-prisoners-and-detainees/" },
+  yilek24: { sa: "Yilek", a: "Yilek, Caitlin", y: "2024", t: "“Trump Campaign Has Spent Millions on Anti-Trans Ads.” CBS News, October 16.", u: "https://www.cbsnews.com/news/trump-anti-trans-ads-spending/" },
+  knolle24: { sa: "Knolle", a: "Knolle, Sharon", y: "2024", t: "“Trump’s Anti-They/Them Ad Wasn’t about Trans Issues but ‘Misplaced Priorities,’ Campaign Political Director Says.” <em>TheWrap</em>, November 11.", u: "https://www.thewrap.com/trump-campaign-anti-trans-ads-misplaced-priorities-cnn" },
+  cillizza24: { sa: "Cillizza", a: "Cillizza, Chris", y: "2024", t: "“The Morning: This One Ad May Have Won Donald Trump the Election.” <em>So What</em> (newsletter), November 8.", u: "https://chriscillizza.substack.com/p/the-morning-this-one-ad-may-have" },
+  ground24: { sa: "Ground Media", a: "Ground Media", y: "2024", t: "“Ground Media Study Finds Trump’s Anti-Trans Ad Fails Politically, but Dangerously Erodes Public Support for Trans People.” October 24.", u: "https://ground.media/news/ground-media-study-finds-trumps-anti-trans-ad-fails-politically-but-dangerously-erodes-public-support-for-trans-people" },
+  mann2016: { sa: "Mann", a: "Mann, Robert", y: "2016", t: "“How the ‘Daisy’ Ad Changed Everything about Political Advertising.” <em>Smithsonian Magazine</em>, April 13.", u: "https://www.smithsonianmag.com/history/how-daisy-ad-changed-everything-about-political-advertising-180958741/" },
+  scMembers: { sa: "Supreme Court of the United States", a: "Supreme Court of the United States", y: "n.d.", t: "“Justices 1789 to Present.” Accessed December 28, 2026.", u: "https://www.supremecourt.gov/about/members_text.aspx" },
+  daisyLoc: { sa: "Library of Congress", a: "Library of Congress", y: "n.d.", t: "“[Daisy Ad].” 1964. Tony Schwartz Collection. Accessed December 28, 2026.", u: "https://www.loc.gov/item/2024601043/" },
+  lrcDaisy: { sa: "Museum of the Moving Image", a: "Museum of the Moving Image", y: "n.d.", t: "“Peace Little Girl (Daisy).” <em>The Living Room Candidate</em>. Accessed December 28, 2026.", u: "https://www.livingroomcandidate.org/commercials/1964/peace-little-girl-daisy" },
+  lrc1952: { sa: "Museum of the Moving Image", a: "Museum of the Moving Image", y: "n.d.", t: "“1952: Eisenhower vs. Stevenson.” <em>The Living Room Candidate</em>. Accessed December 28, 2026.", u: "https://www.livingroomcandidate.org/commercials/1952" },
+  cartoonIke: { sa: "Cartoon Research", a: "Cartoon Research", y: "2015", t: "“The Disney Animated Presidential Commercial.” December 17. Accessed December 28, 2026.", u: "https://cartoonresearch.com/index.php/the-disney-animated-presidential-commercial/" },
+  mckLoc: { sa: "Library of Congress", a: "Library of Congress", y: "n.d.", t: "“Prosperity at Home, Prestige Abroad.” Poster, between 1895 and 1900. Accessed December 28, 2026.", u: "https://www.loc.gov/item/2002719195/" }
+});
+refDone = false;
+
+/* 1. How many justices each president appointed; each one opens a short introduction: [name, years, president, text] */
+const JI = {
+  "O’Connor": ["Sandra Day O’Connor", "1981–2006, retired", "Ronald Reagan", "The first woman on the Court. O’Connor was a moderate conservative whose vote often decided close cases."],
+  Scalia: ["Antonin Scalia", "1986–2016, died in office", "Ronald Reagan", "The best-known defender of the idea that the Constitution means what it meant when it was written. When Scalia died, the Senate left the seat empty for more than a year."],
+  Kennedy: ["Anthony Kennedy", "1988–2018, retired", "Ronald Reagan", "Often the deciding vote between the Court’s conservatives and liberals. Kennedy wrote the 2015 ruling that made same-sex marriage legal in every state."],
+  Souter: ["David Souter", "1990–2009, retired", "George H. W. Bush", "Chosen by a Republican, Souter came to vote mostly with the liberal justices, and retired when a Democrat was president. A president can’t be sure how a justice will vote."],
+  Thomas: ["Clarence Thomas", "1991–today", "George H. W. Bush", "The second Black justice, one of the most conservative, and the longest-serving member of today’s Court. The Senate confirmed Thomas 52 to 48 after Anita Hill, a former employee, accused him of sexual harassment. He denied it."],
+  Ginsburg: ["Ruth Bader Ginsburg", "1993–2020, died in office", "Bill Clinton", "The second woman on the Court. As a lawyer, Ginsburg had argued six cases about sex discrimination before the Supreme Court and won five."],
+  Breyer: ["Stephen Breyer", "1994–2022, retired", "Bill Clinton", "Breyer retired at 83, while a Democrat was president and Democrats ran the Senate. The seat went to Ketanji Brown Jackson, who had once worked as Breyer’s law clerk."],
+  Roberts: ["John Roberts", "2005–today, chief justice", "George W. Bush", "As chief justice, Roberts leads the Court but has one vote like the others. In 2012 that vote saved most of President Obama’s health care law, five to four."],
+  Alito: ["Samuel Alito", "2006–today", "George W. Bush", "Alito wrote the 2022 decision in <em>Dobbs</em> that overturned <em>Roe v. Wade</em> and let each state decide on abortion."],
+  Sotomayor: ["Sonia Sotomayor", "2009–today", "Barack Obama", "The first Hispanic justice. Sotomayor grew up in the Bronx, in New York City, and was a prosecutor and a judge before joining the Court."],
+  Kagan: ["Elena Kagan", "2010–today", "Barack Obama", "The only member of today’s Court who had never been a judge. Kagan had been dean of Harvard Law School and the lawyer who argues the government’s cases before the Court."],
+  Gorsuch: ["Neil Gorsuch", "2017–today", "Donald Trump", "Gorsuch took Antonin Scalia’s seat. It had been empty for almost 14 months because the Senate would not vote on President Obama’s nominee."],
+  Kavanaugh: ["Brett Kavanaugh", "2018–today", "Donald Trump", "Kavanaugh took Anthony Kennedy’s seat, after once working as Kennedy’s law clerk. The Senate voted 50 to 48, after Christine Blasey Ford accused Kavanaugh of sexual assault. He denied it."],
+  Barrett: ["Amy Coney Barrett", "2020–today", "Donald Trump", "Barrett took Ruth Bader Ginsburg’s seat. The Senate confirmed Barrett eight days before the 2020 election, 52 to 48, without a single Democratic vote."],
+  Jackson: ["Ketanji Brown Jackson", "2022–today", "Joe Biden", "The first Black woman on the Court, and the first justice who had worked as a federal public defender, a lawyer for people who can’t afford one."]
+};
+const JC = { barrett: "Fred Schilling, Supreme Court of the United States", jackson: "Fred Schilling, Supreme Court of the United States", kavanaugh: "Fred Schilling, Supreme Court of the United States", gorsuch: "Franz Jantzen, Supreme Court of the United States", kennedy: "Supreme Court of the United States", scalia: "Supreme Court of the United States", oconnor: "Library of Congress", souter: "Joseph Bailey, National Geographic Society, courtesy of the Supreme Court of the United States" };
+const SEATS = {
+  kicker: "No fixed terms",
+  title: "How many justices a president appoints is partly luck.",
+  body: `<p>A seat opens when a justice dies or retires, and nobody knows when that will be. In four years, Jimmy Carter got no seats to fill and Donald Trump got three. <strong>Tap a justice for a picture and a short introduction.</strong></p>`,
+  sources: ["scMembers", "scotus-members", "sen-noms", "dobbs", "nprThomas"],
+  render(v) {
+    const R = [["Carter", "1977–81", "D"], ["Reagan", "1981–89", "R", "O’Connor", "Scalia", "Kennedy"], ["Bush", "1989–93", "R", "Souter", "Thomas"], ["Clinton", "1993–2001", "D", "Ginsburg", "Breyer"], ["G. W. Bush", "2001–09", "R", "Roberts", "Alito"], ["Obama", "2009–17", "D", "Sotomayor", "Kagan"], ["Trump", "2017–21", "R", "Gorsuch", "Kavanaugh", "Barrett"], ["Biden", "2021–25", "D", "Jackson"]];
+    v.innerHTML = `<div class="panel"><div class="pj">${R.map(([n, y, p, ...j]) => `<div class="pj-r"><b>${n} <small>${y}</small></b>${j.length ? j.map(x => `<button class="${p}" data-j="${x}" aria-haspopup="dialog">${x}</button>`).join("") : "<em>None</em>"}</div>`).join("")}</div>
+      <p class="pj-n"><span class="rep-t">Red: Republican.</span> <span class="dem-t">Blue: Democrat.</span> In the term that began in 2025, Trump has appointed none so far.</p></div>`;
+    const pn = $(".panel", v); pn.classList.add("pj-w");
+    const close = b => { const d = $(".pj-d", pn); if (d) { d.remove(); pn.classList.remove("open"); pn.style.minHeight = ""; if (b) b.focus({ preventScroll: true }); } };
+    $$(".pj-r button", v).forEach((b, i, all) => b.onclick = () => {
+      close(); SND.play("tap"); const [n, y, pr, t] = JI[b.dataset.j], f = b.dataset.j.toLowerCase().replace(/[^a-z]/g, "");
+      pn.style.minHeight = pn.offsetHeight + "px"; pn.classList.add("open"); // the card takes the list’s place at the same height
+      pn.insertAdjacentHTML("beforeend", `<div class="pj-d" role="dialog" aria-label="${n}"><img src="img/j_${f}.jpg" width="360" height="450" alt="Official portrait of ${n}."><div class="pj-t"><h3>${n}</h3><p class="pj-y">${y}<br>Appointed by ${pr}</p><p>${t}</p></div><div class="pj-b"><button class="btn small" data-x>Back to the list</button><button class="btn small ghost" data-n>Next justice</button></div><p class="pj-c">Photo: ${JC[f] || "Steve Petteway, Supreme Court of the United States"}</p></div>`);
+      const d = $(".pj-d", pn); $("[data-x]", d).onclick = () => { SND.play("tap"); close(b); }; $("[data-n]", d).onclick = () => all[(i + 1) % all.length].click();
+      d.onkeydown = e => { if (e.key === "Escape") { e.stopPropagation(); close(b); } }; $("[data-x]", d).focus({ preventScroll: true });
+    });
+  }
+};
+
+/* 2. Three campaign ads, with their words read closely */
+Object.assign(CLIPS, {
+  ike1952: { t: "Ike for President", d: "Television, 1952", len: "1:01", ar: "4/3", cap: "", src: "Prelinger Archives, public domain", url: "https://archive.org/details/Eisenhow1952" },
+  daisy1964: { t: "Daisy", d: "NBC, September 7, 1964", len: "1:00", ar: "4/3", cap: "", src: "Tony Schwartz Collection, Library of Congress", url: "https://www.loc.gov/item/2024601043/" }
+});
+const adVtt = l => "WEBVTT\n\n" + l.map(([a, b, x], i) => { const f = s => `00:${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(3).padStart(6, "0")}`; return `${i + 1}\n${f(a)} --> ${f(b)} line:-2\n${x}\n`; }).join("\n");
+CLIP_VTT.daisy1964 = { s: adVtt([[2.3, 9, "Girl: One, two, three, four,"], [9.2, 16.5, "five, seven, six,"], [16.6, 23.3, "six, eight, nine, nine…"], [23.4, 32.6, "Man: Ten, nine, eight, seven, six, five, four, three, two, one, zero."], [32.7, 35.6, "[Explosion]"], [35.8, 38.6, "President Johnson: These are the stakes."], [39, 45.6, "To make a world in which all of God’s children can live, or to go into the dark."], [46, 51.8, "We must either love each other, or we must die."], [52.2, 55.2, "Announcer: Vote for President Johnson on November 3."], [55.3, 58.6, "The stakes are too high for you to stay home."]]) };
+CLIP_VTT.ike1952 = { s: adVtt([[5, 9, "Ike for president, Ike for president"], [9, 13, "You like Ike, I like Ike, everybody likes Ike for president"], [13, 17, "Hang out the banner, beat the drum, we’ll take Ike to Washington"], [17, 19, "We don’t want John or Dean or Harry"], [19, 21, "Let’s do that big job right"], [21, 24.8, "Let’s get in step with the guy that’s hep, get in step with Ike"], [25, 29, "You like Ike, I like Ike, everybody likes Ike for president"], [29, 33, "Hang out the banner, beat the drum, we’ll take Ike to Washington"], [33, 37, "We’ve got to get where we are going, travel day and night for president"], [37.2, 40.4, "Let Adlai go the other way, we’ll all go with Ike"], [40.6, 45, "You like Ike, I like Ike, everybody likes Ike for president"], [45, 51, "Hang out the banner, beat the drum, we’ll take Ike to Washington"], [53, 57, "Now is the time for all good Americans to come to the aid of their country"], [57.2, 61, "Vote for Eisenhower"]]) };
+IMG.ad_mck1900 = { file: "img/ad_mck1900.jpg", credit: "“Prosperity at Home, Prestige Abroad,” campaign poster for William McKinley, between 1895 and 1900. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2002719195/" };
+const YT_OK = /(^|\.)github\.io$|^localhost$/.test(location.hostname); // claude.ai blocks outside players, so the ad is a link there
+const ADS = [
+  { tab: "Poster, about 1900", h: "The whole country carries McKinley",
+    w: "William McKinley, a Republican, won the presidency in 1896 and again in 1900. This is one of his campaign posters.",
+    p: ["It shows a country that agrees. Workers and a man in evening dress lift McKinley together on a giant gold coin. The slogan, “Prosperity at home, prestige abroad,” promises two things that nobody is against.", "The real fight of those years is hidden in two words on the coin. “Sound money” was the Republican name for a dollar backed by gold. Democrats wanted silver too, which would have eased farmers’ debts."],
+    src: `Northwestern Lithograph Company, Milwaukee, between 1895 and 1900. Library of Congress. <a href="${IMG.ad_mck1900.url}" target="_blank" rel="noopener">Source</a>` },
+  { tab: "TV cartoon, 1952", h: "Everybody likes Ike, so you should too", clip: "ike1952",
+    w: "Dwight Eisenhower, the general known as Ike, ran for president as a Republican in 1952. Short TV ads were new in presidential campaigns. Volunteers from the Disney studio drew this one.",
+    p: ["It says that everyone has already decided. A parade marches past, the tune repeats “everybody likes Ike,” and you are invited to join. The song gives no reason to choose him and never says that he is a Republican.", "The Democrat, Adlai Stevenson, gets one line and rides off in the dark: “Let Adlai go the other way.”"],
+    src: `Citizens for Eisenhower, 1952. Prelinger Archives, public domain. <a href="https://archive.org/details/Eisenhow1952" target="_blank" rel="noopener">Source</a>` },
+  { tab: "“Daisy,” 1964", h: "Vote for Johnson, or risk nuclear war", clip: "daisy1964",
+    w: "President Lyndon Johnson, a Democrat, ran against Barry Goldwater, a Republican who had called the nuclear bomb “merely another weapon.” In the ad, a girl counts the petals of a flower. Then a man’s voice counts down to a nuclear explosion.",
+    p: ["It works through fear, and it never mentions Goldwater. Viewers who remember what he said make the connection themselves. Over the explosion, Johnson says: “These are the stakes.”", "The campaign paid to show it once. Then ABC and CBS showed it again on the news. Robert Mann, who wrote a book about “Daisy,” argues that it made fear a regular part of American political ads."],
+    src: `Doyle Dane Bernbach and Tony Schwartz for the Democratic National Committee, NBC, September 7, 1964. Library of Congress. <a href="https://www.loc.gov/item/2024601043/" target="_blank" rel="noopener">Source</a>` },
+  { tab: "Attack ad, 2024", h: "Harris cares about other people, not you",
+    q: ["Kamala is for they/them. President Trump is for you.", "The closing line of the ad", "x8hAFHB54gE"],
+    w: "Donald Trump, a Republican, ran against Vice President Kamala Harris, a Democrat. His ad attacks Harris over surgery for transgender prisoners and over transgender athletes in girls’ sports. In 2019 Harris had said that transgender prisoners should have access to the surgery they need. By October 2024, two federal prisoners had received it. The men at the microphones are radio hosts, clipped from their own show.",
+    p: ["It turns an issue that directly touches few voters into a question of whose side a candidate is on. The closing line does it with pronouns. “They/them,” which some transgender and nonbinary people use, comes to mean other people. “You” is whoever is watching.", "Critics said that the ad demonized transgender people. Trump’s campaign said that it was about Harris’s priorities. Did it work? Tests by a group that backed Harris found that this version moved viewers toward Trump. Another experiment found no clear effect on votes."],
+    src: `Donald J. Trump for President, 2024, from the campaign’s own <a href="https://www.youtube.com/watch?v=x8hAFHB54gE" target="_blank" rel="noopener">YouTube channel</a>.` }
+];
+const DV_ADS = {
+  kicker: "What the money buys", cls: "scene",
+  title: "What does campaign money buy? Ads like these.",
+  body: `<p>American candidates may buy as many TV ads as they can pay for. Danish TV may not show political ads at all. Here are four ways to sell a president: <strong>show that everyone agrees, make it catchy, scare people, or say that the other side doesn’t care about you.</strong></p>`,
+  sources: ["fecBuckley", "rtv2013", "mckLoc", "lrc1952", "cartoonIke", "daisyLoc", "lrcDaisy", "mann2016", "trumpYt24", "lrc2024", "factcheck24", "yilek24", "knolle24", "cillizza24", "ground24"],
+  render(v) {
+    v.innerHTML = `<div class="no-swipe"><div class="ad-tabs">${ADS.map((a, i) => `<button class="chip" data-a="${i}" aria-pressed="false">${a.tab}</button>`).join("")}</div><div class="ad-g"></div></div>`;
+    const show = i => {
+      const a = ADS[i], g = $(".ad-g", v); $$(".ad-tabs .chip", v).forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      g.innerHTML = `<div class="ad-w"><h3 class="ad-h"><small>The message</small>${a.h}</h3><p><b>What it is.</b> ${a.w}</p></div>
+        <div class="ad-m">${a.q ? `<div class="ad-q"><p>“${a.q[0]}”</p><small>${a.q[1]}</small>${YT_OK ? `<button class="btn small" id="adYt">Play the ad</button>` : `<a class="btn small" href="https://www.youtube.com/watch?v=${a.q[2]}" target="_blank" rel="noopener">Watch the ad on YouTube</a>`}</div>` : a.clip ? clipHTML(a.clip) : `<img class="ad-p" src="${IMG.ad_mck1900.file}" width="902" height="1400" alt="Poster: McKinley holds a flag and lifts his hat, standing on a giant gold coin carried by a crowd of men. Behind him, ships and factories against a yellow sunrise.">`}</div>
+        <div class="ad-y"><p><b>How it persuades.</b> ${a.p.join("</p><p>")}</p><p class="ad-s">${a.src}</p></div>`;
+      const t = $(".clip-txt", g); if (t) t.remove();
+      const yt = $("#adYt", g); // nothing is loaded from YouTube until the reader presses play
+      if (yt) yt.onclick = () => { $(".ad-m", g).innerHTML = `<iframe class="ad-f" src="https://www.youtube-nocookie.com/embed/${a.q[2]}?autoplay=1&rel=0&playsinline=1" title="Trump campaign ad, 2024" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; };
+    };
+    $$(".ad-tabs .chip", v).forEach(b => b.onclick = () => { SND.play("tap"); show(+b.dataset.a); }); show(0);
+  }
+};
+
+{
+  const at = (c, t) => { const ch = CH.find(x => x.id === c), i = ch.steps.findIndex(s => (s.title || "").startsWith(t)); if (i < 0) throw Error("no step " + t); return [ch, i + 1]; };
+  let [ch, i] = at("court", "Most confirmations used to be easy"); ch.steps.splice(i, 0, SEATS);
+  [ch, i] = at("divided", "Give a candidate $3,500"); ch.steps.splice(i, 0, DV_ADS);
+}
+route();
 </script>
 </body>
 </html>
