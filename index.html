@@ -2226,6 +2226,15 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
   .step.big{grid-template-columns:minmax(0,var(--bt)) minmax(0,var(--bv));column-gap:var(--bg);justify-content:center}
   .step.big>.src{grid-column:1/-1}
 }
+
+/* v89: one left and right edge for header, page, and footer; --sbw is the width of the scroll bar, 0 where it floats */
+@media (min-width:901px){#player .p-top,#player .p-bottom{padding-right:var(--sbw,0px)}}
+@media (min-width:1100px){
+  .step.solo:has(.quiz){max-width:none;row-gap:28px}
+  .step.solo:has(.quiz) .body p{max-width:none}
+}
+#ch .legend{gap:4px 14px}
+.legend i.avg-key{width:22px;height:0;border-radius:0;border-top:2px dashed var(--ink)}
 </style>
 
 <header class="top">
@@ -3020,7 +3029,7 @@ const MT_HISTORY = {
     const draw = c => {
       const H = c === "h" ? { lo: -66, hi: 12, step: 10, k: 3, now: [(MID26.house.r + MID26.house.u) - MID26.house24.r, MID26.house.r - MID26.house24.r] }
                           : { lo: -15, hi: 5, step: 5, k: 4, now: [(MID26.senate.r + MID26.senate.u) - MID26.senate25.r, MID26.senate.r - MID26.senate25.r] };
-      const PH = phone(), W = PH ? 400 : 720, Ht = PH ? 280 : 300, L = PH ? 30 : 36, R = 8, T0 = 14, B = 34;
+      const PH = phone(), W = PH ? 400 : 720, Ht = PH ? 266 : 286, L = PH ? 30 : 36, R = 8, T0 = 14, B = 20;
       const n = MIDHIST.length + 1, bw = (W - L - R) / n;
       const y = val => T0 + (H.hi - val) / (H.hi - H.lo) * (Ht - T0 - B);
       const avg = MIDHIST.reduce((a, r) => a + r[H.k], 0) / MIDHIST.length;
@@ -3030,14 +3039,14 @@ const MT_HISTORY = {
         const val = r[H.k], x0 = L + i * bw + bw * .16, w = bw * .68;
         const top = Math.min(y(0), y(val)), h = Math.max(1.5, Math.abs(y(val) - y(0)));
         s += `<rect class="bar" data-i="${i}" x="${x0}" y="${top}" width="${w}" height="${h}" fill="var(--${r[2] === "D" ? "dem" : "rep"})" rx="1.5"/>`;
-        if (!PH || i % 2 === 0) s += `<text class="tk" x="${x0 + w / 2}" y="${Ht - 18}" text-anchor="middle">’${String(r[0]).slice(2)}</text>`;
+        if (!PH || i % 2 === 0) s += `<text class="tk" x="${x0 + w / 2}" y="${Ht - 4}" text-anchor="middle">’${String(r[0]).slice(2)}</text>`;
       });
       const i26 = MIDHIST.length, x26 = L + i26 * bw + bw * .16, w26 = bw * .68;
       s += `<defs><pattern id="h26" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--rep-soft)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--rep)" stroke-width="2.5"/></pattern></defs>`;
-      s += `<rect class="bar" data-i="26" x="${x26}" y="${y(0)}" width="${w26}" height="${y(H.now[1]) - y(0)}" fill="url(#h26)" rx="1.5"/><rect class="bar" data-i="26" x="${x26}" y="${y(0)}" width="${w26}" height="${y(H.now[0]) - y(0)}" fill="var(--rep)" rx="1.5"/>`;
-      s += `<text class="tk" x="${x26 + w26 / 2}" y="${Ht - 18}" text-anchor="middle" style="fill:var(--ink);font-weight:600">’26</text>`;
-      s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/><line class="avg" x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}"/><text class="avgt" x="${L + 6}" y="${y(avg) + 13}">average 1946–2022: ${mn(Math.round(avg))}</text>`;
-      s += `<text class="tk" x="${L}" y="${Ht - 3}">${PH ? "Color: the president’s party" : "Blue: Democratic president · Red: Republican president"}</text></svg>`;
+      s += `${H.now[0] === H.now[1] ? "" : `<rect class="bar" data-i="26" x="${x26}" y="${y(0)}" width="${w26}" height="${y(H.now[1]) - y(0)}" fill="url(#h26)" rx="1.5"/>`}<rect class="bar" data-i="26" x="${x26}" y="${y(0)}" width="${w26}" height="${y(H.now[0]) - y(0)}" fill="var(--rep)" rx="1.5"/>`;
+      s += `<text class="tk" x="${x26 + w26 / 2}" y="${Ht - 4}" text-anchor="middle" style="fill:var(--ink);font-weight:600">’26</text>`;
+      s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/><line class="avg" x1="${L}" x2="${W - R}" y1="${y(avg)}" y2="${y(avg)}"/>`;
+      s += `</svg><div class="legend"><span><i style="background:var(--dem)"></i>Democratic president</span><span><i style="background:var(--rep)"></i>Republican president</span><span><i class="avg-key"></i>Average, 1946–2022: ${mn(Math.round(avg))}</span></div>`;
       $("#ch", v).innerHTML = s;
       $$(".bar", v).forEach(b => b.onclick = () => {
         const i = +b.dataset.i; $$(".bar", v).forEach(x => x.classList.toggle("dim", x.dataset.i !== b.dataset.i));
@@ -8641,5 +8650,17 @@ addEventListener("resize", () => { const t = $("#p-title"); if (!t || !cur) retu
   addEventListener("resize", fit); document.addEventListener("fullscreenchange", fit);
   renderStep = (f => function () { f.apply(this, arguments); fit(); })(renderStep);
 })();
-</script></body>
+</script><script>
+/* v89: width of the scroll bar, for the header and footer */
+(function () {
+  const root = document.documentElement;
+  const set = () => {
+    const d = document.createElement("div"); d.style.cssText = "position:absolute;top:-200px;width:100px;height:100px;overflow:scroll";
+    document.body.appendChild(d); const w = d.offsetWidth - d.clientWidth; d.remove();
+    root.style.setProperty("--sbw", w + "px");
+  };
+  set(); addEventListener("resize", set);
+})();
+</script>
+</body>
 </html>
