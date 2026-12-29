@@ -213,7 +213,7 @@ html{touch-action:manipulation}
 
 /* hemicycle */
 .hemi svg{width:100%;height:auto;display:block}
-.hemi circle{transition:fill .35s ease,opacity .35s ease}
+.hemi circle{transition:fill .35s ease,fill-opacity .35s ease}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{border:1.5px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.9rem;font-weight:600;display:inline-flex;gap:8px;align-items:center}
 .chip b{font-family:var(--f-display);font-stretch:75%;font-size:1.1rem}
@@ -2677,7 +2677,7 @@ const STEP_538 = {
     $$(".chip[data-g]", v).forEach(b => b.onclick = () => {
       $$(".chip[data-g]", v).forEach(x => x.setAttribute("aria-pressed", x === b));
       const g = b.dataset.g;
-      $$("circle[data-g]", v).forEach(c => { c.style.opacity = (g === "all" || c.dataset.g === g) ? 1 : .13; });
+      $$("circle[data-g]", v).forEach(c => { c.style.fillOpacity = (g === "all" || c.dataset.g === g) ? 1 : .13; });
       $("#h-num", v).textContent = labels[g][0]; $("#h-lab", v).textContent = labels[g][1];
     });
   }
