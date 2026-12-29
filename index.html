@@ -638,8 +638,6 @@ p.g-cap{font-size:.68rem;margin:8px 0 0;text-align:center}
 .jtr{position:relative;height:14px}
 .jtr i{position:absolute;top:0;bottom:0;border-radius:3px;animation:popIn .6s ease both;transform-origin:left}
 .jrow.r .jtr i{background:var(--rep)}.jrow.d .jtr i{background:var(--dem)}
-.jus.dk70 .jrow.old{opacity:.22}
-.jus.dk70 .jrow.old .jn{text-decoration:line-through}
 .jax{position:absolute;left:calc(12.5rem + 14px);right:4px;bottom:0;height:18px;font-family:var(--f-mono);font-size:.7rem;color:var(--ink-3)}
 .jax span{position:absolute;transform:translateX(-50%)}
 .roe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -3569,11 +3567,10 @@ const NINE = {
   dk: `Danish Supreme Court judges are appointed by the monarch on the advice of an independent council, not by politicians’ votes, and must retire at 70.`,
   sources: ["senScotus", "hr70", "brennanJudges"],
   render(v) {
-    const now = Date.UTC(2026, 10, 11), age = b => Math.floor((now - Date.parse(b)) / (365.2425 * 864e5)), yrs = d => (now - Date.parse(d)) / (365.2425 * 864e5);
+    const now = Date.UTC(2026, 10, 11), age = b => Math.floor((now - Date.parse(b)) / (365.2425 * 864e5));
     const X0 = 1990, X1 = 2027, x = d => (100 * ((typeof d === "number" ? d : new Date(d).getUTCFullYear() + new Date(d).getUTCMonth() / 12) - X0) / (X1 - X0));
     v.innerHTML = `<div class="panel no-swipe">
-      <div class="chips" style="margin:0 0 14px"><button class="chip" id="dk70" aria-pressed="false">What if each justice served 18 years?</button></div>
-      <div class="jus">${JUST.map((j, i) => `<button class="jrow ${j[4] === "R" ? "r" : "d"} ${yrs(j[2]) >= 18 ? "old" : ""}" data-i="${i}"><span class="jn"><span class="fn">${j[0]}</span><span class="sn">${j[0].split(" ").pop()}</span><em>${age(j[1])}</em></span><span class="jtr"><i style="left:${x(j[2]).toFixed(1)}%;width:${(100 - x(j[2]) - 100 * (X1 - 2026.86) / (X1 - X0)).toFixed(1)}%"></i></span></button>`).join("")}
+      <div class="jus">${JUST.map((j, i) => `<button class="jrow ${j[4] === "R" ? "r" : "d"}" data-i="${i}"><span class="jn"><span class="fn">${j[0]}</span><span class="sn">${j[0].split(" ").pop()}</span><em>${age(j[1])}</em></span><span class="jtr"><i style="left:${x(j[2]).toFixed(1)}%;width:${(100 - x(j[2]) - 100 * (X1 - 2026.86) / (X1 - X0)).toFixed(1)}%"></i></span></button>`).join("")}
       <div class="jax">${[1990, 2000, 2010, 2020].map(y => `<span style="left:${x(y).toFixed(1)}%">${y}</span>`).join("")}</div></div>
       <div class="legend"><span><i style="background:var(--rep)"></i>Appointed by a Republican president</span><span><i style="background:var(--dem)"></i>By a Democrat</span></div>
       <p class="info" id="jI">Bars show years on the Court. Numbers are ages in November 2026.</p></div>`;
@@ -3581,11 +3578,6 @@ const NINE = {
       const j = JUST[+b.dataset.i]; SND.play("tap"); $$(".jrow", v).forEach(x => x.classList.toggle("on", x === b));
       $("#jI", v).innerHTML = `<strong>${j[0]}</strong>, ${age(j[1])}. Appointed by ${j[3]}, confirmed by the Senate ${j[5]}, on the Court since ${new Date(j[2]).getUTCFullYear()}.`;
     });
-    $("#dk70", v).onclick = e => {
-      const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); $(".jus", v).classList.toggle("dk70", on);
-      const gone = JUST.filter(j => yrs(j[2]) >= 18);
-      $("#jI", v).innerHTML = on ? `With 18-year terms, <strong>${gone.length} of the 9</strong> would already have left: ${gone.map(j => j[0]).join(", ")}. Most proposals would phase the rule in over many years, so this only shows the scale.` : "Bars show years on the Court. Numbers are ages in November 2026.";
-    };
   }
 };
 
@@ -5260,7 +5252,7 @@ const ARG_FILI = argStep({
 });
 const ARG_COURT = argStep({
   title: "Should justices serve 18 years instead of for life?",
-  body: `<p>A popular reform idea would give each justice one 18-year term. A seat would open every two years, so every president would fill two seats per term.</p>`,
+  body: `<p>A popular reform idea would give each justice one 18-year term. The number comes from the Court’s nine seats: if one opens every two years, each justice serves 18 years, and every president fills two seats per term.</p>`,
   a: "18-year terms", b: "Keep life tenure", sources: ["bidenCourt"],
   pa: ["Justices now often serve for more than 25 years, far longer than in the past.", "Today, luck decides: Jimmy Carter got no justices in four years, while Donald Trump got three in his first term.", "Other democracies set limits. Germany’s constitutional court judges, for example, serve a single 12-year term."],
   pb: ["Life tenure frees judges from worrying about their next job or their next election.", "The Constitution says judges serve “during good behaviour.” Changing that would most likely take an amendment.", "With a seat opening every two years, every election would turn into a fight over the Court."],
@@ -6213,7 +6205,7 @@ $("#wm").onclick = e => { e.preventDefault(); if (cur) closePlayer(false); windo
   CHAMBERS.dk = `Denmark had a second chamber too, the Landsting, until 1953. Since then the Folketing has decided alone.`;
   REVIEW.body = `<p>In 1803, in a case called Marbury v. Madison, the Supreme Court declared that it could strike down laws that break the Constitution. This is ${T("jreview", "judicial review")}, and it made nine unelected judges among the most powerful people in the country. <strong>Guess first.</strong></p>`;
   REVIEW.guess.why = "176 by 2014, and hundreds of state laws on top.";
-  NINE.body = NINE.body.replace("<strong>Tap a justice, then try the Danish rule.</strong>", "<strong>Tap a justice, then try an 18-year limit.</strong>");
+  NINE.body = NINE.body.replace("<strong>Tap a justice, then try the Danish rule.</strong>", "<strong>Tap a name to see which president chose that justice.</strong>");
   S5_LEFT.body = S5_LEFT.body.replace(" <strong>Then compare Denmark.</strong>", "");
   S5_VOTE.dk = `Danes are on the voter list automatically, from the CPR register. Most Americans must register before they can vote, although about half the states now register people automatically, for example when they get a driver’s license.`;
   S6_FPTP.dk = `Denmark uses proportional representation: a party that wins 2% of the national vote gets seats in proportion to its votes. Twelve parties won seats in Denmark proper in 2026.`;
