@@ -2277,6 +2277,8 @@ a.xl{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;
 .ad-y .ad-s{margin:0;font-size:.84rem;line-height:1.45;color:var(--ink-3)}
 @media (max-width:900px){.ad-q{max-height:none;aspect-ratio:auto}.ad-m .clip-go,.ad-m .clip-v{max-height:none;min-height:0}.ad-p{height:auto;min-height:0;width:100%}}
 @media (max-width:640px){.ad-g{grid-template:"w" auto "m" auto "y" auto/minmax(0,1fr)}.ad-m{margin:4px 0 14px}.ad-p{width:min(100%,300px)}}
+.fp-row .fp-n.fp-bonus{justify-self:start;box-sizing:border-box;padding:4px 6px;border-radius:5px;background:var(--mark);color:#14161f;font-size:.95rem;white-space:nowrap}
+@media (max-width:900px){.fp-row .fp-n.fp-bonus{padding:3px 4px;font-size:.84rem}}
 </style>
 
 <header class="top">
@@ -2919,7 +2921,7 @@ function doneStep(ch) {
       }
       const idx = CH.findIndex(c => c.id === (ch.id === "midterms" ? "parties" : ch.id)); const nxt = CH.find((c, i) => i > idx && !c.bonus && !PROG.done[c.id]) || CH.find(c => !c.bonus && !PROG.done[c.id] && c !== ch);
       v.innerHTML = `<div class="done-wrap"><div>
-          <p class="almost-k done-k">Chapter finished</p>
+          <p class="almost-k done-k">${ch.bonus ? "Bonus chapter" : "Chapter"} finished</p>
           <h2>${ch.topic}</h2>
           <ul class="learned">${ch.learned.map(l => `<li><span>${l}</span></li>`).join("")}</ul>
           <div class="cta-row">${nxt ? `<button class="btn" id="d-next">Next: ${CH.indexOf(nxt) + 1} · ${nxt.topic} <span class="arr">→</span></button>` : ""}<button class="btn${nxt ? " ghost" : ""}" id="d-map">See your map${nxt ? "" : ` <span class="arr">→</span>`}</button></div>
@@ -5989,7 +5991,7 @@ function openChapter(id, i) {
   if (!cur) lastFocus = document.activeElement;
   cur = { ch, i: Math.max(0, Math.min(i, ch.steps.length - 1)) };
   $("#player").hidden = false; document.body.style.overflow = "hidden"; syncInert();
-  $("#p-title").innerHTML = `<b class="pt-l">${ch.bonus ? "In practice" : CH.indexOf(ch) + 1} · ${ch.topic}</b><b class="pt-s">${ch.bonus ? "Midterms" : "Chapter " + (CH.indexOf(ch) + 1)}</b><span>${ch.q}</span>`;
+  $("#p-title").innerHTML = `<b class="pt-l">${ch.bonus ? "Bonus" : CH.indexOf(ch) + 1} · ${ch.topic}</b><b class="pt-s">${ch.bonus ? "Midterms" : "Chapter " + (CH.indexOf(ch) + 1)}</b><span>${ch.q}</span>`;
   renderStep();
   preChapter(ch);
 }
@@ -6551,7 +6553,7 @@ const ixChapter = s => CH.find(c => c.steps.includes(s)) || {};
 introHTML = function (s) {
   const d = s.d, src = `img/${d.img}.jpg`, c = ixChapter(s), main = CH.filter(x => !x.bonus || x.closing).length;
   const srcset = d.lo ? "" : ` srcset="img/${d.img}_s.jpg 1000w, ${src} 2000w${hxL(d.img)}" sizes="100vw"`;
-  const k = c.id === "midterms" ? "Elections in practice" : c.bonus ? "Special chapter" : typeof s.n === "number" ? `Chapter ${CH.indexOf(c) + 1} of ${main}` : s.n;
+  const k = c.id === "midterms" ? "Bonus chapter" : c.bonus ? "Special chapter" : typeof s.n === "number" ? `Chapter ${CH.indexOf(c) + 1} of ${main}` : s.n;
   return `<article class="step ix">
     <div class="ix-stage${d.deep ? " deep" : ""}"><figure class="ix-fig"><img src="${src}"${srcset} alt="${d.alt}" style="--pos:${d.pos};--ppos:${d.ppos || d.pos}" decoding="async" fetchpriority="high"></figure>
       <div class="ix-over"><div class="wrap"><p class="ix-k">${k}</p><h2 class="ix-h">${d.h}</h2><p class="ix-q">${s.q || ""}</p>${c.mins ? `<p class="ix-m">About ${c.mins} minutes</p>` : ""}</div></div></div>
@@ -7036,7 +7038,7 @@ const ACA_PATH = {
   sources: ["hc2009", "rc2009", "rc2009b", "senParty", "hc2010", "obamaLib", "rc2010", "crsByrd", "housePartyDiv", "nfib", "kffMed", "rc2017"],
   render(v) {
     let i = 0, seen = 0;
-    const chip = c => { if (c === "M") return "In practice: the midterms"; const id = ACA_OLD[c], x = CH.find(y => y.id === id); return x ? `Chapter ${CH.indexOf(x) + 1} · ${ACA_NAME[id]}` : ""; };
+    const chip = c => { if (c === "M") return "Bonus · The 2026 midterms"; const id = ACA_OLD[c], x = CH.find(y => y.id === id); return x ? `Chapter ${CH.indexOf(x) + 1} · ${ACA_NAME[id]}` : ""; };
     v.innerHTML = `<div class="panel jr no-swipe"><div class="jr-track" role="group" aria-label="Stops">${ACA_STOPS.map((s, j) => `<button type="button" class="jr-dot" data-j="${j}" aria-label="Stop ${j + 1}: ${s.d}">${j + 1}</button>`).join("")}<span class="fill"></span></div><div class="jr-card" aria-live="polite"></div></div>`;
     const card = $(".jr-card", v);
     const show = () => {
@@ -7362,7 +7364,7 @@ function fpToc(box, cards) {
   const nxt = CH.find(c => !c.bonus && !PROG.done[c.id]);
   const row = c => { const a = cards[c.id], meta = a ? $(".meta", a).textContent.replace(/ · .*/, "") : `About ${c.mins} min`;
     const st = PROG.done[c.id] ? `<span class="fp-st">Finished ✓</span>` : c === nxt ? `<span class="fp-st">Start here</span>` : "";
-    return `<li><a class="fp-row" data-id="${c.id}" href="#${c.id}-1"><span class="fp-n">${c.closing ? CH.filter(x => !x.bonus).length + 1 : c.bonus ? "" : CH.indexOf(c) + 1}</span><span class="fp-t"><b>${c.id === "midterms" ? "In practice: the 2026 midterms" : FP_NAME[c.id] || "Putting it together"}${st}</b><span class="fp-q">${c.q}</span><span class="fp-d">${c.teaser || ""}</span></span><span class="fp-m mono">${meta}</span>${fpPic(c)}</a></li>`; };
+    return `<li><a class="fp-row" data-id="${c.id}" href="#${c.id}-1"><span class="fp-n${c.bonus && !c.closing ? " fp-bonus" : ""}">${c.closing ? CH.filter(x => !x.bonus).length + 1 : c.bonus ? "Bonus" : CH.indexOf(c) + 1}</span><span class="fp-t"><b>${c.id === "midterms" ? "In practice: the 2026 midterms" : FP_NAME[c.id] || "Putting it together"}${st}</b><span class="fp-q">${c.q}</span><span class="fp-d">${c.teaser || ""}</span></span><span class="fp-m mono">${meta}</span>${fpPic(c)}</a></li>`; };
   FP_PARTS.forEach(([h, ids, d]) => { const sec = document.createElement("div"); sec.className = "fp-part";
     sec.innerHTML = `<div class="fp-ph"><h3>${h}</h3><p>${d}</p></div><ol class="fp-toc">${ids.map(id => row(CH.find(c => c.id === id))).join("")}</ol>`; box.append(sec); });
   const tg = CH.find(c => c.id === "together"); if (tg) { const sec = document.createElement("div"); sec.className = "fp-part";
@@ -7625,7 +7627,7 @@ function closeSteps() { if (PS.hidden) return; PS.hidden = true; $("#p-title").s
 function openSteps() {
   if (!cur || routeEnd) return;
   const { ch, i } = cur;
-  PS.innerHTML = `<p class="ps-h">${ch.bonus && !ch.closing ? "Elections in practice" : ch.closing ? "Closing chapter" : "Chapter " + (CH.indexOf(ch) + 1)} · ${ch.topic}</p>` +
+  PS.innerHTML = `<p class="ps-h">${ch.bonus && !ch.closing ? "Bonus chapter" : ch.closing ? "Closing chapter" : "Chapter " + (CH.indexOf(ch) + 1)} · ${ch.topic}</p>` +
     ch.steps.map((s, j) => `<button type="button" role="menuitem" class="${j === i ? "cur" : j < i ? "seen" : ""}" data-j="${j}"${j === i ? ' aria-current="step"' : ""}><span class="ps-n">${j + 1}</span><span class="ps-t">${stepName(s, j)}</span></button>`).join("");
   $$("button", PS).forEach(b => b.onclick = () => { closeSteps(); go(+b.dataset.j); });
   PS.hidden = false; $("#p-title").setAttribute("aria-expanded", "true");
