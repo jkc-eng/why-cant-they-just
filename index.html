@@ -2390,7 +2390,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------------- sound (synthesized with Web Audio; no audio files) ---------------- */
 const SND = (() => {
   let ctx = null, master = null, nb = null, on = true, lastTick = 0, primed = 0, keep = null, keepT = 0, lastAct = 0;
-  const IDLE = 180000;
+  const IDLE = 180000, PHONE = matchMedia("(pointer:coarse)").matches;
+  let seenW = 0, seenT = -1, tried = 0;
   const stopKeep = () => { if (keep) { try { keep.stop(); keep.disconnect(); } catch (e) {} keep = null; } if (keepT) { clearInterval(keepT); keepT = 0; } };
   const startKeep = () => {
     lastAct = performance.now();
@@ -2407,7 +2408,7 @@ const SND = (() => {
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
     try {
-      ctx = new AC(); master = ctx.createGain(); master.gain.value = .3;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = PHONE ? 1 : .3;
       master.connect(ctx.destination);
     } catch (e) { ctx = null; }
     return ctx;
@@ -2430,7 +2431,7 @@ const SND = (() => {
     soft: () => tone(1046, 0, .09, "sine", .14),
     toggle: () => { tone(988, 0, .05, "triangle", .2); tone(1318, .04, .07, "triangle", .14); },
     flip: () => { noise(0, .16, .4, 700, 3200, 1.1); tone(523, .03, .12, "sine", .1, 784); },
-    swipe: () => noise(0, .18, .4, 2600, 800, 1.2),
+    swipe: () => { noise(0, .18, .4, 2600, 800, 1.2); if (PHONE) tone(700, 0, .13, "sine", .24, 1050); },
     reveal: () => { [523, 659, 784].forEach((f, i) => tone(f, i * .055, .2, "sine", .22)); tone(1568, .16, .3, "sine", .06); },
     pop: () => { tone(587, 0, .1, "sine", .34, 1175); tone(1760, .07, .16, "sine", .1); tone(2349, .11, .14, "sine", .06); },
     right: () => { tone(784, 0, .2, "sine", .3); tone(1175, .085, .38, "sine", .3); tone(392, .085, .3, "triangle", .06); },
@@ -2451,6 +2452,17 @@ const SND = (() => {
       [523, 659, 784].forEach(f => tone(f, .46, 1.1, "triangle", .07)); tone(1046, .46, 1.1, "sine", .05);
     }
   };
+  /* phones: a fresh start for audio that iOS has stopped or left hanging */
+  const drop = () => { stopKeep(); if (ctx && ctx.close) { try { const r = ctx.close(); if (r && r.catch) r.catch(() => {}); } catch (e) {} } ctx = null; master = null; primed = 0; seenW = 0; seenT = -1; tried = 0; };
+  const check = () => {
+    if (!PHONE || !ctx) return;
+    const n = performance.now();
+    if (ctx.state === "running") {
+      tried = 0;
+      if (seenW && n - seenW > 400 && ctx.currentTime === seenT) return drop();
+      if (!seenW || n - seenW > 400) { seenW = n; seenT = ctx.currentTime; }
+    } else { seenW = 0; if (tried && n - tried > 800) return drop(); if (!tried) tried = n; }
+  };
   const play = (k, x) => {
     if (!on || !SOUNDS[k]) return;
     if (k === "tick") { const n = performance.now(); if (n - lastTick < 55) return; lastTick = n; }
@@ -2459,11 +2471,12 @@ const SND = (() => {
   };
   return {
     play, list: Object.keys(SOUNDS),
-    warm() { if (!on || !init()) return; try { if (ctx.state !== "running" && ctx.resume) { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } startKeep(); if (!primed) { primed = 1; const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); s.connect(ctx.destination); s.start(0); if (!nb) { nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const a = nb.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } } } catch (e) {} },
+    phone: PHONE,
+    warm() { if (!on) return; check(); if (!init()) return; try { if (ctx.state !== "running" && ctx.resume) { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } startKeep(); if (!primed) { primed = 1; const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); s.connect(ctx.destination); s.start(0); if (!nb) { nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const a = nb.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; } } } catch (e) {} },
     get on() { return on; },
     set(v) { on = !!v; if (!on) stopKeep(); try { localStorage.setItem("wcj-sound", on ? "on" : "off"); } catch (e) {} },
-    preinit() { if (on) init(); },
-    sleep: stopKeep,
+    preinit() { if (on && !PHONE) init(); },
+    sleep() { if (PHONE) drop(); else stopKeep(); },
     _reset() { ctx = null; master = null; nb = null; }
   };
 })();
@@ -4381,8 +4394,8 @@ function initVote(v) {
 }
 
 /* Sound: start the audio engine on the first touch or key press, before the click that plays a sound */
-["pointerdown", "touchstart", "keydown", "pointerup", "touchend"].forEach(ev => document.addEventListener(ev, () => SND.warm(), { capture: true, passive: true }));
-document.addEventListener("visibilitychange", () => { if (document.hidden) SND.sleep(); else SND.warm(); });
+(SND.phone ? ["pointerup", "touchend", "click", "keydown"] : ["pointerdown", "touchstart", "keydown", "pointerup", "touchend"]).forEach(ev => document.addEventListener(ev, () => SND.warm(), { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => { if (document.hidden) SND.sleep(); else if (!SND.phone) SND.warm(); });
 (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => SND.preinit(), { timeout: 1500 });
 
 /* Seat dots drawn on a canvas: hundreds of separately animated elements made the browser stutter */
