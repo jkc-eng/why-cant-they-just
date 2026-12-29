@@ -1279,17 +1279,14 @@ body{margin:0}
 .lc.lc-tall{--mh:min(68vh,640px)}
 .lc-fig{margin:0 auto;width:min(100%,calc(var(--mh) * var(--ar)))}
 .lc-frame{position:relative;aspect-ratio:var(--ar);overflow:hidden;border-radius:10px;background:#0d1117;cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;outline-offset:3px}
-.lc-zoom{position:absolute;inset:0;transform-origin:0 0;transition:transform .85s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.lc-zoom{position:absolute;inset:0}
+.lc-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;visibility:hidden}
+.lc-frame.live .lc-cv{visibility:visible}
+.lc-frame.live .lc-zoom{visibility:hidden}
 .lc-zoom img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .lc-frame.print .lc-zoom{background:#ecd29b;isolation:isolate}
 .lc-frame.print img{filter:grayscale(1) contrast(1.14);mix-blend-mode:multiply}
 .lc-ink{position:absolute;inset:0;background:#1f2c30;mix-blend-mode:lighten;pointer-events:none}
-.lc-dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.lc-shade{fill:rgba(8,11,17,.76)}
-.lc-rings{transition:opacity .35s}
-.lc-rings{stroke-width:2.6px}
-.lc-rings rect{fill:none;stroke:var(--mark);stroke-width:inherit;vector-effect:non-scaling-stroke}
-.lc[data-all] .lc-rings{opacity:0}
 .lc-tapme{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(13,17,23,.8);color:#fff;font:600 .8rem/1 var(--f-body);pointer-events:none;transition:opacity .3s}
 .lc-tapme::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mark);animation:lcPulse 1.6s ease-in-out infinite}
 .lc.used .lc-tapme{opacity:0}
@@ -1322,7 +1319,7 @@ body{margin:0}
 @media (max-width:520px){.lc{--mh:min(42vh,340px)}.lc.lc-tall{--mh:min(50vh,420px)}.lc-cap{font-size:.97rem;min-height:7.6em}.lc-tapme{font-size:.74rem;padding:6px 10px}.lc-nav{margin-top:10px}}
 .lc > .lc-credit{max-width:calc(var(--mh) * var(--ar));margin-inline:auto}
 @media (max-width:900px){.lc > .lc-credit{max-width:none;margin-top:12px}}
-@media (prefers-reduced-motion:reduce){.lc-zoom{transition:none}.lc-cap{animation:none}.lc-tapme::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.lc-cap{animation:none}.lc-tapme::before{animation:none}}
 
 /* ---- v23: draw-your-own districts ---- */
 .chip.gm-own{border-color:var(--mark);font-weight:700}
@@ -5600,21 +5597,20 @@ Object.assign(SRC, {
   fvViva: ["Before the Secret Ballot (University of Virginia), viva voce voting", "https://firstvote.iath.virginia.edu/viva_voce_voting.php"],
   locAwake: ["Library of Congress, Hy Mayer, “The Awakening” (1915)", "https://hdl.loc.gov/loc.pnp/ds.12369"]
 });
-let LC_UID = 0;
 function lookStep(o) {
   if (IMG[o.img] && !IMG[o.img].credit) IMG[o.img].credit = o.credit;
   return { kicker: o.kicker, title: o.title, body: o.body, dk: o.dk, sources: o.sources, cls: "lc-step", _pic: o.img, render(v) { lcRender(v, o); } };
 }
 function lcRender(v, o) {
-  const im = IMG[o.img], ar = im.w / im.h, VH = Math.round(1000 / ar), uid = ++LC_UID;
+  const im = IMG[o.img], ar = im.w / im.h;
   const ALL = [[0, 0, 1, 1]];
   const st = [{ all: true }, ...o.spots, { all: true, big: true }], N = st.length, nSpots = o.spots.length;
   v.innerHTML = `<div class="lc${ar < 1 ? " lc-tall" : ""}" data-all style="--ar:${ar.toFixed(4)}">
     <div class="lc-fig">
       <div class="lc-frame no-swipe ${o.tone || ""}" role="button" tabindex="0" aria-label="Show the next detail">
         <div class="lc-zoom"><img src="${im.file}" alt="${o.alt}" decoding="async" draggable="false">${o.tone === "print" ? `<div class="lc-ink"></div>` : ""}
-          <svg class="lc-dim" viewBox="0 0 1000 ${VH}" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="lcm${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${VH}"><rect width="1000" height="${VH}" fill="#fff"/><g class="lc-holes"></g></mask></defs><rect class="lc-shade" width="1000" height="${VH}" mask="url(#lcm${uid})"/><g class="lc-rings"></g></svg>
         </div>
+        <canvas class="lc-cv" aria-hidden="true"></canvas>
         <span class="lc-tapme" aria-hidden="true">Tap the picture to look closer</span>
       </div>
     </div>
@@ -5628,51 +5624,121 @@ function lcRender(v, o) {
     </div>
     <p class="lc-credit">${o.credit} <a href="${im.url}" target="_blank" rel="noopener">Source</a></p>
   </div>`;
-  const root = $(".lc", v), frame = $(".lc-frame", v), zoom = $(".lc-zoom", v), holes = $(".lc-holes", v), rings = $(".lc-rings", v);
+  const root = $(".lc", v), frame = $(".lc-frame", v), img = $(".lc-zoom img", v), cv = $(".lc-cv", v), ctx = cv.getContext("2d", { alpha: false });
   const prev = $(".lc-prev", v), next = $(".lc-next", v), dots = $$(".lc-dots button", v), side = $(".lc-side", v);
-  let cur = ALL.map(r => r.slice()), at = -1, raf = 0;
+  let at = -1;
   const wide = matchMedia("(min-width:901px)");
-  const rectAttrs = (q, el) => { const x = q[0] * 1000, y = q[1] * VH, w = q[2] * 1000, h = q[3] * VH, r = Math.max(0, Math.min(16, w / 2, h / 2)); el.setAttribute("x", x.toFixed(1)); el.setAttribute("y", y.toFixed(1)); el.setAttribute("width", Math.max(0, w).toFixed(1)); el.setAttribute("height", Math.max(0, h).toFixed(1)); el.setAttribute("rx", r.toFixed(1)); };
-  const NS = "http://www.w3.org/2000/svg";
-  function draw(R) {
-    while (holes.childNodes.length < R.length) { const a = document.createElementNS(NS, "rect"); a.setAttribute("fill", "#000"); holes.appendChild(a); rings.appendChild(document.createElementNS(NS, "rect")); }
-    while (holes.childNodes.length > R.length) { holes.lastChild.remove(); rings.lastChild.remove(); }
-    R.forEach((q, i) => { rectAttrs(q, holes.childNodes[i]); rectAttrs(q, rings.childNodes[i]); });
+  /* One clock moves everything. X, V, T: value, speed, and target of
+     [log zoom, pan x, pan y, frame strength, then x, y, w, h for each lit rectangle].
+     Pan is the share of the way from the picture's left/top edge (0) to its right/bottom edge (1),
+     so the picture always fills its frame, also mid-move. */
+  let X = null, V = null, T = null, pics = null, raf = 0, last = 0, CW = 0, CH = 0, px = 1, mark = "#e5bb55";
+  const gone = new AbortController();
+  const target = s => {
+    const R = s.all ? ALL : s.r;
+    let k = 1, tx = 0, ty = 0;
+    if (!s.all) {
+      const x0 = Math.min(...R.map(q => q[0])), y0 = Math.min(...R.map(q => q[1])), x1 = Math.max(...R.map(q => q[0] + q[2])), y1 = Math.max(...R.map(q => q[1] + q[3]));
+      const bw = x1 - x0, bh = y1 - y0, was = +root.dataset.was, now = frame.offsetWidth;
+      k = Math.min(.9 / bw, .9 / bh, s.z || (phone() ? 3 : 2.6));
+      if (was && now > was) k = Math.min(k, Math.max(k * was / now, im.w / (now * (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1))));
+      if (k < 1.12) k = 1;
+      const cl = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
+      tx = cl(.5 - (x0 + bw / 2) * k, 1 - k, 0); ty = cl(.5 - (y0 + bh / 2) * k, 1 - k, 0);
+    }
+    const flat = k === 1;
+    return [Math.log(k), flat ? null : tx / (1 - k), flat ? null : ty / (1 - k), s.all ? 0 : 1].concat(...R);
+  };
+  function size() {
+    const w = frame.clientWidth, h = frame.clientHeight; if (!w || !h) return false;
+    px = (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1);
+    px *= Math.min(1, Math.sqrt(5e6 / (w * h * px * px)));
+    const a = Math.round(w * px), b = Math.round(h * px);
+    if (a === CW && b === CH) return false;
+    CW = cv.width = a; CH = cv.height = b; return true;
   }
-  function tweenTo(T) {
-    cancelAnimationFrame(raf);
-    const A = cur.map(r => r.slice()), B = T.map(r => r.slice());
-    while (A.length < B.length) A.push(A[A.length - 1].slice());
-    while (B.length < A.length) B.push(B[B.length - 1].slice());
-    if (reduce) { cur = T.map(r => r.slice()); draw(cur); return; }
-    const t0 = performance.now(), D = 760, ease = x => 1 - Math.pow(1 - x, 3);
-    const step = now => {
-      const k = ease(Math.min(1, (now - t0) / D));
-      cur = A.map((a, i) => a.map((x, j) => x + (B[i][j] - x) * k));
-      draw(cur);
-      if (k < 1) raf = requestAnimationFrame(step); else { cur = T.map(r => r.slice()); draw(cur); }
-    };
-    raf = requestAnimationFrame(step);
+  /* the picture, toned once, at full, half, and quarter size, so fine engraved lines don't flicker while it moves */
+  function prepare() {
+    if (!img.naturalWidth) return false;
+    const mk = (from, w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d", { alpha: false }); g.imageSmoothingQuality = "high"; g.drawImage(from, 0, 0, w, h); return c; };
+    const w = img.naturalWidth, h = img.naturalHeight, full = mk(img, w, h);
+    if (o.tone === "print") { /* gray, contrast 1.14, then the warm paper and ink */
+      const g = full.getContext("2d");
+      [["saturation", "#808080"], ["difference", "#101010"], ["color-dodge", "#1f1f1f"], ["multiply", "#ecd29b"], ["lighten", "#1f2c30"]].forEach(m => { g.globalCompositeOperation = m[0]; g.fillStyle = m[1]; g.fillRect(0, 0, w, h); });
+    }
+    const half = mk(full, w >> 1, h >> 1);
+    pics = [full, half, mk(half, w >> 2, h >> 2)];
+    return true;
   }
-  function zoomTo(s) {
-    if (s.all) { zoom.style.transform = ""; rings.style.strokeWidth = ""; return; }
-    const R = s.r, x0 = Math.min(...R.map(q => q[0])), y0 = Math.min(...R.map(q => q[1])), x1 = Math.max(...R.map(q => q[0] + q[2])), y1 = Math.max(...R.map(q => q[1] + q[3]));
-    const bw = x1 - x0, bh = y1 - y0, zmax = s.z || (phone() ? 3 : 2.6);
-    let k = Math.min(.9 / bw, .9 / bh, zmax);
-    const was = +root.dataset.was, now = frame.offsetWidth;
-    if (was && now > was) k = Math.min(k, Math.max(k * was / now, im.w / (now * (window.devicePixelRatio || 1) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pz")) || 1))));
-    if (k < 1.12) k = 1;
-    const cl = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
-    const tx = cl(.5 - (x0 + bw / 2) * k, 1 - k, 0), ty = cl(.5 - (y0 + bh / 2) * k, 1 - k, 0);
-    zoom.style.transform = k === 1 ? "" : `translate(${(tx * 100).toFixed(2)}%,${(ty * 100).toFixed(2)}%) scale(${k.toFixed(3)})`;
-    rings.style.strokeWidth = (2.6 / k).toFixed(2);
+  const box = (x, y, w, h, r) => { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  function paint() {
+    if (!pics || !CW) return;
+    const k = Math.exp(X[0]), w = CW * k, h = CH * k, x = (CW - w) * X[1], y = (CH - h) * X[2];
+    const lv = Math.max(0, Math.min(2, Math.log2(pics[0].width / w))), lo = Math.floor(lv), mix = Math.max(0, (lv - lo - .6) / .4);
+    ctx.drawImage(pics[lo], x, y, w, h);
+    if (mix > 0 && pics[lo + 1]) { ctx.globalAlpha = mix; ctx.drawImage(pics[lo + 1], x, y, w, h); ctx.globalAlpha = 1; }
+    const R = [];
+    for (let i = 4; i < X.length; i += 4) { const a = Math.max(0, X[i + 2] * w), b = Math.max(0, X[i + 3] * h); R.push([x + X[i] * w, y + X[i + 1] * h, a, b, Math.min(.016 * w, a / 2, b / 2)]); }
+    if (R.every(q => q[0] <= .5 && q[1] <= .5 && q[0] + q[2] >= CW - .5 && q[1] + q[3] >= CH - .5) && X[3] < .01) return;
+    ctx.save();
+    R.forEach(q => { ctx.beginPath(); ctx.rect(0, 0, CW, CH); box(...q); ctx.clip("evenodd"); });
+    ctx.fillStyle = "rgba(8,11,17,.76)"; ctx.fillRect(0, 0, CW, CH);
+    ctx.restore();
+    if (X[3] > .01) {
+      ctx.globalAlpha = Math.min(1, X[3]); ctx.strokeStyle = mark; ctx.lineWidth = 2.6 * px;
+      R.forEach(q => { ctx.beginPath(); box(...q); ctx.stroke(); }); ctx.globalAlpha = 1;
+    }
   }
+  const settle = () => { cancelAnimationFrame(raf); raf = 0; T.length = 4 + 4 * (st[at].all ? 1 : st[at].r.length); X = T.slice(); V = T.map(() => 0); };
+  const W0 = 7.6;
+  function tick(now) {
+    /* after a hiccup, go on from where the picture is instead of jumping ahead */
+    const dt = last ? Math.min(.04, Math.max(0, (now - last) / 1000)) : 1 / 60; last = now;
+    const e = Math.exp(-W0 * dt); let busy = false;
+    for (let i = 0; i < X.length; i++) {
+      const d = X[i] - T[i], c = (V[i] + W0 * d) * dt;
+      X[i] = T[i] + (d + c) * e; V[i] = (V[i] - W0 * c) * e;
+      if (Math.abs(X[i] - T[i]) > 1e-4 || Math.abs(V[i]) > 2e-3) busy = true;
+    }
+    if (busy) raf = requestAnimationFrame(tick); else settle();
+    paint();
+  }
+  function aim(s, still) {
+    const n = target(s);
+    if (X) {
+      const flat = X[0] < 1e-4;
+      [1, 2].forEach(j => {
+        if (n[j] === null) n[j] = T[j];
+        else if (flat) { X[j] = n[j]; V[j] = 0; } /* from the whole picture, zoom straight in */
+      });
+      while (X.length < n.length) { X.push(...X.slice(-4)); V.push(...V.slice(-4)); }
+      while (n.length < X.length) n.push(...n.slice(-4));
+    } else { n[1] = n[1] === null ? .5 : n[1]; n[2] = n[2] === null ? .5 : n[2]; }
+    T = n;
+    if (!X || still || reduce) { settle(); paint(); } else if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
+  }
+  function live() {
+    if (!frame.isConnected || !st[at]) return;
+    if (!pics && !prepare()) return;
+    mark = getComputedStyle(root).getPropertyValue("--mark").trim() || mark;
+    size(); paint(); frame.classList.add("live");
+  }
+  const refit = () => {
+    if (!frame.isConnected) { /* the page was turned: free the memory */
+      gone.abort(); ro.disconnect(); cancelAnimationFrame(raf); (pics || []).concat(cv).forEach(c => { c.width = c.height = 0; }); pics = null; return;
+    }
+    if (at < 0 || !size()) return;
+    aim(st[at], !raf); paint();
+  };
+  const ro = new ResizeObserver(refit);
+
   function show(i, quiet) {
     i = Math.max(0, Math.min(N - 1, i)); if (i === at) return;
     const s = st[i]; at = i;
     if (i > 0) root.classList.add("used");
     root.toggleAttribute("data-all", !!s.all);
-    tweenTo(s.all ? ALL : s.r); zoomTo(s);
+    if (!quiet && !frame.classList.contains("live")) live();
+    aim(s, quiet);
     dots.forEach((d, j) => { d.classList.toggle("seen", j < i); if (j === i) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
     prev.disabled = i === 0;
     next.textContent = i === 0 ? "Look closer →" : i === N - 1 ? "Start again ↺" : i === N - 2 ? "The big idea →" : "Next detail →";
@@ -5698,7 +5764,13 @@ function lcRender(v, o) {
   const fig = $(".lc-fig", v);
   const place = () => { const body = v.closest("article") && v.closest("article").querySelector(".step-text .body"); if (wide.matches && body) body.after(side); else fig.after(side); root.classList.toggle("lc-split", wide.matches && !!body); };
   place(); wide.addEventListener("change", () => { if (document.body.contains(root)) place(); });
-  draw(cur); show(0, true);
+  show(0, true); ro.observe(frame);
+  addEventListener("resize", refit, { signal: gone.signal });
+  /* phones may throw a hidden page's drawings away */
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && pics && frame.isConnected && prepare()) live(); }, { signal: gone.signal });
+  /* wait until the page turn is over before preparing the picture */
+  const ready = () => setTimeout(live, 450);
+  if (img.complete && img.naturalWidth) ready(); else img.addEventListener("load", ready, { once: true });
 }
 
 const LC_KING = lookStep({
