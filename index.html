@@ -2172,12 +2172,20 @@ svg.wired .mc-wire{stroke:var(--mark);stroke-width:4;transition:stroke .6s}
 #ch .legend{gap:4px 14px}
 .legend i.avg-key{width:22px;height:0;border-radius:0;border-top:2px dashed var(--ink)}
 
-/* v90: "Start over" under Contents */
-.sh-r .reset{margin-top:14px}
-.sh-r .reset:empty{margin-top:0}
-.sh-r .rs-q,.sh-r .rs-msg{margin:0 0 10px}
-.sh-r .rs-msg{margin-bottom:0}
-@media (pointer:coarse){.sh-r .reset .btn{min-height:44px}}
+/* v101: "Start over" with the Continue button; the question takes the button's place */
+.fp-body .reset{margin-top:8px}
+.fp-body .reset:empty{margin-top:0}
+.fp-body .rs-link{font-size:.95rem;color:var(--ink-2)}
+.fp-body .rs-msg{margin:0;padding:6px 0}
+.fp-body > div:has(#rs-yes) .cta-row{display:none}
+.fp-body .reset:has(#rs-yes){margin-top:18px}
+@media (min-width:900px) and (min-height:560px){
+  .fpC .fp-body .fp-credit{grid-column:1}
+  .fpC .fp-body .reset{grid-column:2;grid-row:3;margin:6px 0 0;align-self:end;text-align:center}
+  .fpC .fp-body .reset:has(#rs-yes){grid-row:1/4;margin:0;max-width:21em;text-align:left}
+  .fp-body .rs-link,.fp-body .rs-msg{padding-block:2px}
+}
+@media (pointer:coarse){.fp-body .reset .btn,.fp-body .rs-link{min-height:44px}}
 /* v91: midterms case study, links between chapters */
 .vs svg{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .vs.done svg{cursor:default}
@@ -2291,7 +2299,7 @@ a.xl{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;
     <div class="wrap fp-body">
       <div><p class="byline">By <b>Jens Kjeldgaard-Christiansen</b><span>Department of English and American Studies Center Aarhus, Aarhus University</span></p><p class="lede">Each chapter starts from one question. You work out the answer yourself, with real maps, votes, and documents.</p><div class="cta-row">
           <button class="btn" id="start-btn">Start chapter 1: Congress <span class="arr">→</span></button>
-        </div><p class="fp-cap fp-credit">Photos: Carol M. Highsmith, Library of Congress.</p></div>
+        </div><div class="reset" id="mc-reset" aria-live="polite"></div><p class="fp-cap fp-credit">Photos: Carol M. Highsmith, Library of Congress.</p></div>
     </div>
   </section>
 
@@ -2299,7 +2307,7 @@ a.xl{white-space:nowrap;color:inherit;font-weight:600;text-decoration:underline;
     <div class="wrap">
       <div class="sec-head">
         <h2 class="display">Contents</h2>
-        <div class="sh-r"><p>Take them in any order; the numbers are only a suggestion. About 10 minutes each. A closing chapter puts the pieces together.</p><div class="reset" id="mc-reset" aria-live="polite"></div></div>
+        <p>Take them in any order; the numbers are only a suggestion. About 10 minutes each. A closing chapter puts the pieces together.</p>
       </div>
       <div class="chapters" id="chapters"></div>
     </div>
@@ -5943,11 +5951,12 @@ function renderReset(msg) {
   const box = $("#mc-reset"); if (!box) return;
   if (msg) { box.innerHTML = `<p class="rs-msg">${msg}</p>`; return; }
   if (!hasProgress()) { box.innerHTML = ""; return; }
-  box.innerHTML = `<button type="button" class="btn ghost small" id="rs-go">Start over</button>`;
+  box.innerHTML = `<button type="button" class="rs-link" id="rs-go">Start over</button>`;
   $("#rs-go").onclick = () => {
     box.innerHTML = `<p class="rs-q">Erase your saved place, finished chapters, collected words, and answers on this device?</p><div class="rs-row"><button type="button" class="btn small" id="rs-yes">Yes, start over</button><button type="button" class="btn ghost small" id="rs-no">Cancel</button></div>`;
     $("#rs-no").onclick = () => { renderReset(); $("#rs-go").focus(); };
-    $("#rs-yes").onclick = () => { PROG = { done: {} }; saveProg(); SND.play("soft"); renderHome(); renderReset("All clear. Start again with chapter 1."); };
+    const asked = performance.now();
+    $("#rs-yes").onclick = () => { if (performance.now() - asked < 500) return; PROG = { done: {} }; saveProg(); SND.play("soft"); renderHome(); renderReset("All clear."); $("#start-btn").focus({ preventScroll: true }); };
     $("#rs-no").focus();
   };
 }
