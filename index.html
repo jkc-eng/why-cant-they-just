@@ -1412,6 +1412,11 @@ details.dk[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 details.dk>p{padding:0 14px 12px}
 .done-k{color:var(--ink-2)}
 .roe1{grid-template-columns:1fr}
+.courtpic{margin:0 0 14px}
+.courtpic img{height:auto;aspect-ratio:1200/640;object-fit:cover;box-shadow:none;background:var(--paper)}
+.courtpic figcaption a{color:var(--ink-3)}
+/* laptops: the whole card on one screen; the crop takes robes, never faces */
+@media (min-width:600px){.courtpic img{max-height:max(190px,calc(100vh - 470px));object-position:50% 0}}
 
 /* v27: openers in the Divided by Design manner: the whole picture, edge to edge, title on a dark band at its foot */
 .step.ix{padding-top:0;display:block}
@@ -3599,7 +3604,7 @@ const WARS = {
 const ROE = {
   kicker: "A case study",
   title: "Who decides about abortion? In 1973 and 2022, nine judges.",
-  body: `<p>In 1973, in Roe v. Wade, the Supreme Court ruled 7 to 2 that the Constitution protects a right to abortion. For almost 50 years, no state could ban it before the fetus could survive outside the womb, at around 24 weeks.</p><p>In 2022, in Dobbs v. Jackson Women’s Health Organization, a Court with three Trump appointees overruled Roe. The ${T("precedent", "precedent")} was gone, and each state could decide for itself. <strong>Move through the years.</strong></p>`,
+  body: `<p>In 1973, in Roe v. Wade, the Supreme Court ruled 7 to 2 that the Constitution protects a right to abortion. For almost 50 years, no state could ban it before the fetus could survive outside the womb, at around 24 weeks.</p><p>In 2022, in Dobbs v. Jackson Women’s Health Organization, a Court with three Trump appointees overruled Roe. The ${T("precedent", "precedent")} was gone, and each state could decide for itself. <strong>Tap a year to see that Court and what it decided.</strong></p>`,
   dk: `Denmark legalized abortion on request in 1973 too, up to week 12. But there the Folketing decided, by passing a law, and in 2025 it raised the limit to 18 weeks.`,
   sources: ["justia", "kff", "dkAbort"],
   render(v) {
@@ -3609,9 +3614,16 @@ const ROE = {
       ["2022", "Dobbs v. Jackson", "6–3", "The Court overrules Roe (the vote to overrule was 5–4). Abortion is now up to each state.", "No change."],
       ["2026", "After Dobbs", "", "By October 2026, 13 states ban abortion with few exceptions, and 6 more ban it after 6 to 12 weeks.", "Since June 2025 the limit is 18 weeks, after a new law."]
     ];
+    const P = [
+      ["court1973", "<b>The Court that decided Roe.</b> William Rehnquist (standing, far right) and Byron White (seated, far right) voted no. Republican presidents had chosen five of the seven who voted yes.", "Nine men in black robes, five seated and four standing, in front of a curtain. Thurgood Marshall is the only Black justice."],
+      ["court1991", "<b>The Court that decided Casey.</b> Republican presidents had chosen eight of the nine justices, including all five who voted to keep Roe.", "Eight men and one woman in black robes, five seated and four standing"],
+      ["court2021", "<b>The Court that decided Dobbs.</b> Republican presidents had chosen all six in the majority. Democratic presidents had chosen all three who dissented.", "Six men and three women in black robes, five seated and four standing, in front of a red curtain"],
+      ["court2022", "<b>The Court since June 2022.</b> Ketanji Brown Jackson (standing, far right) has replaced Stephen Breyer. The other eight all took part in Dobbs.", "Five men and four women in black robes, five seated and four standing, in front of a red curtain"]
+    ];
     v.innerHTML = `<div class="panel no-swipe"><div class="chips" role="group" aria-label="Year" style="margin:0 0 14px">${Y.map((y, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${y[0]}</button>`).join("")}</div>
-      <div class="roe roe1"><div class="roe-us"><p class="mono">Decided by the Supreme Court</p><h3 id="rT"></h3><p class="mono" id="rV"></p><p id="rU"></p></div></div></div>`;
-    const set = i => { const y = Y[i]; $("#rT", v).textContent = y[1]; $("#rV", v).textContent = y[2] ? "Vote " + y[2] : ""; $("#rU", v).textContent = y[3]; $$(".chip", v).forEach(c => c.setAttribute("aria-pressed", +c.dataset.i === i)); };
+      <figure class="figure courtpic"><img id="rP" width="1200" height="640" alt=""><figcaption id="rC"></figcaption></figure>
+      <div class="roe roe1"><div class="roe-us"><p class="mono" id="rK"></p><h3 id="rT"></h3><p id="rU"></p></div></div></div>`;
+    const set = i => { const y = Y[i]; $("#rT", v).textContent = y[1]; $("#rK", v).textContent = y[2] ? "Decided by the Supreme Court, " + y[2] : "Decided by each state"; $("#rU", v).textContent = y[3]; const p = P[i], im = $("#rP", v); im.src = IMG[p[0]].file; im.alt = p[2]; $("#rC", v).innerHTML = `${p[1]} <a href="${IMG[p[0]].url}" target="_blank" rel="noopener">Source</a>`; $$(".chip", v).forEach(c => c.setAttribute("aria-pressed", +c.dataset.i === i)); };
     $$(".chip", v).forEach(c => c.onclick = () => set(+c.dataset.i)); set(0);
   }
 };
@@ -5077,7 +5089,10 @@ Object.assign(IMG, {
   g_poll1957: { file: "img/g_poll1957.jpg", credit: "Polling place on Election Day, November 5, 1957. Photo: Thomas J. O’Halloran, Library of Congress.", url: "https://www.loc.gov/item/2015651653/" },
   g_ellender: { file: "img/g_ellender.jpg", credit: "Senator Allen Ellender, 1938. Harris & Ewing, Library of Congress.", url: "https://www.loc.gov/item/2016872927/" },
   g_court1979: { file: "img/g_court1979.jpg", credit: "The Supreme Court’s courtroom, 1979. Library of Congress.", url: "https://www.loc.gov/item/2021637547/" },
-  g_scotus1976: { file: "img/g_scotus1976.jpg", credit: "The Supreme Court, 1976. Photo: Robert S. Oakes, Library of Congress.", url: "https://www.loc.gov/item/2002721278/" },
+  court1973: { file: "img/court1973.jpg", credit: "The Supreme Court, 1973. Library of Congress, via the SEC Historical Society.", url: "https://sechistorical.org/?p=90513" },
+  court1991: { file: "img/court1991.jpg", credit: "The Supreme Court, 1991. Collection of the Supreme Court of the United States, via Oyez. Public domain.", url: "https://www.oyez.org/courts?court=Rehnquist+Court" },
+  court2021: { file: "img/court2021.jpg", credit: "The Supreme Court, April 23, 2021. Photo: Fred Schilling, Collection of the Supreme Court of the United States. Public domain.", url: "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_the_United_States_-_Roberts_Court_2020.jpg" },
+  court2022: { file: "img/court2022.jpg", credit: "The Supreme Court, October 2022. Photo: Fred Schilling, Collection of the Supreme Court of the United States. Public domain.", url: "https://www.supremecourt.gov/visiting/exhibitions/GroupPhotoExhibit/Section4.aspx" },
   g_texas: { file: "img/g_texas.jpg", credit: "Dome of the Texas State Capitol, Austin. Photo: Carol M. Highsmith, Library of Congress.", url: "https://www.loc.gov/item/2011630475/" }
 });
 function addPic(step, k, cap, alt, tall) {
@@ -5089,7 +5104,6 @@ addPic(NC, "g_johnson", "<b>The Senate tries President Andrew Johnson, 1868.</b>
 addPic(CAL, "g_poll1957", "<b>Election Day, Tuesday, November 5, 1957,</b> at a polling place in New York City or Newark. American election days are fixed by law, years in advance. Library of Congress.", "Three Black women at a polling place, one checking a book of registered voters, under a sign reading Board of Election Meets Here", true);
 addPic(FILI, "g_ellender", "<b>Senator Allen Ellender of Louisiana rests during a 1938 filibuster</b> against a bill to make lynching a federal crime. He spoke for more than 27 hours over six days, and the bill died. Congress did not make lynching a federal crime until 2022. Harris & Ewing, Library of Congress.", "A senator in shirtsleeves leans back in his office chair with his feet on a desk piled with books");
 addPic(NINE, "g_court1979", "<b>The Supreme Court’s courtroom, 1979.</b> Nine chairs stand behind the raised bench, one for each justice. Library of Congress.", "The empty Supreme Court courtroom, with nine tall chairs behind a long raised bench");
-addPic(ROE, "g_scotus1976", "<b>The Supreme Court in 1976.</b> Eight of these nine justices had decided Roe v. Wade three years earlier. Library of Congress.", "Group portrait of the nine Supreme Court justices in black robes, five seated and four standing");
 addPic(S8_WHO, "g_texas", "<b>Inside the dome of the Texas State Capitol in Austin.</b> Every state has its own capitol, legislature, and governor. Photo: Carol M. Highsmith, Library of Congress.", "Looking up into the dome of the Texas State Capitol, with a gold star at its center");
 
 /* ---- v13: the last four gaps ---- */
