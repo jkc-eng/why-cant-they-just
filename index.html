@@ -3542,7 +3542,7 @@ Object.assign(SRC, {
 
 Object.assign(GLOSS, {
   jreview: { term: "Judicial review", where: "court",
-    def: "The power of courts to strike down laws that break the Constitution. The U.S. Supreme Court claimed it in Marbury v. Madison (1803) and has used it ever since.",
+    def: "The power of courts to review laws and other government actions, and to block those that are unconstitutional or otherwise illegal. Its best-known use is striking down laws that break the Constitution, a power the U.S. Supreme Court claimed in Marbury v. Madison (1803).",
     dk: "Danish courts can do this too, but Højesteret has set aside a law only once: the Tvind case in 1999.",
     ill: () => `<svg viewBox="0 0 260 110" class="g-svg" aria-hidden="true"><rect x="90" y="10" width="80" height="90" rx="4" class="g-paper"/><text x="130" y="30" class="g-cap" text-anchor="middle">LAW</text>${[44, 54, 64, 74].map(y => `<line x1="102" x2="158" y1="${y}" y2="${y}" class="g-axis" style="stroke-width:2"/>`).join("")}<path d="M84 96 L176 14" class="g-strike"/><text x="130" y="108" class="g-cap" text-anchor="middle">UNCONSTITUTIONAL</text></svg>` },
   precedent: { term: "Precedent", where: "court",
@@ -6205,7 +6205,7 @@ $("#wm").onclick = e => { e.preventDefault(); if (cur) closePlayer(false); windo
   STEP_WHY.title = "Electors were a compromise reached in 1787.";
   CHAMBERS.body = `<p>Congress has two chambers, elected in different ways and at different times. A bill becomes law only if the House and the Senate pass exactly the same text.</p>`;
   CHAMBERS.dk = `Denmark had a second chamber too, the Landsting, until 1953. Since then the Folketing has decided alone.`;
-  REVIEW.body = `<p>In 1803, in a case called Marbury v. Madison, the Supreme Court declared that it could strike down laws that break the Constitution. This is ${T("jreview", "judicial review")}, and it made nine unelected judges among the most powerful people in the country. <strong>Guess first.</strong></p>`;
+  REVIEW.body = `<p>In 1803, in a case called Marbury v. Madison, the Supreme Court declared that it could strike down laws that break the Constitution. This is the best-known form of ${T("jreview", "judicial review")}, and it made nine unelected judges among the most powerful people in the country. <strong>Guess first.</strong></p>`;
   REVIEW.guess.why = "176 by 2014, and hundreds of state laws on top.";
   NINE.body = NINE.body.replace("<strong>Tap a justice, then try the Danish rule.</strong>", "<strong>Tap a name to see which president chose that justice.</strong>");
   S5_LEFT.body = S5_LEFT.body.replace(" <strong>Then compare Denmark.</strong>", "");
@@ -7944,7 +7944,7 @@ function reFirst(s) { const m = s.match(/^.+?\.(?=\s+[A-Z]|$)/); return m ? m[0]
   NINE.sources = NINE.sources.filter(k => k !== "brennanJudges");
   WARS.guess = { id: "seats", q: "What did the Senate do with each nominee?",
     o: ["2016: confirmed<br>2020: confirmed", "2016: confirmed<br>2020: no vote", "2016: no vote<br>2020: confirmed", "2016: no vote<br>2020: no vote"], a: 2,
-    why: "The Senate never held a hearing or a vote on Garland. Its Republican leader, Mitch McConnell, said the voters should decide in an election year, and the seat stayed empty until Neil Gorsuch was confirmed in April 2017. In 2020 the Senate, still Republican and still led by McConnell, confirmed Barrett 52 to 48, eight days before the election. The president names the justices, but the Senate decides whether and when they join the Court." };
+    why: "The Senate never held a hearing or a vote on Garland. Its Republican leader, Mitch McConnell, argued that in an election year, the American people should have a say in who fills the seat, so it should wait for the next president. The seat stayed empty until President Trump’s nominee, Neil Gorsuch, was confirmed in April 2017. In 2020 the Senate, still Republican and still led by McConnell, confirmed Barrett 52 to 48, eight days before the election. The president names the justices, but the Senate decides whether and when they join the Court." };
   /* B6: pill width follows the label */
   CHECKS.render = (f => function (v) { f.call(this, v);
     $$(".cb-bs", v).forEach(g => { const tx = $("text", g), r = $("rect", g); try { const w = tx.getBBox().width; if (w > 0) { r.setAttribute("width", (w + 20).toFixed(1)); r.setAttribute("x", (-(w + 20) / 2).toFixed(1)); } } catch (e) {} });
