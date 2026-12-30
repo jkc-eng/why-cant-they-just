@@ -818,7 +818,7 @@ p.g-cap{font-size:.68rem;margin:8px 0 0;text-align:center}
 }
 
 /* v6: guess first */
-.gq{border:2px solid var(--ink);margin-bottom:22px;animation:gqIn .4s ease both}
+.gq{border:2px solid var(--ink);margin-bottom:22px;animation:gqIn .4s ease backwards}
 @keyframes gqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .gq.answered{border-color:var(--rule)}
 .gq-tag{display:inline-flex;align-items:center;gap:8px;background:var(--mark);color:var(--mark-ink);padding:4px 10px;border-radius:999px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 12px}
@@ -834,9 +834,8 @@ p.g-cap{font-size:.68rem;margin:8px 0 0;text-align:center}
 .gq-o:disabled:not(.right):not(.wrong){opacity:.4}
 @keyframes gqPop{50%{transform:scale(1.06)}}
 .gq-why{margin:16px 0 0;font-size:1rem;line-height:1.5}
-.gq-why b{margin-right:4px}
 .gq-lock{border:1.5px dashed var(--rule);border-radius:10px;padding:34px 16px;text-align:center;color:var(--ink-3);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
-.gq-then.open{animation:gqIn .45s ease both}
+.gq-then.open{animation:gqIn .45s ease backwards}
 @media (max-width:520px){.gq-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.gq-lock{padding:22px 12px}}
 
 /* v6: on screen */
@@ -4261,7 +4260,7 @@ const S7_FUNNEL = {
   render(v) {
     v.innerHTML = `<div class="panel fn">
       <canvas id="fnC" aria-label="11,985 small squares, one for each proposed amendment" role="img"></canvas>
-      <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> proposed in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
+      <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> introduced in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
       <p class="info" id="fnI" aria-live="polite">Each square is one proposed amendment, 1789 to 2025.</p></div>`;
     const N = 11985, cv = $("#fnC", v), cs = getComputedStyle(document.documentElement);
     let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -4392,23 +4391,23 @@ VETO.guess = { id: "veto2", q: "Since 1789, presidents have vetoed 2,600 bills. 
 
 COURSE.body = `<p>Members of Congress introduce thousands of bills, and every one of them faces the same obstacle course. <strong>Guess first.</strong></p><p>Then try it yourself. From January 2027 Democrats will run both chambers, but Trump is still president. <strong>Can they pass a bill he opposes?</strong></p>`;
 COURSE.guess = { id: "course2", q: "In 2023 and 2024, members of Congress introduced about 16,550 proposals for new laws. How many became law?", o: ["93", "274", "1,912", "6,437"], a: 1,
-  why: "Only 274, about one in 60. Most never even got a vote." };
+  why: "Only 274 became law, about one in 60. Most of the proposals never even got a vote." };
 
 REVIEW.title = "Nine judges can cancel a law passed by Congress.";
 REVIEW.guess = { id: "review", q: "By 2014, how many federal laws had the Supreme Court struck down, in whole or in part?", o: ["About 10", "About 50", "About 180", "About 1,800"], a: 2,
   why: "176, and hundreds of state laws on top. Now count Denmark’s." };
 
 S5_SENATE.guess = { id: "senate", q: "The 26 smallest states elect 52 of the 100 senators. What share of Americans live in them?", o: ["About 18%", "About 27%", "About 39%", "About 52%"], a: 0,
-  why: "About 18%. Fewer than one American in five elects a majority of the Senate." };
+  why: "About 18% of Americans live in them. So fewer than one American in five elects a majority of the Senate." };
 QUIZ5[1] = { q: "In most states, who draws the districts for the House of Representatives?", o: ["The state legislature", "A national election commission", "The Supreme Court", "Each party draws half"], a: 0,
   why: "In most states the legislature draws the map, so the party that controls it can draw districts that help itself. A few states, such as Arizona and Michigan, use independent commissions." };
 
 S6_FPTP.title = "A third party can win millions of votes. What does it get?";
 S6_FPTP.body = `<p>In almost every American election, each district elects one person, and whoever gets the most votes wins, even without a majority: ${T("fptp", "first past the post")}. It is one kind of ${T("wta", "winner-take-all")} election, because a single seat cannot be shared. <strong>Guess first.</strong></p><p>Voters know how this works, so they avoid “wasting” their vote on small parties, and the two big parties stay big. Political scientists call the tendency Duverger’s law. <strong>Then start a new party and see.</strong></p>`;
 S6_FPTP.guess = { id: "fptp", q: "Ross Perot won 18.9% of the vote for president in 1992. How many of the 538 electoral votes did he win?", o: ["0", "19", "57", "101"], a: 0,
-  why: "None. Perot did not come first in a single state, and in a winner-take-all state only first place counts. Shared out in proportion, 18.9% would have been about 100 electors." };
+  why: "Perot won none. He did not come first in a single state, and in a winner-take-all state only first place counts. Shared out in proportion, 18.9% would have been about 100 electors." };
 
-S7_FUNNEL.title = "Thousands of tries. How many made it?";
+S7_FUNNEL.title = "27 made it. How many were tried?";
 S7_FUNNEL.body = `<p>Any member of Congress can introduce an ${T("amendment", "amendment")}. Getting two-thirds of both chambers to pass it, and then 38 states to ${T("ratify", "ratify")} it, is another matter. The president has no say at all.</p><p><strong>Guess first, then find the ones that made it.</strong></p>`;
 S7_FUNNEL.guess = { id: "funnel", q: "Since 1789, members of Congress have proposed about 11,985 amendments. How many are in the Constitution today?", o: ["27", "112", "540", "1,200"], a: 0,
   why: "27, and the last one was ratified in 1992. Only 33 ever made it through Congress." };
@@ -4871,7 +4870,7 @@ const AM_FAIL = [
 S7_FUNNEL.render = function (v) {
   v.innerHTML = `<div class="panel fn">
     <div class="fn-box"><canvas id="fnC" aria-label="11,985 small squares, one for each proposed amendment" role="img"></canvas><div class="fn-hits" id="fnH"></div></div>
-    <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> proposed in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
+    <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> introduced in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
     <div id="fnI" aria-live="polite"></div></div>`;
   const N = 11985, cols = 150, rows = Math.ceil(N / cols), cv = $("#fnC", v), cs = getComputedStyle(document.documentElement);
   const col = n => cs.getPropertyValue(n).trim();
@@ -4951,7 +4950,7 @@ S7_FUNNEL.render = function (v) {
   /* how to read the chart; stays in view while a dot is open. Dots are placed by the date Congress passed each amendment */
   const PLACED = `<p>Each dot is placed by the year Congress passed the amendment, not the year the states ratified it.</p>`;
   const KEY = [
-    `<p>Each square is one proposed amendment, in the order they were proposed: 1789 at the top left, 2024 at the bottom right.</p>`,
+    `<p>Each square is one proposed amendment, in the order they were introduced: 1789 at the top left, 2024 at the bottom right.</p>`,
     `<p class="fn-ks"><span><i></i>Ratified</span><span><i class="f"></i>Never ratified</span><span><i class="o"></i>Passed together in 1789</span></p>${PLACED}`,
     `<p class="fn-ks"><span><i class="m"></i>Ratified</span><span><i class="o"></i>Passed together in 1789</span></p>${PLACED}`
   ];
@@ -4959,7 +4958,7 @@ S7_FUNNEL.render = function (v) {
     <div class="fn-box"><div class="fn-yrs" aria-hidden="true">${YRS.map(([y, i]) => `<span data-i="${i}">${y}</span>`).join("")}</div>
       <div class="fn-cv"><canvas id="fnC" aria-label="11,985 small squares, one for each proposed amendment, in the order they were proposed" role="img"></canvas><div class="fn-hits" id="fnH"></div></div></div>
     <div class="fn-key">${KEY.map((t, i) => `<div data-key="${i}"${i ? "" : ' class="on"'}>${t}</div>`).join("")}</div>
-    <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> proposed in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
+    <div class="chips" role="group" aria-label="Filter the proposals"><button class="chip" aria-pressed="true" data-k="0"><b>11,985</b> introduced in Congress</button><button class="chip" aria-pressed="false" data-k="1"><b>33</b> passed by Congress</button><button class="chip" aria-pressed="false" data-k="2"><b>27</b> ratified by the states</button></div>
     <div id="fnI" aria-live="polite"></div></div>`;
   const cv = $("#fnC", v), H = $("#fnH", v), I = $("#fnI", v), cs = getComputedStyle(document.documentElement);
   const col = n => cs.getPropertyValue(n).trim();
@@ -6338,7 +6337,7 @@ $("#wm").onclick = e => { e.preventDefault(); if (cur) closePlayer(false); windo
   S6_PRIM.body = S6_PRIM.body.replace("Danish parties choose their own candidates. American parties hold", "American parties hold");
   S7_FUNNEL.dk = `Grundloven is hard to change too. The Folketing must pass the change twice, with an election in between. Then a majority must vote yes in a referendum, and the yes votes must come from at least 40% of everyone entitled to vote. The last change was in 1953.`;
   S8_BALLOT.body = S8_BALLOT.body.replace("In a Folketing election a Danish voter makes one cross. An American ballot", "An American ballot");
-  VETO.guess.why = "113 times. Two-thirds of both chambers is a very high bar. Another 1,066 of the 2,600 were “pocket vetoes”: bills left unsigned after Congress adjourned, which Congress cannot override at all.";
+  VETO.guess.why = "Congress has done it 113 times. Two-thirds of both chambers is a very high bar. Another 1,066 of the 2,600 were “pocket vetoes”: bills left unsigned after Congress adjourned, which Congress cannot override at all.";
 
   /* Denmark boxes stay only where the contrast explains the American rule; everything else goes */
   const KEEP = new Set([CHAMBERS, SHUT, REVIEW, ROE, S5_DRAW, S5_VOTE, S6_FPTP, S7_FUNNEL, S8_WHO]);
@@ -6404,7 +6403,7 @@ const DV_FEEL = {
   body: `<p>Chapter 6 shows that the parties in Congress no longer overlap. Voters have split too, and not only over policy. Political scientists call it ${T("affpol", "affective polarization")}: disliking and distrusting the other side.</p><p>Since 1978 the American National Election Studies have asked voters to rate each party on a “feeling thermometer” from 0, very cold, to 100, very warm. 50 means neither. <strong>Guess first, then drag through the years.</strong></p>`,
   sources: ["anesCum", "sides2025", "pew2022"],
   guess: { id: "therm2", q: "In 1978, Democrats and Republicans gave the other party 48 out of 100 on average, close to neutral. What was the rating in 2024?", o: ["6", "12", "18", "24"], a: 3,
-    why: "24, half the 1978 rating. Democrats gave Republicans 27, and Republicans gave Democrats 22." },
+    why: "It was 24, half the 1978 rating. Democrats gave Republicans 27, and Republicans gave Democrats 22." },
   render(v) {
     const D = DV_TH, PH = phone(), W = PH ? 360 : 640, H = PH ? 240 : 270, L = PH ? 28 : 34, R = 12, Tp = 12, B = 26, n = D.y.length, k = D.y.indexOf(2016);
     const X = y => L + (y - 1978) / 46 * (W - L - R), Y = t => Tp + (100 - t) / 100 * (H - Tp - B);
@@ -7944,7 +7943,7 @@ const END = {
       "States can try ideas first, as with same-sex marriage. But when a state defies the Constitution, as in Little Rock in 1957, federal law wins."],
     c: [["The split between the states and Washington", "only by amending the Constitution. The Tenth Amendment leaves to the states, or the people, every power not given to the federal government."],
       ["Different laws in each state", "yes, all the time. Each state changes its own laws, in some states by a vote of its citizens. Where the Constitution lets Congress act, a federal law can set a floor for all, as with the minimum wage."]] },
-  constitution: { a: "Because changing it takes far more than a majority: two-thirds of both chambers of Congress, then three-quarters of the states. Of about 11,985 amendments proposed in Congress, 27 were ratified, the last in 1992.",
+  constitution: { a: "Because changing it takes far more than a majority: two-thirds of both chambers of Congress, then three-quarters of the states. Of about 11,985 amendments introduced in Congress, 27 were ratified, the last in 1992.",
     b: ["Congress proposes an amendment, and the states ratify it. The president has no formal say.",
       "Thirteen small states with about 4% of Americans can block any amendment.",
       "So old words decide new fights, as with the Second Amendment and guns."],
@@ -8012,8 +8011,8 @@ S5_LEFT.render = (f => function (v) { f.call(this, v); const p = $(".panel.lo", 
   NC.body = `<p>Sometimes Congress turns against the president: a scandal, a lost midterm, a law the two sides cannot agree on. <strong>Predict what happens</strong> in three situations.</p>`;
   if (/^The term is fixed at four years\. /.test(PREDICT[0].why)) PREDICT[0].why = PREDICT[0].why.replace(/^The term is fixed at four years\. /, "The president and Congress are elected separately, for fixed terms, and neither can dismiss the other. "); else miss.push("PREDICT[0].why");
   /* A2: ask what students cannot know yet */
-  Object.assign(S7_FUNNEL.guess, { id: "funnel3", q: "Since 1789, members of Congress have introduced about 11,985 amendments. How many of them passed both chambers of Congress?",
-    o: ["7", "15", "33", "110"], a: 2, why: "33. Of those, the states ratified 27. The most recent took 202 years: Congress passed it in 1789, and the states ratified it in 1992." });
+  Object.assign(S7_FUNNEL.guess, { id: "funnel4", q: "The Constitution has been amended 27 times. About how many amendments have members of Congress introduced since 1789?",
+    o: ["1,200", "4,000", "12,000", "36,000"], a: 2, why: "The Senate counts about 11,985 up to January 2025. Congress passed 33 of them, and the states ratified 27. The most recent took 202 years: Congress passed it in 1789, and the states ratified it in 1992." });
   /* A4: one name per chapter, the one in the contents */
   CH.forEach(c => { if (FP_NAME[c.id]) { c.topic = FP_NAME[c.id]; if (INTRO[c.id]) INTRO[c.id].h = FP_NAME[c.id]; } });
   /* B4: the suffrage dates get labels */
@@ -8185,7 +8184,7 @@ paintMachine = (f => function (root, justDone) {
   })(guessGate);
 
   /* your guesses, on a chapter's finished screen */
-  const GL = { mid2: "Clinton in 1998 and Bush in 2002", therm2: "Rating of the other party, 2024", veto2: "Vetoes overridden since 1789", funnel3: "Amendments passed by both chambers", course2: "Proposals that became law, 2023–24", veto: "Vetoes overridden since 1789", seats: "Garland in 2016, Barrett in 2020", senate: "Americans living in the 26 smallest states", fptp: "Perot’s electoral votes, 1992", funnel2: "Amendments passed by both chambers", funnel: "Amendments in the Constitution today" };
+  const GL = { mid2: "Clinton in 1998 and Bush in 2002", therm2: "Rating of the other party, 2024", veto2: "Vetoes overridden since 1789", funnel3: "Amendments passed by both chambers", funnel4: "Amendments introduced since 1789", course2: "Proposals that became law, 2023–24", veto: "Vetoes overridden since 1789", seats: "Garland in 2016, Barrett in 2020", senate: "Americans living in the 26 smallest states", fptp: "Perot’s electoral votes, 1992", funnel2: "Amendments passed by both chambers", funnel: "Amendments in the Constitution today" };
   function guessesOnDone() {
     const inner = $("#p-inner"); if (!cur || !inner || !$(".done-k", inner) || $(".yg", inner)) return;
     const gs = cur.ch.steps.filter(s => s.guess && (PROG.guess || {})[s.guess.id] !== undefined).map(s => s.guess);
@@ -8945,7 +8944,7 @@ Object.assign(REF, {
 });
 refDone = false;
 (function () {
-  [["president", "What can the president do alone", "crs25th"], ["constitution", "Thousands of tries", "bomboy24"], ["constitution", "The Constitution changed in bursts", "bomboy24"], ["represented", "Same voters, new lines", "lai18"], ["represented", "Same voters, new lines", "tomik25"]].forEach(([c, t, k]) => {
+  [["president", "What can the president do alone", "crs25th"], ["constitution", "27 made it", "bomboy24"], ["constitution", "The Constitution changed in bursts", "bomboy24"], ["represented", "Same voters, new lines", "lai18"], ["represented", "Same voters, new lines", "tomik25"]].forEach(([c, t, k]) => {
     const st = CH.find(x => x.id === c).steps.find(x => (x.title || "").startsWith(t));
     st.sources = [...(st.sources || []), k];
   });
