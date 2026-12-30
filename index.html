@@ -2551,8 +2551,8 @@ const GLOSS = {
   ec: { term: "Electoral College", where: "electoral",
     def: "The name for all 538 electors together. They never meet in one place: each state’s electors meet in their own state capital in December. A candidate needs 270 to win.",
     ill: () => `<div class="g-ec"><div class="g-ec-bar"><i></i><b></b></div><div class="g-ec-lab"><span>0</span><span>270 wins</span><span>538</span></div></div>` },
-  wta: { term: "Winner takes all", where: "electoral",
-    def: "The rule that whoever gets the most votes in a state gets all of that state’s electors, however narrow the win. 48 states and D.C. use it. Maine and Nebraska give some electors by district.",
+  wta: { term: "Winner-take-all", where: "electoral",
+    def: "A rule that gives the winner everything and second place nothing. In 48 states and D.C., whoever gets the most votes in the state gets all of its electors, however narrow the win. Maine and Nebraska give some electors by district. House and Senate races are winner-take-all too, because each one fills a single seat.",
     dk: "Folketing seats are shared out between parties in proportion to their votes.",
     ill: () => `<svg viewBox="0 0 260 110" class="g-svg" aria-hidden="true"><text x="130" y="20" class="g-cap" text-anchor="middle">A NARROW WIN IN THE VOTE …</text>${Array.from({ length: 19 }, (_, i) => `<circle cx="${14 + i * 12.9}" cy="54" r="5.6" class="${i < 10 ? "g-rep" : "g-dem g-turn"}"/>`).join("")}<text x="130" y="94" class="g-cap" text-anchor="middle">… ALL 19 ELECTORS</text></svg>` },
   swing: { term: "Swing state", where: "electoral",
@@ -2691,7 +2691,7 @@ const STEP_538 = {
 const STEP_WTA = {
   kicker: "The twist",
   title: "Win a state by one vote, and you get all its electors.",
-  body: `<p>In 48 states and D.C., the rule is ${T("wta", "winner takes all")}: whoever gets the most votes takes <strong>every</strong> elector. Second place gets nothing. (Maine and Nebraska split some of theirs by district.)</p><p>Drag the slider and watch Pennsylvania’s 19 electors. Then compare with what would happen if they were shared out in proportion, the way Folketing seats are shared between parties.</p>`,
+  body: `<p>In 48 states and D.C., the rule is ${T("wta", "winner-take-all")}: whoever gets the most votes takes <strong>every</strong> elector. Second place gets nothing. (Maine and Nebraska split some of theirs by district.)</p><p>Drag the slider and watch Pennsylvania’s 19 electors. Then compare with what would happen if they were shared out in proportion, the way Folketing seats are shared between parties.</p>`,
   dk: `Seats in the Folketing are divided between parties in proportion to their votes. A party with 10% of the vote gets roughly 10% of the seats.`,
   sources: ["fec24", "house"],
   render(v) {
@@ -2700,7 +2700,7 @@ const STEP_WTA = {
       <div class="pa-head"><span class="pa-state">Pennsylvania</span><span class="mono" style="color:var(--ink-3)">19 electors</span></div>
       <div class="pa-share"><span class="dem-t" id="pd"></span><span class="rep-t" id="pr"></span></div>
       <div class="range-wrap"><input type="range" id="pa-range" min="-20" max="20" step="0.1" value="${real}" aria-label="Trump’s lead over Harris, in percentage points"><div class="range-mid"></div><div class="range-ticks"><span>Harris +20</span><span>Tie</span><span>Trump +20</span></div></div>
-      <div class="pa-row" style="border-top:0;margin-top:0;padding-top:4px"><p class="vlabel">The American rule: winner takes all</p><div class="seats" id="wta"></div><p class="pa-out" id="wta-out"></p></div>
+      <div class="pa-row" style="border-top:0;margin-top:0;padding-top:4px"><p class="vlabel">The American rule: winner-take-all</p><div class="seats" id="wta"></div><p class="pa-out" id="wta-out"></p></div>
       <div class="pa-row"><p class="vlabel">Shared in proportion to the votes</p><div class="seats" id="prop"></div><p class="pa-out" id="prop-out"></p></div>
       <div class="map-actions"><button class="btn ghost small" id="pa-reset">Back to the real 2024 result</button></div>
       <p class="hint">Shares of all votes cast. Real 2024 result: Trump ${pct(pa[3], pa[5])}, Harris ${pct(pa[4], pa[5])}, other candidates ${oth.toFixed(1)}%: a lead of ${fmt(pa[3] - pa[4])} votes out of ${fmt(pa[5])}. Shared in proportion, the other candidates’ ${oth.toFixed(1)}% is too little for one of the 19 electors.</p></div>`;
@@ -2868,7 +2868,7 @@ const STEP_WHY = {
 
 const QUIZ1 = [
   { q: "How many electoral votes does a candidate need to become president?", o: ["A majority of the national vote", "270", "269", "Wins in 26 states"], a: 1, why: "270 is a majority of the 538 electors. The national vote total has no formal role at all." },
-  { q: "In 2024 Trump won 50.2% in Pennsylvania and Harris 48.5%. How many of Pennsylvania’s 19 electors did Harris get?", o: ["0", "9", "10", "19"], a: 0, why: "Winner takes all: Trump got all 19. Shared in proportion, Harris would have had about 9." },
+  { q: "In 2024 Trump won 50.2% in Pennsylvania and Harris 48.5%. How many of Pennsylvania’s 19 electors did Harris get?", o: ["0", "9", "10", "19"], a: 0, why: "Winner-take-all: Trump got all 19. Shared in proportion, Harris would have had about 9." },
   { q: "Why does each Wyoming elector stand for far fewer people than each Californian elector?", o: ["Wyoming has higher turnout", "Every state gets two electors for its senators, however small it is", "Small states get extra House seats", "Wyoming is a swing state"], a: 1, why: "The two “senator” electors are the same for every state, so they weigh much more in a small one." }
 ];
 
@@ -3970,7 +3970,7 @@ Object.assign(GLOSS, {
     def: "Short for “Grand Old Party,” a nickname for the Republican Party since the 1870s. “GOP senators” are Republican senators. The Democrats, who are in fact the older party, are sometimes called “Dems.” In news stories, an R or a D after a politician’s name shows the party.",
     ill: () => `<div class="g-div" style="grid-template-columns:1fr 1fr"><div class="rep-b"><span class="mono">Republicans</span><b>GOP</b></div><div class="dem-b"><span class="mono">Democrats</span><b>Dems</b></div></div>` },
   fptp: { term: "First past the post", where: "parties",
-    def: "An election rule where each district elects one person, and whoever gets the most votes wins, even without a majority. Every other vote in the district elects no one. Almost all American elections use it.",
+    def: "A rule for how to win: there is one seat, and whoever gets the most votes gets it, even without a majority. Almost all American elections use it. It is one kind of winner-take-all election, but not the only one. In Georgia, a candidate for the Senate needs more than half of the votes, or the top two meet in a runoff. That is winner-take-all too, but not first past the post.",
     dk: "Denmark uses proportional representation: parties get seats in proportion to their votes, as long as they pass 2% nationwide.",
     ill: () => `<svg viewBox="0 0 260 110" class="g-svg" aria-hidden="true">${[[40, 38, "g-dem"], [100, 34, "g-rep"], [160, 28, "g-third"]].map(([x, h, c], i) => `<rect x="${x}" y="${80 - h * 1.6}" width="44" height="${h * 1.6}" class="${c}"/><text x="${x + 22}" y="96" class="g-cap" text-anchor="middle">${h}%</text>`).join("")}<text x="62" y="12" class="g-cap" text-anchor="middle">WINS THE SEAT</text><text x="180" y="12" class="g-cap" text-anchor="middle">NOTHING</text></svg>` },
   spoiler: { term: "Spoiler", where: "parties",
@@ -4018,7 +4018,7 @@ const S6_FPTP = {
       $("#fpAn", v).innerHTML = `<b class="d">${A[0]}</b> · <b class="r">${A[1]}</b> · <b class="n">${A[2]}</b>`;
       $("#fpBn", v).innerHTML = `<b class="d">${B[0]}</b> · <b class="r">${B[1]}</b> · <b class="n">${B[2]}</b>`;
       const p = Math.round(t * 100);
-      $("#fpI", v).innerHTML = p === 0 ? "No new party yet. Drag the slider." : A[2] === 0 ? `With ${p}% of the votes, the new party wins <b>no seats at all</b> when each district is winner-takes-all. Shared by votes, it would have ${B[2]}.` : `Now the new party wins ${A[2]} district${A[2] === 1 ? "" : "s"}. ${conc ? "Concentrated voters can win where they live. That is why small American parties do best in a few cities or regions." : "It needs about a third of the vote everywhere before winner-takes-all rewards it."}`;
+      $("#fpI", v).innerHTML = p === 0 ? "No new party yet. Drag the slider." : A[2] === 0 ? `With ${p}% of the votes, the new party wins <b>no seats at all</b> when each district is winner-take-all. Shared by votes, it would have ${B[2]}.` : `Now the new party wins ${A[2]} district${A[2] === 1 ? "" : "s"}. ${conc ? "Concentrated voters can win where they live. That is why small American parties do best in a few cities or regions." : "It needs about a third of the vote everywhere before winner-take-all rewards it."}`;
       if (A[2] && !prevA) SND.play("pop"); prevA = A[2];
     };
     $("#fpR", v).addEventListener("input", run);
@@ -4308,9 +4308,9 @@ QUIZ5[1] = { q: "In most states, who draws the districts for the House of Repres
   why: "In most states the legislature draws the map, so the party that controls it can draw districts that help itself. A few states, such as Arizona and Michigan, use independent commissions." };
 
 S6_FPTP.title = "A third party can win millions of votes. What does it get?";
-S6_FPTP.body = `<p>In almost every American election, each district elects one person, and whoever gets the most votes wins: ${T("fptp", "first past the post")}. <strong>Guess first.</strong></p><p>Voters know how this works, so they avoid “wasting” their vote on small parties, and the two big parties stay big. Political scientists call the tendency Duverger’s law. <strong>Then start a new party and see.</strong></p>`;
+S6_FPTP.body = `<p>In almost every American election, each district elects one person, and whoever gets the most votes wins, even without a majority: ${T("fptp", "first past the post")}. It is one kind of ${T("wta", "winner-take-all")} election, because a single seat cannot be shared. <strong>Guess first.</strong></p><p>Voters know how this works, so they avoid “wasting” their vote on small parties, and the two big parties stay big. Political scientists call the tendency Duverger’s law. <strong>Then start a new party and see.</strong></p>`;
 S6_FPTP.guess = { id: "fptp", q: "Ross Perot won 18.9% of the vote for president in 1992. How many of the 538 electoral votes did he win?", o: ["0", "19", "57", "101"], a: 0,
-  why: "None. Perot did not come first in a single state, and in a winner-takes-all state only first place counts. Shared out in proportion, 18.9% would have been about 100 electors." };
+  why: "None. Perot did not come first in a single state, and in a winner-take-all state only first place counts. Shared out in proportion, 18.9% would have been about 100 electors." };
 
 S7_FUNNEL.title = "Thousands of tries. How many made it?";
 S7_FUNNEL.body = `<p>To change the U.S. Constitution, two-thirds of the House and two-thirds of the Senate must pass an ${T("amendment", "amendment")}. Then three-quarters of the states, 38 of 50, must ${T("ratify", "ratify")} it. The president has no say at all. (A second route, a national convention called by the states, has never been used.)</p><p><strong>Guess first, then find the ones that made it.</strong></p>`;
@@ -5203,7 +5203,7 @@ addClip(MT_HISTORY, "midterm2010");
 
 /* ---------------- chapters ---------------- */
 const CH = [
-  { id: "electoral", topic: "Choosing a president", q: "Why can a president win with fewer votes?", teaser: "Electors, winner-takes-all, swing states, and the five elections the vote-winner lost.", img: "commission1877", mins: 6, piece: "ec",
+  { id: "electoral", topic: "Choosing a president", q: "Why can a president win with fewer votes?", teaser: "Electors, winner-take-all, swing states, and the five elections the vote-winner lost.", img: "commission1877", mins: 6, piece: "ec",
     learned: ["Americans vote for electors, state by state. 270 of 538 wins.", "Almost every state gives all its electors to whoever wins it, even by one vote.", "So a few close states decide, and the winner of the national vote can lose. It has happened five times.", "It began as a 1787 compromise, and every attempt to abolish it has failed."] },
   { id: "president", topic: "The president is not a prime minister", q: "Why can’t the president just pass a law?", teaser: "Checks and balances, no-confidence votes, vetoes, and what a president can do alone.", img: "sotu1981", mins: 7, piece: "pres",
     learned: ["Power is split between Congress, the president, and the courts, and each can block the others: checks and balances.", "A Danish prime minister needs the Folketing’s trust. An American president is elected separately, and Congress cannot vote the president out.", "U.S. elections fall on fixed dates. A Danish prime minister chooses when to call one.", "The president can veto any bill. Congress needs two-thirds of both chambers to override, and has managed it 113 times out of 2,600.", "The president commands the military and can pardon, but laws, taxes, and war belong to Congress."] },
@@ -5213,7 +5213,7 @@ const CH = [
     learned: ["The Supreme Court can strike down laws that break the Constitution. By 2014 it had struck down 176 federal laws. Denmark’s courts have done it once.", "Justices serve for life, so each appointment can shape the law for decades, and confirmations have become party-line fights.", "Roe v. Wade (1973) protected abortion nationwide. Dobbs (2022) handed the question back to the states.", "In Denmark the Folketing decides abortion law, and judges retire at 70."] },
   { id: "represented", topic: "Who gets represented", q: "Why does Wyoming have as many senators as California?", teaser: "Two senators per state, gerrymandering, who is left out, and who could vote.", img: "verdict1855", mins: 7, piece: "dist",
     learned: ["Every state has two senators, so the 26 smallest states, with 18% of Americans, elect a majority of the Senate.", "States draw their own House districts, and the party in charge can draw them to win more seats than its votes would give it.", "About four million Americans in Washington, D.C., and Puerto Rico have no voting member of Congress.", "The vote was won group by group: across racial lines in 1870, though enforced only from 1965, for women in 1920, and at 18 in 1971."] },
-  { id: "parties", topic: "Two parties, one country", q: "Why are there only two parties?", teaser: "Winner-takes-all districts, spoilers, primaries, and a map that flipped.", img: "thirdparty1906", mins: 6, piece: "parties",
+  { id: "parties", topic: "Two parties, one country", q: "Why are there only two parties?", teaser: "Winner-take-all districts, spoilers, primaries, and a map that flipped.", img: "thirdparty1906", mins: 6, piece: "parties",
     learned: ["When each district elects one winner, small parties win almost nothing, and voting for one can help the side you like least.", "Voters, not party members, pick the candidates in primaries, so politicians fear challengers from their own side.", "The parties traded regions: the South went from Democratic to Republican.", "The parties no longer overlap: every House Democrat now votes to the left of every Republican."] },
   { id: "constitution", topic: "The rulebook that almost can’t change", q: "Why can’t they just change the Constitution?", teaser: "The arithmetic of amendment, thousands of tries, and the Second Amendment.", img: "constitution", mins: 6, piece: "const",
     learned: ["An amendment needs two-thirds of both chambers of Congress and then three-quarters of the states.", "About 11,985 amendments have been proposed in Congress. 27 were ratified, the last in 1992.", "Thirteen small states with about 4% of Americans can block any amendment.", "So old words decide new fights, as with the Second Amendment and guns."] },
@@ -6216,7 +6216,7 @@ $("#wm").onclick = e => { e.preventDefault(); if (cur) closePlayer(false); windo
 
   /* titles and bodies */
   STEP_538.title = "Each state’s voters choose that state’s electors.";
-  STEP_WTA.body = `<p>In 48 states and D.C., the rule is ${T("wta", "winner takes all")}: whoever gets the most votes takes <strong>every</strong> elector. Second place gets nothing. (Maine and Nebraska split some of theirs by district.)</p><p>Drag the slider and watch Pennsylvania’s 19 electors. Then compare what would happen if they were shared out in proportion to the votes.</p>`;
+  STEP_WTA.body = `<p>In 48 states and D.C., the rule is ${T("wta", "winner-take-all")}: whoever gets the most votes takes <strong>every</strong> elector. Second place gets nothing. (Maine and Nebraska split some of theirs by district.)</p><p>Drag the slider and watch Pennsylvania’s 19 electors. Then compare what would happen if they were shared out in proportion to the votes.</p>`;
   STEP_WHY.title = "Electors were a compromise reached in 1787.";
   CHAMBERS.body = `<p>Congress has two chambers, elected in different ways and at different times. A bill becomes law only if the House and the Senate pass exactly the same text.</p>`;
   CHAMBERS.dk = `Denmark had a second chamber too, the Landsting, until 1953. Since then the Folketing has decided alone.`;
@@ -7559,7 +7559,7 @@ const WCC = {
   court: [["Justices serve for life", "amend", "Most likely an amendment: the Constitution says judges serve “during good behaviour.”"],
     ["Nine justices", "law", "The Constitution sets no number. Congress changed it six times before settling on nine in 1869."]],
   electoral: [["The Electoral College", "amend", "It is in the Constitution, so replacing it needs two-thirds of Congress and 38 states."],
-    ["Winner takes all", "state", "Each state decides by state law. Maine and Nebraska already split their electors by district."]],
+    ["Winner-take-all", "state", "Each state decides by state law. Maine and Nebraska already split their electors by district."]],
   represented: [["Two senators per state", "consent", "The Constitution says no state can lose its equal vote in the Senate without its own consent, even by amendment."],
     ["Who draws the House districts", "state", "Each state, by law or in its constitution. Voters in Arizona and Michigan gave the job to independent commissions. Congress could also set national rules by law."]],
   parties: [["One winner per district", "law", "A 1967 federal law requires one House member per district. States decide how the winner is picked: Maine uses ranked-choice voting."],
@@ -7812,7 +7812,7 @@ const END = {
       "So a few close states decide, and the winner of the national vote can lose. It has happened five times.",
       "It began as a 1787 compromise, and every attempt to abolish it has failed."],
     c: [["The Electoral College", "only by amending the Constitution: two-thirds of Congress and 38 states."],
-      ["Winner takes all", "yes, state by state. Each state decides by law how to give out its electors, and Maine and Nebraska already split theirs by district."]] },
+      ["Winner-take-all", "yes, state by state. Each state decides by law how to give out its electors, and Maine and Nebraska already split theirs by district."]] },
   represented: { a: "Because the Senate represents states, not people: in 1787 the founders agreed that every state, large or small, gets two senators. The Constitution protects that rule more than any other, since no state can lose its equal vote without its consent.",
     b: ["Every state has two senators, so the 26 smallest states, with 18% of Americans, elect a majority of the Senate.",
       "States draw their own House districts, and the party in charge can draw them to win more seats than its votes would give it.",
