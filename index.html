@@ -4655,8 +4655,8 @@ const S8_WHO = {
 /* step 2: cross a state line (guess first) */
 const PM_POL = {
   mj: { lab: "Marijuana", leg: [["Legal for adults", "c1"], ["Illegal", "c3"]], cls: s => MJ_LEGAL.includes(s) ? "c1" : "c3", txt: s => MJ_LEGAL.includes(s) ? "Legal for adults" : "Illegal" },
-  dp: { lab: "Death penalty", leg: [["Yes", "c1"], ["Yes, but paused by the governor", "c2"], ["Abolished", "c3"]], cls: s => DP_NONE.includes(s) ? "c3" : DP_PAUSED.includes(s) ? "c2" : "c1",
-    txt: s => DP_NONE.includes(s) ? "Abolished" : `${DP_PAUSED.includes(s) ? "Yes, but paused" : "Yes"} · ${fmt(EXEC77[s] || 0)} ${(EXEC77[s] || 0) === 1 ? "execution" : "executions"} since 1977` },
+  dp: { lab: "Death penalty", leg: [["Legal", "c1"], ["Legal, but executions paused by the governor", "c2"], ["Abolished", "c3"]], cls: s => DP_NONE.includes(s) ? "c3" : DP_PAUSED.includes(s) ? "c2" : "c1",
+    txt: s => DP_NONE.includes(s) ? "Abolished" : `${DP_PAUSED.includes(s) ? "Legal, but executions paused" : "Legal"} · ${fmt(EXEC77[s] || 0)} ${(EXEC77[s] || 0) === 1 ? "execution" : "executions"} since 1977` },
   ab: { lab: "Abortion", leg: [["Banned", "c1"], ["Banned after 6 or 12 weeks", "c2"], ["Legal later in pregnancy", "c3"]], cls: s => AB_WEEKS[s] === 0 ? "c1" : AB_WEEKS[s] <= 12 ? "c2" : "c3",
     txt: s => { const w = AB_WEEKS[s]; if (s === "WY") return "Legal until about 24 weeks (a court blocked a 6-week ban in April 2026)"; return w === 0 ? "Banned, with narrow exceptions" : w <= 12 ? `Banned after ${w} weeks` : w >= 40 ? "Legal, no week limit" : w === 24 ? "Legal until about 24 weeks" : `Legal until ${w} weeks`; } },
   mw: { lab: "Minimum wage", leg: [["Above $7.25", "c1"], ["$7.25, the federal minimum", "c3"]], cls: s => MIN_WAGE[s] > 7.25 ? "c1" : "c3", txt: s => "$" + MIN_WAGE[s].toFixed(2) + " an hour" }
