@@ -4629,7 +4629,7 @@ const WHO8 = [
 const S8_WHO = {
   kicker: "Fifty governments under one roof",
   title: "Washington does not decide most of the rules Americans live by.",
-  body: `<p>The states came first. When they wrote a new Constitution in 1787, it gave the new federal government a list of powers: money, war, foreign affairs, trade between the states. The ${T("tenth", "Tenth Amendment")} leaves the rest “to the States respectively, or to the people.”</p><p>That is ${T("federalism", "federalism")}. Every state has its own constitution, governor, legislature, and courts. <strong>Tap a rule, then say who makes it.</strong></p>`,
+  body: `<p>The states came first. When they wrote a new Constitution in 1787, they gave the new federal government a list of powers, including money, war, foreign affairs, and trade between the states. They kept the rest. Dividing power this way is called ${T("federalism", "federalism")}.</p><p><strong>Tap a rule, then say who makes it.</strong></p>`,
   dk: `Denmark is a unitary state. The Folketing makes the law for the whole country and decides which tasks the municipalities and regions handle, and it can take them back. The nearest Danish thing to an American state is the self-government of the Faroe Islands and Greenland.`,
   sources: ["const", "tenth", "drink21", "dolState"],
   render(v) {
@@ -5109,7 +5109,7 @@ const INTRO = {
     facts: [["1787", "written"], ["4", "pages of parchment"], ["27", "amendments since"]] },
   states: { h: "Fifty states", img: "hx_fourc", pos: "50% 60%", alt: "The Four Corners Monument: a stone platform with lines marking where four states meet, flags around it",
     cap: "<b>Four Corners Monument, the only spot where four states meet:</b> Arizona, Utah, Colorado, and New Mexico. Photo: Carol M. Highsmith, Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2011633953/",
-    lead: "The United States is a union of fifty states. Each has its own constitution, governor, legislature, and courts, and makes most of the laws people live by. The federal government in Washington has only the powers the Constitution gives it.",
+    lead: "The United States is a union of fifty states. Each has its own constitution, governor, legislature, and courts, so Americans live under two governments at once: their state’s and the federal government in Washington.",
     facts: [["50", "states, each with its own laws"], ["1", "federal government"], ["1959", "newest states: Alaska and Hawaii"]] },
   midterms: { h: "The 2026 midterms", img: "g_mid2022", lo: true, pos: "50% 55%", alt: "Voters line up outside a school at dusk, past a row of campaign signs for Senate, congressional, and state legislative candidates",
     cap: "<b>Voters line up in Londonderry, New Hampshire, during the 2022 midterms.</b> The signs show how much is on a midterm ballot: candidates for the U.S. Senate, the House, and the state legislature. Photo: Sdkb, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>, Wikimedia Commons.", url: "https://commons.wikimedia.org/w/index.php?curid=125174502",
@@ -5162,7 +5162,7 @@ addPic(NC, "g_johnson", "<b>The Senate tries President Andrew Johnson, 1868.</b>
 addPic(CAL, "g_poll1957", "<b>Election Day, Tuesday, November 5, 1957,</b> at a polling place in New York City or Newark. American election days are fixed by law, years in advance. Library of Congress.", "Three Black women at a polling place, one checking a book of registered voters, under a sign reading Board of Election Meets Here", true);
 addPic(FILI, "g_ellender", "<b>Senator Allen Ellender of Louisiana rests during a 1938 filibuster</b> against a bill to make lynching a federal crime. He spoke for more than 27 hours over six days, and the bill died. Congress did not make lynching a federal crime until 2022. Harris & Ewing, Library of Congress.", "A senator in shirtsleeves leans back in his office chair with his feet on a desk piled with books");
 addPic(NINE, "g_court1979", "<b>The Supreme Court’s courtroom, 1979.</b> Nine chairs stand behind the raised bench, one for each justice. Library of Congress.", "The empty Supreme Court courtroom, with nine tall chairs behind a long raised bench");
-addPic(S8_WHO, "g_texas", "<b>Inside the dome of the Texas State Capitol in Austin.</b> Every state has its own capitol, legislature, and governor. Photo: Carol M. Highsmith, Library of Congress.", "Looking up into the dome of the Texas State Capitol, with a gold star at its center");
+addPic(S8_WHO, "g_texas", "<b>Inside the dome of the Texas State Capitol in Austin.</b> The state’s legislature meets in this building. Photo: Carol M. Highsmith, Library of Congress.", "Looking up into the dome of the Texas State Capitol, with a gold star at its center");
 
 /* ---- v13: the last four gaps ---- */
 Object.assign(IMG, {
@@ -6262,7 +6262,7 @@ $("#wm").onclick = e => { e.preventDefault(); if (cur) closePlayer(false); windo
   INTRO.president.lead = "The president is head of state and head of government in one, and is elected separately from Congress. A president serves four years at a time, for at most two terms, and lives and works in the White House.";
   INTRO.congress.lead = "Congress makes the federal laws and decides how the federal government’s money is spent. It has two chambers, the House of Representatives and the Senate, and both meet in the Capitol in Washington, D.C.";
   INTRO.court.lead = "The Supreme Court is the highest court in the United States. Its nine judges, called justices, serve for life and have the final word on what the Constitution means. They can strike down laws that break it.";
-  INTRO.states.lead = "The United States is a union of fifty states. Each has its own constitution, governor, legislature, and courts, and makes most of the laws people live by. The federal government in Washington has only the powers the Constitution gives it.";
+  INTRO.states.lead = "The United States is a union of fifty states. Each has its own constitution, governor, legislature, and courts, so Americans live under two governments at once: their state’s and the federal government in Washington.";
   /* chapter 2 is about the president, not about a comparison */
   Object.assign(ch("president"), { topic: "The president", teaser: "Checks and balances, a fixed term, the veto, and what a president can do alone." });
   ch("president").learned = ["Power is split between Congress, the president, and the courts, and each can block the others: checks and balances.", "The president is elected separately, for a fixed term. Congress cannot vote a president out. It can only impeach, and removal takes two-thirds of the Senate.", "The president can veto any bill. Congress needs two-thirds of both chambers to override, and has managed it 113 times since 1789.", "The president commands the military and can pardon, but laws, taxes, and war belong to Congress."];
@@ -6731,7 +6731,7 @@ const DOCS = {
     read: "A change needs two steps, and both are hard. First two thirds of both chambers of Congress must propose it. (The other route, a convention called by two thirds of the states, has never been used.) Then three fourths of the states, today 38 of 50, must approve it." },
   states: { head: "The Constitution, Tenth Amendment (1791)", cite: [["bor", "amend. X"]],
     text: ["The powers not delegated to the United States by the Constitution, nor prohibited by it to the States, are {reserved to|kept by} the States {respectively|each for itself}, or to the people."],
-    read: "The key word is <em>delegated</em>. The federal government in Washington has only the powers the Constitution hands to it. Everything else stays with the states or with the people. Courts have read the federal powers broadly over time, but most of the law people live by, from crime to marriage to schools, is still state law." },
+    read: "The key word is <em>delegated</em>. The federal government in Washington has only the powers the Constitution hands to it. Everything else stays with the states or with the people. Courts have read the federal powers broadly over time." },
   midterms: { head: "The Constitution, Article I, Section 2 (1787)", cite: [["const", "art. I, sec. 2"]],
     text: ["The House of Representatives shall be composed of Members chosen every second Year by the People of the several States […]"],
     read: "House members serve two years and the president four. So every president faces a national vote halfway through the term, when the whole House and a third of the Senate are elected." }
@@ -8042,7 +8042,7 @@ S8_WHO.render = function (v) {
     <p class="vlabel">Who makes the rule? <span class="wh-sc" id="whS"></span></p>
     <div class="wh-tray">${WHO8.map((w, i) => `<button class="wh-t" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join("")}</div>
     <div class="wh-cols">${Object.entries(col).map(([k, x]) => `<div class="wh-c" data-k="${k}"><p class="wh-h">${x} <b>0</b></p><div class="wh-in"></div></div>`).join("")}</div>
-    <div class="wh-why" id="whY" aria-live="polite">Twelve everyday rules. Pick one, then say who makes it.</div>
+    <div class="wh-why" id="whY" aria-live="polite">Twelve everyday rules. Start with any of them.</div>
     <button class="btn small ghost" id="whAll">Sort the rest</button></div>`;
   const Y = $("#whY", v), score = () => { $("#whS", v).textContent = asked ? `· ${right} of ${asked} right` : ""; };
   const put = (b, quiet) => {
