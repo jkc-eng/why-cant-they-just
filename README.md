@@ -12,8 +12,8 @@ Ten short chapters on how the United States is governed, each about 10 minutes, 
 
 **The three branches**
 
-1. Congress: Why does nothing get through Congress?
-2. The president: Why can’t the president just pass a law?
+1. Congress: Why can’t they just pass a law?
+2. The president: Why can’t the president just do it alone?
 3. The Supreme Court: Why do nine judges decide abortion?
 
 **Elections**
