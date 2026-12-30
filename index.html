@@ -3966,6 +3966,9 @@ Object.assign(SRC, {
 });
 
 Object.assign(GLOSS, {
+  gop: { term: "GOP", where: "parties",
+    def: "Short for “Grand Old Party,” a nickname for the Republican Party since the 1870s. “GOP senators” are Republican senators. The Democrats, who are in fact the older party, are sometimes called “Dems.” In news stories, an R or a D after a politician’s name shows the party.",
+    ill: () => `<div class="g-div" style="grid-template-columns:1fr 1fr"><div class="rep-b"><span class="mono">Republicans</span><b>GOP</b></div><div class="dem-b"><span class="mono">Democrats</span><b>Dems</b></div></div>` },
   fptp: { term: "First past the post", where: "parties",
     def: "An election rule where each district elects one person, and whoever gets the most votes wins, even without a majority. Every other vote in the district elects no one. Almost all American elections use it.",
     dk: "Denmark uses proportional representation: parties get seats in proportion to their votes, as long as they pass 2% nationwide.",
@@ -5043,7 +5046,7 @@ const INTRO = {
     facts: [["2", "senators per state, whatever its size"], ["435", "House seats, shared out by population"], ["0", "senators for Washington, D.C."]] },
   parties: { h: "Two parties", img: "hx_conv1964", lo: true, pos: "50% 30%", alt: "A packed convention floor with balloons and state signs and a banner reading New York for LBJ all the way, 1964",
     cap: "<b>Delegates at the 1964 Democratic National Convention in Atlantic City,</b> which nominated Lyndon B. Johnson for president. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2014645524/",
-    lead: "Almost every American politician is a Democrat or a Republican, and every president since 1853 has been one or the other. Each party picks its candidate in contests state by state, then crowns the winner at a national convention.",
+    lead: `Almost every American politician is a Democrat or a Republican, and every president since 1853 has been one or the other. In the news, the Republicans are often called the ${T("gop", "GOP")}, short for “Grand Old Party,” and the Democrats are sometimes called “Dems.” Each party picks its candidate in contests state by state, then crowns the winner at a national convention.`,
     facts: [["2", "parties that win"], ["1853", "since then, every president a Democrat or a Republican"], ["Blue · Red", "Democrats · Republicans"]] },
   constitution: { h: "Changing the Constitution", img: "hx_const", pos: "4% 30%", alt: "The opening words We the People in large script on the original parchment of the U.S. Constitution",
     cap: "<b>The opening of the Constitution, 1787:</b> “We the People of the United States…” National Archives. Public domain.", url: "https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg",
