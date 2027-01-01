@@ -7214,8 +7214,8 @@ const GOVERN = {
   body: `<p>To pass a law on its own, a party needs a majority in the House, 60 of the 100 senators to end a ${T("filibuster", "filibuster")}, and the president’s signature. Without the president, it needs two-thirds of both chambers to override a veto.</p><p><strong>Move the sliders</strong> and see which gates open.</p>`,
   sources: ["const", "sen-cloture", "house-leg"],
   render(v) {
-    let h = 220, s = 51, p = true;
-    const PRE = [["Bare majorities", 220, 51, true], ["60 senators", 220, 60, true], ["Against the president", 235, 55, false]];
+    let h = 218, s = 51, p = true;
+    const PRE = [["Bare majorities", 218, 51, true], ["60 senators", 218, 60, true], ["Against the president", 235, 55, false]];
     v.innerHTML = `<div class="panel gv no-swipe">
       <div class="chips" role="group" aria-label="Start from"><span class="gv-l">Start from</span>${PRE.map((x, j) => `<button type="button" class="chip" data-j="${j}" aria-pressed="false">${x[0]}</button>`).join("")}</div>
       <div class="gv-sl"><label for="gvH"><span>Your party’s seats in the House</span><span><b id="gvHv"></b> of 435</span></label><input type="range" id="gvH" min="0" max="435" step="1"></div>
