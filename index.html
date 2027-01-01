@@ -4400,7 +4400,7 @@ REVIEW.title = "Nine judges can cancel a law passed by Congress.";
 REVIEW.guess = { id: "review", q: "By 2014, how many federal laws had the Supreme Court struck down, in whole or in part?", o: ["About 10", "About 50", "About 180", "About 1,800"], a: 2,
   why: "176, and hundreds of state laws on top. Now count Denmark’s." };
 
-S5_SENATE.guess = { id: "senate", q: "The 26 smallest states elect 52 of the 100 senators. What share of Americans live in them?", o: ["About 18%", "About 27%", "About 39%", "About 52%"], a: 0,
+S5_SENATE.guess = { id: "senate2", q: "The 26 smallest states elect 52 of the 100 senators. What share of Americans live in them?", o: ["About 9%", "About 18%", "About 27%", "About 39%"], a: 1,
   why: "About 18% of Americans live in them. So fewer than one American in five elects a majority of the Senate." };
 QUIZ5[1] = { q: "In most states, who draws the districts for the House of Representatives?", o: ["The state legislature", "A national election commission", "The Supreme Court", "Each party draws half"], a: 0,
   why: "In most states the legislature draws the map, so the party that controls it can draw districts that help itself. A few states, such as Arizona and Michigan, use independent commissions." };
@@ -6405,7 +6405,7 @@ const DV_FEEL = {
   title: "Since 1978, Americans have turned far colder toward the other party.",
   body: `<p>Chapter 6 shows that the parties in Congress no longer overlap. Voters have split too, and not only over policy. Political scientists call it ${T("affpol", "affective polarization")}: disliking and distrusting the other side.</p><p>Since 1978 the American National Election Studies have asked voters to rate each party on a “feeling thermometer” from 0, very cold, to 100, very warm. 50 means neither. <strong>Guess first, then drag through the years.</strong></p>`,
   sources: ["anesCum", "sides2025", "pew2022"],
-  guess: { id: "therm2", q: "In 1978, Democrats and Republicans gave the other party 48 out of 100 on average, close to neutral. What was the rating in 2024?", o: ["6", "12", "18", "24"], a: 3,
+  guess: { id: "therm3", q: "In 1978, Democrats and Republicans gave the other party 48 out of 100 on average, close to neutral. What was the rating in 2024?", o: ["16", "24", "32", "40"], a: 1,
     why: "It was 24, half the 1978 rating. Democrats gave Republicans 27, and Republicans gave Democrats 22." },
   render(v) {
     const D = DV_TH, PH = phone(), W = PH ? 360 : 640, H = PH ? 240 : 270, L = PH ? 28 : 34, R = 12, Tp = 12, B = 26, n = D.y.length, k = D.y.indexOf(2016);
@@ -8182,7 +8182,7 @@ paintMachine = (f => function (root, justDone) {
   }
   const fixWhy = (v, s) => {
     const g = s.guess, j = (PROG.guess || {})[g.id], w = $(".gq-why", v); if (j === undefined || j === g.a || !w) return;
-    const off = g.id === "therm2" ? (d => `<b>You guessed ${plain(g.o[j])},</b> ${Math.abs(d)} points ${d > 0 ? "above" : "below"} the real rating.`)(+plain(g.o[j]) - +plain(g.o[g.a])) : offBy(g, j); if (off) w.innerHTML = `${off} ${g.why}`;
+    const off = g.id === "therm3" ? (d => `<b>You guessed ${plain(g.o[j])},</b> ${Math.abs(d)} points ${d > 0 ? "above" : "below"} the real rating.`)(+plain(g.o[j]) - +plain(g.o[g.a])) : offBy(g, j); if (off) w.innerHTML = `${off} ${g.why}`;
   };
   guessGate = (f => function (v, s) {
     f.call(this, v, s);
@@ -8191,7 +8191,7 @@ paintMachine = (f => function (root, justDone) {
   })(guessGate);
 
   /* your guesses, on a chapter's finished screen */
-  const GL = { mid2: "Clinton in 1998 and Bush in 2002", therm2: "Rating of the other party, 2024", veto2: "Vetoes overridden since 1789", funnel3: "Amendments passed by both chambers", funnel4: "Amendments introduced since 1789", course2: "Proposals that became law, 2023–24", veto: "Vetoes overridden since 1789", seats: "Garland in 2016, Barrett in 2020", senate: "Americans living in the 26 smallest states", fptp: "Perot’s electoral votes, 1992", funnel2: "Amendments passed by both chambers", funnel: "Amendments in the Constitution today" };
+  const GL = { mid2: "Clinton in 1998 and Bush in 2002", therm3: "Rating of the other party, 2024", veto2: "Vetoes overridden since 1789", funnel3: "Amendments passed by both chambers", funnel4: "Amendments introduced since 1789", course2: "Proposals that became law, 2023–24", veto: "Vetoes overridden since 1789", seats: "Garland in 2016, Barrett in 2020", senate2: "Americans living in the 26 smallest states", fptp: "Perot’s electoral votes, 1992", funnel2: "Amendments passed by both chambers", funnel: "Amendments in the Constitution today" };
   function guessesOnDone() {
     const inner = $("#p-inner"); if (!cur || !inner || !$(".done-k", inner) || $(".yg", inner)) return;
     const gs = cur.ch.steps.filter(s => s.guess && (PROG.guess || {})[s.guess.id] !== undefined).map(s => s.guess);
