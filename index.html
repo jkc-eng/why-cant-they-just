@@ -3347,7 +3347,7 @@ Object.assign(IMG, {
   suffrage1913: { file: "img/suffrage1913.jpg", credit: "Inez Milholland at the woman suffrage procession, Washington, D.C., March 3, 1913. Bain Collection, Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/97510669/" },
   selma1965: { file: "img/selma1965.jpg", credit: "Selma to Montgomery march, 1965. Photo: Peter Pettus, Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2003675346/" },
   prohibition: { file: "img/prohibition.jpg", credit: "Agents pour liquor into a sewer, New York, 1921. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/99405169/" },
-  bullmoose: { file: "img/bullmoose.jpg", credit: "Roosevelt speaking, Yonkers, 1912. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2009633788/" },
+  bullmoose: { file: "img/bullmoose.jpg", credit: "Roosevelt speaking, Yonkers, 1910. Library of Congress. No known restrictions.", url: "https://www.loc.gov/item/2009633788/" },
   billofrights: { file: "img/billofrights.jpg", credit: "The twelve amendments proposed by Congress in 1789 (detail). National Archives. Public domain.", url: "https://www.archives.gov/founding-docs/bill-of-rights" }
 });
 Object.assign(SRC, {
@@ -4095,7 +4095,7 @@ const S6_SPOIL = {
   sources: ["fec00", "app1912"],
   render(v) {
     const B = 2912790, G = 2912253, N = 97488;
-    v.innerHTML = `${fig("bullmoose", "<b>Theodore Roosevelt campaigning in Yonkers, New York</b>, in 1912, for his new Progressive (“Bull Moose”) Party. He won 27.4% of the vote and came second, ahead of the Republican. With the Republican vote split, the Democrat Woodrow Wilson won. No third-party candidate has done as well since. Library of Congress. No known restrictions.", "Theodore Roosevelt speaking to a crowd from a platform")}
+    v.innerHTML = `${fig("bullmoose", "<b>Theodore Roosevelt speaking in Yonkers, New York, October 17, 1910.</b> Two years later he ran for president for his new Progressive (“Bull Moose”) Party. He won 27.4% of the vote and came second, ahead of the Republican. With the Republican vote split, the Democrat Woodrow Wilson won. No third-party candidate has done as well since. Library of Congress. No known restrictions.", "Theodore Roosevelt speaking to a crowd from a platform")}
       <div class="panel">
         <p class="vlabel">Florida, presidential vote, 2000</p>
         <div class="bars">${bar("Bush", B, B, "rep", fmt(B), "")}${bar("Gore", G, B, "dem", fmt(G), "")}${bar("Nader", N, B, "third", fmt(N), "")}</div>
@@ -9080,6 +9080,108 @@ const DV_ADS = {
 syncInert = (f => function () { f(); [ws, rs, cs].forEach(x => { x.inert = !gp.hidden; }); })(syncInert); /* only the top dialog takes the keyboard */
 renderHome();
 route();
+</script>
+<style>
+/* pictures that open large */
+.zp-i{cursor:zoom-in}
+.figure.zp,.ad-m.zp{position:relative}
+.zp-b{position:absolute;z-index:1;width:36px;height:36px;padding:0;border:0;border-radius:999px;display:grid;place-items:center;background:rgba(13,17,24,.66);color:#fff;cursor:zoom-in}
+.zp-b::after{content:"";position:absolute;inset:-5px}
+.zp-b svg,.zv-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (hover:hover){.zp-b:hover,.zp-i:hover~.zp-b{background:#0D1118}}
+.zv{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0B0E14;color:#E9ECF2;overflow:hidden}
+.zv[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:zvIn .18s ease-out}
+.zv::backdrop{background:#0B0E14}
+@keyframes zvIn{from{opacity:0}}
+.zv-s{overflow:auto;overscroll-behavior:contain;display:grid;padding:max(12px,env(safe-area-inset-top,0px)) 12px 12px;outline:0}
+.zv-s img{display:block;margin:auto;max-width:none;user-select:none;-webkit-user-select:none;cursor:zoom-out}
+.zv-s.can img{cursor:zoom-in}
+.zv-s.in img{cursor:grab}
+.zv-s.in.drag img{cursor:grabbing}
+.zv-c{margin:0 auto;padding:4px 20px calc(16px + env(safe-area-inset-bottom,0px));width:min(100%,840px);font-size:.88rem;line-height:1.45;color:#B9C0CE}
+.zv-c b{color:#fff}.zv-c a{color:inherit}
+.zv.in .zv-c{display:none}
+@media (max-height:520px){.zv-c{display:none}}
+.zv-x{position:absolute;z-index:1;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:44px;height:44px;padding:0;border:0;border-radius:999px;display:grid;place-items:center;background:rgba(13,17,24,.8);color:#fff;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.zv :focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<script>
+/* ---- pictures open large: once to fill the screen, once more to look at the details ---- */
+(function () {
+  const XL = {"ad_mck1900":[1804,2800],"bullmoose":[2800,2064],"commission1877":[1500,1192],"court2021":[1480,789],"court2022":[1487,793],"exit1895":[2800,2270],"g_court1979":[2800,1884],"g_ellender":[2800,2191],"g_federalist":[1646,1776],"g_gold1964":[2800,1858],"g_march2017":[2800,1866],"h_barnard1955":[2800,1703],"h_boston1851":[1560,1530],"h_brains1871":[1691,1860],"h_era1977":[2800,1820],"h_judge1884":[2800,2697],"h_lbj1964":[2800,1502],"h_lexington1775":[2800,1661],"lr1959":[2800,1871],"prohibition":[2800,2226],"selma1965":[2800,1963],"signing1787":[2800,1805],"suffrage1913":[1992,1455]}; // pictures with a larger file, and its size
+  const SAME = ["h_emanc1864", "hx2_aca", "g_shut2019", "g_lbj1967", "billofrights"]; // the file in the page is already large enough
+  const key = src => (/img\/(\w+)\.jpg$/.exec(src || "") || [])[1], big = src => { const k = key(src); return XL[k] ? `img/xl_${k}.jpg` : SAME.includes(k) ? src : null; };
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const dlg = document.createElement("dialog"); dlg.className = "zv no-swipe"; dlg.setAttribute("aria-label", "Enlarged picture"); dlg.tabIndex = -1;
+  dlg.innerHTML = `<div class="zv-s"><img alt=""></div><p class="zv-c"></p><button class="zv-x" type="button" aria-label="Close">${ic("M6 6l12 12M18 6L6 18")}</button>`;
+  document.body.appendChild(dlg);
+  const box = dlg.firstChild, pic = box.firstChild, cap = dlg.children[1];
+  if (!dlg.showModal) return;
+  let nat = [1, 1], fit = 1, zoom = 1, last = null, n = 0;
+  const canZoom = () => zoom > fit * 1.25;
+  const size = w => { pic.style.width = Math.round(w) + "px"; pic.style.height = Math.round(w * nat[1] / nat[0]) + "px"; };
+  function measure() {
+    dlg.classList.remove("in"); box.classList.remove("in"); size(1);
+    const W = box.clientWidth - 24, cs = getComputedStyle(box), H = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), a = nat[0] / nat[1];
+    fit = Math.max(1, Math.min(W, H * a, nat[0] * 1.3)); zoom = Math.min(fit * 3, Math.max(nat[0] * 1.2, fit)); // never blown up into a blur
+    size(fit); box.classList.toggle("can", canZoom());
+  }
+  function zoomAt(x, y) { // the point that was clicked stays under the pointer
+    const r = pic.getBoundingClientRect(), fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+    dlg.classList.add("in"); box.classList.add("in"); size(zoom);
+    const q = pic.getBoundingClientRect(); box.scrollLeft += q.left + fx * q.width - x; box.scrollTop += q.top + fy * q.height - y;
+  }
+  function open(img, e) {
+    const src0 = img.getAttribute("src"), src = big(src0); if (!src) return;
+    last = img; const me = ++n, c = img.parentElement.querySelector("figcaption") || (img.closest(".ad-g") || document.createElement("i")).querySelector(".ad-s");
+    nat = XL[key(src0)] || [img.naturalWidth || img.width, img.naturalHeight || img.height]; pic.src = img.currentSrc || img.src; pic.alt = img.alt; cap.innerHTML = c ? c.innerHTML : "";
+    SND.play("tap"); dlg.showModal(); dlg.focus({ preventScroll: true });
+    const l = new Image(); l.src = src; // the picture already on the page shows until the large one has arrived
+    const use = () => { if (me === n && dlg.open) pic.src = src; };
+    measure();
+    const o = img.getBoundingClientRect(), r = pic.getBoundingClientRect(), at = e ? [(e.clientX - o.left) / o.width, (e.clientY - o.top) / o.height] : [.5, .5];
+    if (fit < o.width * 1.3 && canZoom()) zoomAt(r.left + at[0] * r.width, r.top + at[1] * r.height); // on a phone the picture already fills the width: go straight to the details
+    (l.decode ? l.decode() : new Promise(r => l.onload = r)).then(use, () => {});
+  }
+  function close() { if (!dlg.open) return; n++; dlg.close(); const b = last && last.parentElement && last.parentElement.querySelector(".zp-b"); if (b) b.focus({ preventScroll: true }); }
+  let down = null, moved = false;
+  box.addEventListener("pointerdown", e => { moved = false; down = e.pointerType === "mouse" && e.button === 0 && e.target === pic ? [e.clientX, e.clientY, box.scrollLeft, box.scrollTop] : null; });
+  addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - down[0], dy = e.clientY - down[1]; if (Math.abs(dx) + Math.abs(dy) > 5) moved = true; if (moved && box.classList.contains("in")) { box.classList.add("drag"); box.scrollLeft = down[2] - dx; box.scrollTop = down[3] - dy; } });
+  addEventListener("pointerup", () => { down = null; box.classList.remove("drag"); });
+  pic.draggable = false;
+  dlg.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    if (e.target === pic && moved) { moved = false; return; }
+    if (e.target === pic && !box.classList.contains("in") && canZoom()) return zoomAt(e.clientX, e.clientY);
+    if (e.target === pic && box.classList.contains("in")) return measure();
+    if (e.target !== cap && !cap.contains(e.target)) close();
+  });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+  addEventListener("keydown", e => { // the page behind must not turn while a picture is open
+    if (!dlg.open) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    if (e.key === "Tab" || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.stopImmediatePropagation(); if (d) { e.preventDefault(); box.scrollBy(d[0] * 90, d[1] * 90); }
+    else if ((e.key === "Enter" || e.key === " ") && e.target === dlg) { e.preventDefault(); if (box.classList.contains("in")) measure(); else if (canZoom()) zoomAt(innerWidth / 2, innerHeight / 2); }
+  }, true);
+  addEventListener("resize", () => { if (dlg.open) measure(); });
+  /* every picture with a large version gets a small button in its corner */
+  const put = img => { const b = img.parentElement.querySelector(":scope>.zp-b"); if (b && img.offsetWidth) { b.style.left = img.offsetLeft + img.offsetWidth - 46 + "px"; b.style.top = img.offsetTop + 10 + "px"; } };
+  const ro = window.ResizeObserver ? new ResizeObserver(l => l.forEach(x => x.target.isConnected && put(x.target))) : null;
+  const host = $("#p-inner");
+  const scan = () => $$(".figure>img, .ad-m>.ad-p", host).forEach(img => {
+    const ok = !!big(img.getAttribute("src")), p = img.parentElement; let b = p.querySelector(":scope>.zp-b");
+    img.classList.toggle("zp-i", ok); p.classList.toggle("zp", ok);
+    if (!ok) { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement("button"); b.type = "button"; b.className = "zp-b"; b.setAttribute("aria-label", "Enlarge the picture"); b.title = "Enlarge the picture"; b.innerHTML = ic("M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.3 15.3L20 20M10.5 7.8v5.4M7.8 10.5h5.4");
+      b.onclick = () => open(img); img.addEventListener("click", e => { if (big(img.getAttribute("src"))) open(img, e); }); img.after(b); if (ro) ro.observe(img);
+    }
+    put(img);
+  });
+  new MutationObserver(scan).observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+  scan();
+})();
 </script>
 </body>
 </html>
