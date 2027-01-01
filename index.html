@@ -1503,6 +1503,9 @@ details.dk>p{padding:0 14px 12px}
 .cs-f input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
 .cs-f input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 .cs .chips{margin:0;align-items:center}
+.cs-box{display:grid}
+.cs-box>*{grid-area:1/1;min-width:0;display:grid;gap:12px;align-content:start}
+.cs-size{visibility:hidden;pointer-events:none}
 .cs-l{font-size:.86rem;font-weight:600;color:var(--ink-3)}
 .cs-sum{display:flex;gap:14px;align-items:center;margin:0}
 .cs-sum .big{font-family:var(--f-display);font-stretch:75%;font-weight:900;font-size:3rem;line-height:1;min-width:1.2ch;text-align:center}
@@ -4407,7 +4410,7 @@ S6_FPTP.body = `<p>In almost every American election, each district elects one p
 S6_FPTP.guess = { id: "fptp", q: "Ross Perot won 18.9% of the vote for president in 1992. How many of the 538 electoral votes did he win?", o: ["0", "19", "57", "101"], a: 0,
   why: "Perot won none. He did not come first in a single state, and in a winner-take-all state only first place counts. Shared out in proportion, 18.9% would have been about 100 electors." };
 
-S7_FUNNEL.title = "27 made it. How many were tried?";
+S7_FUNNEL.title = "27 amendments made it. How many were tried?";
 S7_FUNNEL.body = `<p>Any member of Congress can introduce an ${T("amendment", "amendment")}. Getting two-thirds of both chambers to pass it, and then 38 states to ${T("ratify", "ratify")} it, is another matter. The president has no say at all.</p><p><strong>Guess first, then find the ones that made it.</strong></p>`;
 S7_FUNNEL.guess = { id: "funnel", q: "Since 1789, members of Congress have proposed about 11,985 amendments. How many are in the Constitution today?", o: ["27", "112", "540", "1,200"], a: 0,
   why: "27, and the last one was ratified in 1992. Only 33 ever made it through Congress." };
@@ -7049,7 +7052,7 @@ function csFind(term) {
 function csMark(text, re) { if (!re) return csEsc(text); let out = "", last = 0, m; re.lastIndex = 0;
   while ((m = re.exec(text))) { const s = m.index + m[1].length; out += csEsc(text.slice(last, s)) + "<mark>" + csEsc(m[2]) + "</mark>"; last = s + m[2].length; }
   return out + csEsc(text.slice(last)); }
-function csSnip(h, re) { const tx = h.par; let a = Math.max(0, h.first - 70), b = Math.min(tx.length, h.first + 120);
+function csSnip(h, re) { const tx = h.par; let a = Math.max(0, h.first - 50), b = Math.min(tx.length, h.first + 85);
   if (a > 0) { const sp = tx.indexOf(" ", a); if (sp > 0 && sp < h.first) a = sp + 1; }
   if (b < tx.length) { const sq = tx.lastIndexOf(" ", b); if (sq > h.first) b = sq; }
   return (a > 0 ? "… " : "") + csMark(tx.slice(a, b), re) + (b < tx.length ? " …" : ""); }
@@ -7087,30 +7090,34 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-cs]"
 const CSEARCH = {
   kicker: "Search it yourself",
   title: "Much of what this app explains is not in the Constitution.",
-  body: `<p>The Constitution is short: a preamble, seven articles, and 27 amendments, about 7,300 words. Much of American politics grew up around it: political parties, the filibuster, even the Supreme Court’s power to strike down laws.</p><p><strong>Search it</strong> for any word, or try one of the suggestions.</p>`,
-  sources: ["const", "bor", "amend"],
+  body: `<p>The Constitution is short: a preamble, seven articles, and 27 amendments, about 7,300 words. Much of American politics grew up around it: political parties, the filibuster, even the Supreme Court’s power to strike down laws.</p><p>This matters because what the text leaves out can change without an amendment. The Senate could end the filibuster with a vote of its own, and the Supreme Court can read the same words in a new way, as it did on abortion in 2022.</p><p><strong>Search it</strong> for any word, or try one of the suggestions.</p>`,
+  sources: ["const", "bor", "amend", "senFil", "marbury", "roe", "dobbs"],
   render(v) {
     v.innerHTML = `<div class="panel cs no-swipe">
       <form class="cs-f" role="search"><label class="sr" for="csq">Word or phrase</label><input type="search" id="csq" placeholder="Type a word, for example: vote" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button class="btn small" type="submit">Search</button></form>
       <div class="chips" role="group" aria-label="Words to try"><span class="cs-l">Try</span>${CTRIES.map(x => `<button type="button" class="chip" aria-pressed="false">${x.w}</button>`).join("")}</div>
-      <div class="cs-out" aria-live="polite"></div>
+      <div class="cs-box"><div class="cs-out" aria-live="polite"></div></div>
       <p style="margin:0"><button type="button" class="btn ghost small" id="csAll" data-cs="">Read the whole Constitution</button></p></div>`;
     const inp = $("#csq", v), out = $(".cs-out", v);
+    const show = R => {
+      if (!R) return `<p class="cs-idle">Type a word above, or pick one of the suggestions.</p>`;
+      const note = (CTRIES.find(x => x.w.toLowerCase() === R.term.toLowerCase()) || {}).note;
+      let h = `<p class="cs-sum${R.total ? "" : " zero"}"><span class="big">${R.total}</span><span>“${csEsc(R.term)}” ${R.total ? `appears <b>${R.total === 1 ? "once" : R.total + " times"}</b>, in ${R.where.length} of the ${CTEXT.length} parts.` : `<b>does not appear</b> in the Preamble, the articles, or the amendments.`}</span></p>`;
+      if (note) h += `<p class="cs-note">${note}</p>`;
+      if (R.total) h += `<ol class="cs-hits">${R.hits.slice(0, 1).map(x => `<li><b>${x.pt.h}${x.sec.h ? ", " + x.sec.h : ""}${R.hits.length > 1 ? ` (1 of ${R.hits.length} passages)` : ""}</b>${csSnip(x, R.re)}</li>`).join("")}</ol>`;
+      return h;
+    };
     const run = term => {
       const R = csFind(term);
       $$(".chips .chip", v).forEach(c => c.setAttribute("aria-pressed", !!R && c.textContent.toLowerCase() === R.term.toLowerCase()));
       $("#csAll", v).dataset.term = R && R.total ? R.term : "";
       $("#csAll", v).textContent = R && R.total ? "See every match in the full text" : "Read the whole Constitution";
-      if (!R) { out.innerHTML = `<p class="cs-idle">Type a word above, or pick one of the suggestions.</p>`; return; }
-      const note = (CTRIES.find(x => x.w.toLowerCase() === R.term.toLowerCase()) || {}).note;
-      let h = `<p class="cs-sum${R.total ? "" : " zero"}"><span class="big">${R.total}</span><span>“${csEsc(R.term)}” ${R.total ? `appears <b>${R.total === 1 ? "once" : R.total + " times"}</b>, in ${R.where.length} of the ${CTEXT.length} parts.` : `<b>does not appear</b> in the Preamble, the articles, or the amendments.`}</span></p>`;
-      if (note) h += `<p class="cs-note">${note}</p>`;
-      if (R.total) { h += `<ol class="cs-hits">${R.hits.slice(0, 2).map(x => `<li><b>${x.pt.h}${x.sec.h ? ", " + x.sec.h : ""}</b>${csSnip(x, R.re)}</li>`).join("")}</ol>`; if (R.hits.length > 2) h += `<p class="cs-idle">Showing 2 of ${R.hits.length} passages.</p>`; }
-      out.innerHTML = h;
+      out.innerHTML = show(R);
     };
     $(".cs-f", v).onsubmit = e => { e.preventDefault(); run(inp.value); };
     let tm = null; inp.oninput = () => { clearTimeout(tm); if (!inp.value.trim()) { run(""); return; } tm = setTimeout(() => { if (document.contains(inp)) run(inp.value); }, 220); };
     $$(".chips .chip", v).forEach(c => c.onclick = () => { inp.value = c.textContent; SND.play("tap"); run(c.textContent); });
+    $(".cs-box", v).insertAdjacentHTML("beforeend", CTRIES.map(x => `<div class="cs-size" aria-hidden="true">${show(csFind(x.w))}</div>`).join(""));
     inp.value = "democracy"; run("democracy");
   }
 };
@@ -8011,7 +8018,7 @@ S5_LEFT.render = (f => function (v) { f.call(this, v); const p = $(".panel.lo", 
   NC.body = `<p>Sometimes Congress turns against the president: a scandal, a lost midterm, a law the two sides cannot agree on. <strong>Predict what happens</strong> in three situations.</p>`;
   if (/^The term is fixed at four years\. /.test(PREDICT[0].why)) PREDICT[0].why = PREDICT[0].why.replace(/^The term is fixed at four years\. /, "The president and Congress are elected separately, for fixed terms, and neither can dismiss the other. "); else miss.push("PREDICT[0].why");
   /* A2: ask what students cannot know yet */
-  Object.assign(S7_FUNNEL.guess, { id: "funnel4", q: "The Constitution has been amended 27 times. About how many amendments have members of Congress introduced since 1789?",
+  Object.assign(S7_FUNNEL.guess, { id: "funnel4", q: "About how many amendments have members of Congress introduced since 1789?",
     o: ["1,200", "4,000", "12,000", "36,000"], a: 2, why: "The Senate counts about 11,985 up to January 2025. Congress passed 33 of them, and the states ratified 27. The most recent took 202 years: Congress passed it in 1789, and the states ratified it in 1992." });
   /* A4: one name per chapter, the one in the contents */
   CH.forEach(c => { if (FP_NAME[c.id]) { c.topic = FP_NAME[c.id]; if (INTRO[c.id]) INTRO[c.id].h = FP_NAME[c.id]; } });
@@ -8944,7 +8951,7 @@ Object.assign(REF, {
 });
 refDone = false;
 (function () {
-  [["president", "What can the president do alone", "crs25th"], ["constitution", "27 made it", "bomboy24"], ["constitution", "The Constitution changed in bursts", "bomboy24"], ["represented", "Same voters, new lines", "lai18"], ["represented", "Same voters, new lines", "tomik25"]].forEach(([c, t, k]) => {
+  [["president", "What can the president do alone", "crs25th"], ["constitution", "27 amendments made it", "bomboy24"], ["constitution", "The Constitution changed in bursts", "bomboy24"], ["represented", "Same voters, new lines", "lai18"], ["represented", "Same voters, new lines", "tomik25"]].forEach(([c, t, k]) => {
     const st = CH.find(x => x.id === c).steps.find(x => (x.title || "").startsWith(t));
     st.sources = [...(st.sources || []), k];
   });
